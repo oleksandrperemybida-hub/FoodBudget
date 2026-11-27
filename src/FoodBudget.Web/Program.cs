@@ -1,14 +1,19 @@
+using System.Globalization;
 using FoodBudget.Infrastructure;
 using FoodBudget.Infrastructure.Data;
 using FoodBudget.Infrastructure.Identity;
 using FoodBudget.Web.Components;
 using FoodBudget.Web.Components.Account;
+using FoodBudget.Web.Localization;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
@@ -39,8 +44,23 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
         options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
     })
     .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddErrorDescriber<LocalizedIdentityErrorDescriber>()
     .AddSignInManager()
     .AddDefaultTokenProviders();
+
+var supportedCultures = new[] { "en", "ru" };
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.SetDefaultCulture("en")
+        .AddSupportedCultures(supportedCultures)
+        .AddSupportedUICultures(supportedCultures);
+
+    options.RequestCultureProviders =
+    [
+        new CookieRequestCultureProvider(),
+        new AcceptLanguageHeaderRequestCultureProvider()
+    ];
+});
 
 var app = builder.Build();
 
@@ -59,9 +79,47 @@ else
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
 
+app.UseRequestLocalization();
+
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseAntiforgery();
+
+app.MapGet("/Culture/Set", async (
+    string? culture,
+    string? redirectUri,
+    HttpContext httpContext,
+    UserManager<ApplicationUser> userManager) =>
+{
+    var normalized = string.Equals(culture, "ru", StringComparison.OrdinalIgnoreCase) ? "ru" : "en";
+    httpContext.Response.Cookies.Append(
+        CookieRequestCultureProvider.DefaultCookieName,
+        CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(normalized)),
+        new CookieOptions
+        {
+            Expires = DateTimeOffset.UtcNow.AddYears(1),
+            IsEssential = true,
+            HttpOnly = false,
+            SameSite = SameSiteMode.Lax,
+            Secure = httpContext.Request.IsHttps
+        });
+
+    if (httpContext.User.Identity?.IsAuthenticated == true)
+    {
+        var user = await userManager.GetUserAsync(httpContext.User);
+        if (user is not null && !string.Equals(user.PreferredCulture, normalized, StringComparison.Ordinal))
+        {
+            user.PreferredCulture = normalized;
+            await userManager.UpdateAsync(user);
+        }
+    }
+
+    var safeRedirect = !string.IsNullOrWhiteSpace(redirectUri) && Uri.IsWellFormedUriString(redirectUri, UriKind.Relative) && !redirectUri.StartsWith("//", StringComparison.Ordinal)
+        ? redirectUri
+        : "/";
+
+    return Results.LocalRedirect(safeRedirect);
+});
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()

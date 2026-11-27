@@ -1,0 +1,25 @@
+@using System.Globalization
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<SharedResource> L
+
+@{
+    var currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var relativePath = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+    var redirectUri = "/" + relativePath.TrimStart('/');
+}
+
+<div class="fb-lang-switcher" role="group" aria-label="@L["Nav_Language"]">
+    <a class="fb-lang-btn @(currentCulture == "en" ? "is-active" : "")"
+       href="@GetSwitchUrl("en", redirectUri)"
+       data-enhance-nav="false"
+       hreflang="en">EN</a>
+    <a class="fb-lang-btn @(currentCulture == "ru" ? "is-active" : "")"
+       href="@GetSwitchUrl("ru", redirectUri)"
+       data-enhance-nav="false"
+       hreflang="ru">RU</a>
+</div>
+
+@code {
+    private static string GetSwitchUrl(string culture, string redirectUri)
+        => $"Culture/Set?culture={Uri.EscapeDataString(culture)}&redirectUri={Uri.EscapeDataString(redirectUri)}";
+}

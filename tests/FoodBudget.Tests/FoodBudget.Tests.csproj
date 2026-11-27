@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\FoodBudget.Core\FoodBudget.Core.csproj" />
     <ProjectReference Include="..\..\src\FoodBudget.Infrastructure\FoodBudget.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\FoodBudget.Web\FoodBudget.Web.csproj" />
   </ItemGroup>
 
 </Project>

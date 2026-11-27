@@ -72,6 +72,14 @@ FoodBudget.sln
 
 ---
 
+### Решение: Локализация RU/EN через SharedResource + LocalizedDataAnnotationsValidator (2026-11-27, Этап 3)
+
+- **Ресурсы:** единый маркер `SharedResource` в `FoodBudget.Web` и файлы `Resources/SharedResource.resx` (EN) и `Resources/SharedResource.ru.resx` (RU) с обязательным тестом паритета ключей.
+- **Переключение языка:** эндпоинт `/Culture/Set?culture=ru|en&redirectUri=...` сохраняет cookie `.AspNetCore.Culture`, обновляет `ApplicationUser.PreferredCulture` для авторизованного пользователя и перенаправляет через `LocalRedirect` (защита от open redirect).
+- **Валидация и ошибки Identity:** `LocalizedIdentityErrorDescriber` локализует ошибки ASP.NET Core Identity, а `LocalizedDataAnnotationsValidator` локализует ключи `DataAnnotations` в формах Blazor (работает как в Static SSR, так и в Interactive Server).
+
+---
+
 ## Будущие решения
 
 (Пусто - будет заполняться по мере принятия решений)
