@@ -1,7 +1,8 @@
 @page "/dashboard"
 @attribute [Authorize]
+@inject IStringLocalizer<SharedResource> L
 
-<PageTitle>Dashboard - FoodBudget</PageTitle>
+<PageTitle>@L["Dashboard_Title"]</PageTitle>
 
-<h1>Dashboard</h1>
-<p>Welcome to your FoodBudget workspace. Authenticated access is working.</p>
+<h1>@L["Dashboard_Heading"]</h1>
+<p>@L["Dashboard_Welcome"]</p>

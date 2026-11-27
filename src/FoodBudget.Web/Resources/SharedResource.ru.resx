@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve"><value>FoodBudget</value></data>
+  <data name="App_Tagline" xml:space="preserve"><value>Умный планировщик питания и бюджета</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Главная</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Панель</value></data>
+  <data name="Nav_Register" xml:space="preserve"><value>Регистрация</value></data>
+  <data name="Nav_Login" xml:space="preserve"><value>Войти</value></data>
+  <data name="Nav_Logout" xml:space="preserve"><value>Выйти</value></data>
+  <data name="Nav_Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="Nav_Account" xml:space="preserve"><value>Аккаунт</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>Произошла ошибка.</value></data>
+  <data name="Common_Reload" xml:space="preserve"><value>Обновить</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Common_BackHome" xml:space="preserve"><value>На главную</value></data>
+  <data name="Home_Title" xml:space="preserve"><value>FoodBudget — Умный планировщик питания и бюджета</value></data>
+  <data name="Home_Heading" xml:space="preserve"><value>Планируйте питание разумно. Выбрасывайте меньше. Укладывайтесь в бюджет.</value></data>
+  <data name="Home_Subtitle" xml:space="preserve"><value>Управляйте домашними запасами и сроками годности, составляйте реальное меню и отслеживайте БЖУ в одном месте.</value></data>
+  <data name="Home_GetStarted" xml:space="preserve"><value>Начать</value></data>
+  <data name="Home_GoDashboard" xml:space="preserve"><value>Открыть панель</value></data>
+  <data name="Dashboard_Title" xml:space="preserve"><value>Панель управления — FoodBudget</value></data>
+  <data name="Dashboard_Heading" xml:space="preserve"><value>Панель управления</value></data>
+  <data name="Dashboard_Welcome" xml:space="preserve"><value>Добро пожаловать в FoodBudget. Ваш аккаунт активен и защищён.</value></data>
+  <data name="NotFound_Title" xml:space="preserve"><value>Не найдено — FoodBudget</value></data>
+  <data name="NotFound_Heading" xml:space="preserve"><value>Страница не найдена</value></data>
+  <data name="NotFound_Message" xml:space="preserve"><value>К сожалению, запрашиваемая страница не существует.</value></data>
+  <data name="Error_Title" xml:space="preserve"><value>Ошибка — FoodBudget</value></data>
+  <data name="Error_Heading" xml:space="preserve"><value>Что-то пошло не так</value></data>
+  <data name="Error_Message" xml:space="preserve"><value>Во время обработки запроса произошла непредвиденная ошибка.</value></data>
+  <data name="Error_RequestId" xml:space="preserve"><value>ID запроса</value></data>
+  <data name="Auth_LoginTitle" xml:space="preserve"><value>Вход</value></data>
+  <data name="Auth_LoginSubtitle" xml:space="preserve"><value>Войдите в свой аккаунт FoodBudget.</value></data>
+  <data name="Auth_RegisterTitle" xml:space="preserve"><value>Регистрация</value></data>
+  <data name="Auth_RegisterSubtitle" xml:space="preserve"><value>Начните планировать рацион и бюджет на продукты.</value></data>
+  <data name="Auth_Email" xml:space="preserve"><value>Электронная почта</value></data>
+  <data name="Auth_Password" xml:space="preserve"><value>Пароль</value></data>
+  <data name="Auth_ConfirmPassword" xml:space="preserve"><value>Подтвердите пароль</value></data>
+  <data name="Auth_RememberMe" xml:space="preserve"><value>Запомнить меня</value></data>
+  <data name="Auth_LoginButton" xml:space="preserve"><value>Войти</value></data>
+  <data name="Auth_RegisterButton" xml:space="preserve"><value>Создать аккаунт</value></data>
+  <data name="Auth_ForgotPassword" xml:space="preserve"><value>Забыли пароль?</value></data>
+  <data name="Auth_RegisterAsNew" xml:space="preserve"><value>Нет аккаунта? Зарегистрироваться</value></data>
+  <data name="Auth_AlreadyHaveAccount" xml:space="preserve"><value>Уже есть аккаунт? Войти</value></data>
+  <data name="Auth_InvalidLogin" xml:space="preserve"><value>Неверный email или пароль.</value></data>
+  <data name="Auth_LockoutTitle" xml:space="preserve"><value>Аккаунт заблокирован</value></data>
+  <data name="Auth_LockoutMessage" xml:space="preserve"><value>Этот аккаунт временно заблокирован. Попробуйте позже.</value></data>
+  <data name="Auth_AccessDeniedTitle" xml:space="preserve"><value>Доступ запрещён</value></data>
+  <data name="Auth_AccessDeniedMessage" xml:space="preserve"><value>У вас нет прав для доступа к этой странице.</value></data>
+  <data name="Auth_ForgotPasswordTitle" xml:space="preserve"><value>Восстановление пароля</value></data>
+  <data name="Auth_ForgotPasswordPrompt" xml:space="preserve"><value>Введите email, и мы создадим ссылку для сброса пароля.</value></data>
+  <data name="Auth_ResetPasswordButton" xml:space="preserve"><value>Сбросить пароль</value></data>
+  <data name="Auth_ForgotPasswordConfirmationTitle" xml:space="preserve"><value>Проверьте почту</value></data>
+  <data name="Auth_ForgotPasswordConfirmationMessage" xml:space="preserve"><value>Если аккаунт с таким email существует, ссылка для сброса пароля отправлена (записана в лог в режиме разработки).</value></data>
+  <data name="Auth_ResetPasswordTitle" xml:space="preserve"><value>Сброс пароля</value></data>
+  <data name="Auth_ResetPasswordConfirmationTitle" xml:space="preserve"><value>Пароль изменён</value></data>
+  <data name="Auth_ResetPasswordConfirmationMessage" xml:space="preserve"><value>Ваш пароль успешно обновлён. Теперь вы можете войти с новым паролем.</value></data>
+  <data name="Manage_Title" xml:space="preserve"><value>Управление аккаунтом</value></data>
+  <data name="Manage_Subtitle" xml:space="preserve"><value>Обновите профиль, настройки безопасности и персональные данные.</value></data>
+  <data name="Manage_Profile" xml:space="preserve"><value>Профиль</value></data>
+  <data name="Manage_Username" xml:space="preserve"><value>Имя пользователя</value></data>
+  <data name="Manage_PhoneNumber" xml:space="preserve"><value>Телефон</value></data>
+  <data name="Manage_Email" xml:space="preserve"><value>Электронная почта</value></data>
+  <data name="Manage_Password" xml:space="preserve"><value>Пароль</value></data>
+  <data name="Manage_PersonalData" xml:space="preserve"><value>Личные данные</value></data>
+  <data name="Manage_PersonalDataInfo" xml:space="preserve"><value>Ваш аккаунт хранит предоставленные вами данные. Вы можете скачать их копию или навсегда удалить аккаунт.</value></data>
+  <data name="Manage_DeleteWarning" xml:space="preserve"><value>Удаление данных навсегда удалит ваш аккаунт без возможности восстановления.</value></data>
+  <data name="Manage_DownloadData" xml:space="preserve"><value>Скачать данные</value></data>
+  <data name="Manage_DeleteAccount" xml:space="preserve"><value>Удалить аккаунт</value></data>
+  <data name="Manage_DeleteConfirmButton" xml:space="preserve"><value>Удалить данные и закрыть аккаунт</value></data>
+  <data name="Manage_IncorrectPassword" xml:space="preserve"><value>Неверный пароль.</value></data>
+  <data name="Manage_ProfileUpdated" xml:space="preserve"><value>Ваш профиль обновлён.</value></data>
+  <data name="Manage_PhoneError" xml:space="preserve"><value>Не удалось обновить номер телефона.</value></data>
+  <data name="Validation_Required" xml:space="preserve"><value>Поле обязательно для заполнения.</value></data>
+  <data name="Validation_EmailAddress" xml:space="preserve"><value>Введите корректный адрес электронной почты.</value></data>
+  <data name="Validation_PasswordLength" xml:space="preserve"><value>Пароль должен содержать от 8 до 100 символов.</value></data>
+  <data name="Validation_PasswordMismatch" xml:space="preserve"><value>Пароль и подтверждение пароля не совпадают.</value></data>
+  <data name="Validation_Phone" xml:space="preserve"><value>Введите корректный номер телефона.</value></data>
+  <data name="Identity_DefaultError" xml:space="preserve"><value>Произошла неизвестная ошибка идентификации.</value></data>
+  <data name="Identity_DuplicateEmail" xml:space="preserve"><value>Email '{0}' уже используется.</value></data>
+  <data name="Identity_InvalidEmail" xml:space="preserve"><value>Некорректный email '{0}'.</value></data>
+  <data name="Identity_PasswordTooShort" xml:space="preserve"><value>Пароль должен содержать минимум {0} символов.</value></data>
+  <data name="Identity_PasswordRequiresDigit" xml:space="preserve"><value>Пароль должен содержать хотя бы одну цифру ('0'-'9').</value></data>
+  <data name="Identity_PasswordRequiresLower" xml:space="preserve"><value>Пароль должен содержать хотя бы одну строчную букву ('a'-'z').</value></data>
+  <data name="Identity_PasswordRequiresUpper" xml:space="preserve"><value>Пароль должен содержать хотя бы одну заглавную букву ('A'-'Z').</value></data>
+  <data name="Identity_PasswordRequiresNonAlphanumeric" xml:space="preserve"><value>Пароль должен содержать хотя бы один спецсимвол.</value></data>
+  <data name="Identity_PasswordMismatch" xml:space="preserve"><value>Неверный пароль.</value></data>
+</root>
