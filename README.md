@@ -15,12 +15,12 @@ A web application that helps users plan meals, manage food inventory, and optimi
 
 ## Tech Stack
 
-- **.NET 10 LTS** (ASP.NET Core, Blazor Server)
-- **SQLite** (Database)
-- **Entity Framework Core**
-- **ASP.NET Core Identity**
+- **.NET 10 LTS** (ASP.NET Core, Blazor Interactive Server)
+- **SQLite** (Database with EF Core 10)
+- **Entity Framework Core 10** (`Microsoft.EntityFrameworkCore.Sqlite`)
+- **ASP.NET Core Identity** (Individual Accounts + Cookie Auth)
 - **xUnit** (Testing)
-- **Bootstrap 5** (UI)
+- **Bootstrap 5** (UI, transitioning to custom SaaS Design System)
 
 ## Project Structure
 

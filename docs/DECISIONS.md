@@ -63,11 +63,12 @@ FoodBudget.sln
 - Infrastructure реализует интерфейсы из Core
 - Web зависит от Core и Infrastructure
 
-### Примечание про EF Core SQLite
+### Решение: EF Core 10 + SQLite и Identity в Clean Architecture (2026-11-27, Этап 2)
 
-Версии EF Core SQLite 10.x для .NET 10 пока не доступны в NuGet (актуально 2026-11-25).
-Требуется использовать EF Core 9.x или подождать выхода стабильной версии.
-Решение: временно отложить добавление EF Core до выхода совместимой версии.
+- **Версии пакетов:** `Microsoft.EntityFrameworkCore.Sqlite`, `Microsoft.AspNetCore.Identity.EntityFrameworkCore`, `Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore`, `Microsoft.EntityFrameworkCore.Design` версии `10.0.15` (совместимо с .NET 10.0.15).
+- **Разделение слоёв:** `FoodBudget.Core` не зависит от EF Core и Identity; `IEmailSender` объявлен в `Core`, а `ApplicationUser`, `ApplicationDbContext` и `FileLoggingEmailSender` размещены в `FoodBudget.Infrastructure`.
+- **Подтверждение аккаунта в MVP:** `RequireConfirmedAccount = false`, чтобы пользователь после регистрации сразу входил в систему и переходил к настройке профиля, а письма подтверждения/сброса пароля логируются в `ILogger` и локальный файл `logs/emails.log` без платного SMTP.
+- **Миграции:** автоматическое применение `Database.MigrateAsync()` при старте приложения с автосозданием директории SQLite-файла.
 
 ---
 
