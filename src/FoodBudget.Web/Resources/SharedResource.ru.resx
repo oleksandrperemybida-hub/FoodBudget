@@ -96,4 +96,59 @@
   <data name="Identity_PasswordRequiresUpper" xml:space="preserve"><value>Пароль должен содержать хотя бы одну заглавную букву ('A'-'Z').</value></data>
   <data name="Identity_PasswordRequiresNonAlphanumeric" xml:space="preserve"><value>Пароль должен содержать хотя бы один спецсимвол.</value></data>
   <data name="Identity_PasswordMismatch" xml:space="preserve"><value>Неверный пароль.</value></data>
+  <data name="Theme_Toggle" xml:space="preserve"><value>Переключить тему</value></data>
+  <data name="Landing_NavLabel" xml:space="preserve"><value>Навигация по лендингу</value></data>
+  <data name="Landing_NavFeatures" xml:space="preserve"><value>Возможности</value></data>
+  <data name="Landing_NavModes" xml:space="preserve"><value>Режимы</value></data>
+  <data name="Landing_NavFefo" xml:space="preserve"><value>FEFO и сроки</value></data>
+  <data name="Landing_NavBudget" xml:space="preserve"><value>Бюджет</value></data>
+  <data name="Landing_FooterNote" xml:space="preserve"><value>Расчёты носят справочный характер и не являются медицинским заключением. Проверяйте состав на упаковке при аллергиях.</value></data>
+  <data name="Landing_Badge" xml:space="preserve"><value>SaaS для питания и бюджета</value></data>
+  <data name="Landing_HeroLine1" xml:space="preserve"><value>Планируйте питание разумно.</value></data>
+  <data name="Landing_HeroHighlight" xml:space="preserve"><value>Меньше отходов. Больше экономии.</value></data>
+  <data name="Landing_ExploreBtn" xml:space="preserve"><value>Смотреть возможности</value></data>
+  <data name="Landing_MockupTitle" xml:space="preserve"><value>Обзор дня</value></data>
+  <data name="Landing_MockupAlert" xml:space="preserve"><value>2 продукта истекают сегодня</value></data>
+  <data name="Landing_MockupKcalLabel" xml:space="preserve"><value>Калории</value></data>
+  <data name="Landing_MockupBudgetLabel" xml:space="preserve"><value>Бюджет недели</value></data>
+  <data name="Landing_MockupMealLabel" xml:space="preserve"><value>Ужин по приоритету</value></data>
+  <data name="Landing_MockupMealName" xml:space="preserve"><value>Курица с лимоном, травами и рисом</value></data>
+  <data name="Landing_MockupSampleNote" xml:space="preserve"><value>Интерактивное превью с демонстрационными данными</value></data>
+  <data name="Landing_StatRecipes" xml:space="preserve"><value>Оригинальных рецептов RU/EN</value></data>
+  <data name="Landing_StatAllergens" xml:space="preserve"><value>Строгих аллергенов</value></data>
+  <data name="Landing_StatModes" xml:space="preserve"><value>Режима питания</value></data>
+  <data name="Landing_StatLanguages" xml:space="preserve"><value>Языка интерфейса</value></data>
+  <data name="Landing_FeaturesTitle" xml:space="preserve"><value>Всё для спокойного и предсказуемого бюджета на еду</value></data>
+  <data name="Landing_FeaturesSubtitle" xml:space="preserve"><value>Алгоритмы опираются на ваши домашние запасы, реальные цены и предпочтения.</value></data>
+  <data name="Landing_Feat1Title" xml:space="preserve"><value>Учёт запасов по FEFO</value></data>
+  <data name="Landing_Feat1Desc" xml:space="preserve"><value>В первую очередь предлагает продукты с ближайшим сроком годности, сокращая списания.</value></data>
+  <data name="Landing_Feat2Title" xml:space="preserve"><value>Контроль бюджета</value></data>
+  <data name="Landing_Feat2Desc" xml:space="preserve"><value>Считает стоимость порции, вычитает продукты дома и перестраивает меню при снижении остатка.</value></data>
+  <data name="Landing_Feat3Title" xml:space="preserve"><value>Строгий фильтр аллергенов</value></data>
+  <data name="Landing_Feat3Desc" xml:space="preserve"><value>Надёжно исключает запрещённые аллергены из рекомендаций с напоминанием проверять упаковку.</value></data>
+  <data name="Landing_ModesTitle" xml:space="preserve"><value>Четыре режима — включая Flexible без давления</value></data>
+  <data name="Landing_ModesSubtitle" xml:space="preserve"><value>Выберите цели по КБЖУ или сфокусируйтесь только на вкусе, времени и бюджете.</value></data>
+  <data name="Mode_WeightLoss" xml:space="preserve"><value>Снижение веса</value></data>
+  <data name="Mode_Maintenance" xml:space="preserve"><value>Поддержание</value></data>
+  <data name="Mode_MuscleGain" xml:space="preserve"><value>Набор массы</value></data>
+  <data name="Mode_Flexible" xml:space="preserve"><value>Свободный / без цели</value></data>
+  <data name="Landing_Mode1Title" xml:space="preserve"><value>Мягкий дефицит</value></data>
+  <data name="Landing_Mode1Desc" xml:space="preserve"><value>Сытные и доступные блюда без жёстких ограничений.</value></data>
+  <data name="Landing_Mode2Title" xml:space="preserve"><value>Стабильный баланс</value></data>
+  <data name="Landing_Mode2Desc" xml:space="preserve"><value>Ровный баланс БЖУ и предсказуемые траты на продукты.</value></data>
+  <data name="Landing_Mode3Title" xml:space="preserve"><value>Акцент на белок</value></data>
+  <data name="Landing_Mode3Desc" xml:space="preserve"><value>Умеренный профицит и повышенный белок для активных дней.</value></data>
+  <data name="Landing_Mode4Title" xml:space="preserve"><value>Без осуждения</value></data>
+  <data name="Landing_Mode4Desc" xml:space="preserve"><value>Пицца, бургеры и готовые блюда допустимы — приоритет вкусу, времени и цене.</value></data>
+  <data name="Landing_FefoTitle" xml:space="preserve"><value>Три типа сроков годности — без смешения</value></data>
+  <data name="Landing_FefoSubtitle" xml:space="preserve"><value>FoodBudget чётко разделяет безопасность, качество и ориентировочные оценки.</value></data>
+  <data name="Landing_FefoUseBy" xml:space="preserve"><value>Строгий срок безопасности — просроченные продукты исключаются.</value></data>
+  <data name="Landing_FefoBestBefore" xml:space="preserve"><value>Ориентир качества — предупреждает аккуратно без ложной паники.</value></data>
+  <data name="Landing_FefoEstimated" xml:space="preserve"><value>Приблизительная оценка; при отсутствии данных отображается Unknown.</value></data>
+  <data name="Landing_BudgetTitle" xml:space="preserve"><value>Список покупок и пересборка под остаток</value></data>
+  <data name="Landing_BudgetSubtitle" xml:space="preserve"><value>Одинаковые ингредиенты объединяются, домашние запасы вычитаются, а меню перестраивается при нехватке средств.</value></data>
+  <data name="Landing_BudgetRow1" xml:space="preserve"><value>Приоритет продуктам с ближайшим сроком</value></data>
+  <data name="Landing_BudgetRow2" xml:space="preserve"><value>Экспорт списка покупок в CSV и печать</value></data>
+  <data name="Landing_CtaTitle" xml:space="preserve"><value>Готовы навести порядок на кухне и в бюджете?</value></data>
+  <data name="Landing_CtaSubtitle" xml:space="preserve"><value>Создайте бесплатный аккаунт за минуту и соберите свой первый рацион.</value></data>
 </root>

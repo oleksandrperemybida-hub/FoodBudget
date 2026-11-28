@@ -1,0 +1,134 @@
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Typography */
+  --fb-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --fb-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Light Theme Palette — Fresh Food + Finance SaaS */
+  --fb-bg: #F8FAF8;
+  --fb-surface: #FFFFFF;
+  --fb-surface-elevated: #F1F5F2;
+  --fb-surface-glass: rgba(255, 255, 255, 0.82);
+  --fb-border: rgba(15, 23, 42, 0.09);
+  --fb-border-strong: rgba(15, 23, 42, 0.16);
+
+  --fb-text: #0F172A;
+  --fb-text-secondary: #475569;
+  --fb-text-muted: #64748B;
+
+  /* Brand & Semantic Accents */
+  --fb-primary: #059669;
+  --fb-primary-hover: #047857;
+  --fb-primary-soft: rgba(5, 150, 105, 0.11);
+  --fb-primary-contrast: #FFFFFF;
+
+  --fb-accent: #D97706;
+  --fb-accent-soft: rgba(217, 119, 6, 0.12);
+
+  --fb-info: #0284C7;
+  --fb-info-soft: rgba(2, 132, 199, 0.12);
+
+  --fb-success: #16A34A;
+  --fb-success-soft: rgba(22, 163, 74, 0.12);
+
+  --fb-warning: #D97706;
+  --fb-warning-soft: rgba(217, 119, 6, 0.14);
+
+  --fb-danger: #E11D48;
+  --fb-danger-soft: rgba(225, 29, 72, 0.12);
+
+  /* Radii */
+  --fb-radius-xs: 6px;
+  --fb-radius-sm: 10px;
+  --fb-radius-md: 14px;
+  --fb-radius-lg: 20px;
+  --fb-radius-xl: 28px;
+  --fb-radius-full: 9999px;
+
+  /* Shadows */
+  --fb-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --fb-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --fb-shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --fb-shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.11), 0 4px 12px rgba(15, 23, 42, 0.05);
+
+  /* Spacing */
+  --fb-space-1: 0.25rem;
+  --fb-space-2: 0.5rem;
+  --fb-space-3: 0.75rem;
+  --fb-space-4: 1rem;
+  --fb-space-5: 1.25rem;
+  --fb-space-6: 1.5rem;
+  --fb-space-8: 2rem;
+  --fb-space-10: 2.5rem;
+  --fb-space-12: 3rem;
+  --fb-space-16: 4rem;
+
+  /* Motion */
+  --fb-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --fb-duration-fast: 150ms;
+  --fb-duration-base: 240ms;
+  --fb-duration-slow: 360ms;
+
+  /* Layout */
+  --fb-sidebar-width: 256px;
+  --fb-topbar-height: 64px;
+  --fb-container-max: 1200px;
+  --fb-z-sticky: 40;
+  --fb-z-modal: 80;
+  --fb-z-toast: 100;
+}
+
+[data-theme="dark"] {
+  --fb-bg: #0A0E0D;
+  --fb-surface: #121816;
+  --fb-surface-elevated: #1A2320;
+  --fb-surface-glass: rgba(18, 24, 22, 0.84);
+  --fb-border: rgba(255, 255, 255, 0.09);
+  --fb-border-strong: rgba(255, 255, 255, 0.18);
+
+  --fb-text: #F1F5F9;
+  --fb-text-secondary: #CBD5E1;
+  --fb-text-muted: #94A3B8;
+
+  --fb-primary: #10B981;
+  --fb-primary-hover: #34D399;
+  --fb-primary-soft: rgba(16, 185, 129, 0.16);
+  --fb-primary-contrast: #052E16;
+
+  --fb-accent: #F59E0B;
+  --fb-accent-soft: rgba(245, 158, 11, 0.16);
+
+  --fb-info: #38BDF8;
+  --fb-info-soft: rgba(56, 189, 248, 0.15);
+
+  --fb-success: #22C55E;
+  --fb-success-soft: rgba(34, 197, 94, 0.16);
+
+  --fb-warning: #F59E0B;
+  --fb-warning-soft: rgba(245, 158, 11, 0.16);
+
+  --fb-danger: #FB7185;
+  --fb-danger-soft: rgba(251, 113, 133, 0.16);
+
+  --fb-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --fb-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --fb-shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+  --fb-shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.6);
+}

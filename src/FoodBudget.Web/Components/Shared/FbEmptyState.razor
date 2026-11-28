@@ -1,0 +1,18 @@
+<div class="fb-empty-state">
+    <div class="fb-empty-state__icon">
+        <FbIcon Name="@Icon" CssClass="fb-icon--lg" />
+    </div>
+    <h3 class="fb-card-title">@Title</h3>
+    @if (!string.IsNullOrWhiteSpace(Description))
+    {
+        <p style="margin:0;color:var(--fb-text-secondary);max-width:44ch;">@Description</p>
+    }
+    @ActionContent
+</div>
+
+@code {
+    [Parameter] public string Icon { get; set; } = "sparkle";
+    [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    [Parameter] public string? Description { get; set; }
+    [Parameter] public RenderFragment? ActionContent { get; set; }
+}

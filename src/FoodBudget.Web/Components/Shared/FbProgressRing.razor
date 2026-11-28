@@ -1,0 +1,35 @@
+@using System.Globalization
+
+<div class="fb-progress-ring" style="width:@(Size)px;height:@(Size)px;">
+    <svg width="@Size" height="@Size" viewBox="0 0 @Size @Size">
+        <circle class="fb-progress-ring__track"
+                cx="@Center" cy="@Center" r="@Radius"
+                stroke-width="@StrokeWidth" />
+        <circle class="fb-progress-ring__value"
+                cx="@Center" cy="@Center" r="@Radius"
+                stroke="@Color"
+                stroke-width="@StrokeWidth"
+                stroke-dasharray="@CircumferenceStr"
+                stroke-dashoffset="@DashOffsetStr" />
+    </svg>
+    <div class="fb-progress-ring__center">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    [Parameter] public double Value { get; set; }
+    [Parameter] public double Max { get; set; } = 100;
+    [Parameter] public int Size { get; set; } = 112;
+    [Parameter] public int StrokeWidth { get; set; } = 9;
+    [Parameter] public string Color { get; set; } = "var(--fb-primary)";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private double Center => Size / 2.0;
+    private double Radius => (Size - StrokeWidth) / 2.0;
+    private double Circumference => 2 * Math.PI * Radius;
+    private double Ratio => Max <= 0 ? 0 : Math.Clamp(Value / Max, 0, 1);
+    private double DashOffset => Circumference * (1 - Ratio);
+    private string CircumferenceStr => Circumference.ToString("0.##", CultureInfo.InvariantCulture);
+    private string DashOffsetStr => DashOffset.ToString("0.##", CultureInfo.InvariantCulture);
+}

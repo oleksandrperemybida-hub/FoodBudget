@@ -80,6 +80,14 @@ FoodBudget.sln
 
 ---
 
+### Решение: Дизайн-система и Landing Page без внешних CDN (2026-11-27, Этап 3a)
+
+- **Шрифты:** локальные WOFF2-файлы переменной гарнитуры `Inter` (Latin + Cyrillic) в `wwwroot/fonts/` — ноль внешних запросов к CDN.
+- **Токены и темы:** CSS-переменные в `wwwroot/css/tokens.css` для светлой и тёмной тем (`[data-theme="dark"]`), пре-рендер скрипт в `App.razor` предотвращает мерцание темы при загрузке; `ThemeToggle` работает через `window.foodBudget.toggleTheme()` даже на Static SSR страницах.
+- **Анимации:** исключительно `transform` и `opacity` + SVG `stroke-dashoffset`, `IntersectionObserver` и `requestAnimationFrame` count-up в `wwwroot/js/foodbudget.js`, полная поддержка `@media (prefers-reduced-motion: reduce)`.
+
+---
+
 ## Будущие решения
 
 (Пусто - будет заполняться по мере принятия решений)

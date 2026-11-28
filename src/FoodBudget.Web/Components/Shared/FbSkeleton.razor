@@ -1,0 +1,8 @@
+<div class="fb-skeleton @CssClass" style="width:@Width;height:@Height;border-radius:@Radius;" aria-hidden="true"></div>
+
+@code {
+    [Parameter] public string Width { get; set; } = "100%";
+    [Parameter] public string Height { get; set; } = "1rem";
+    [Parameter] public string Radius { get; set; } = "8px";
+    [Parameter] public string? CssClass { get; set; }
+}
