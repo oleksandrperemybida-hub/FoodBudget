@@ -17,14 +17,12 @@ public static class SeedData
             return;
         }
 
-        var today = new DateOnly(2026, 11, 29);
         const string usdaApprox = "USDA FoodData Central (approx.)";
-        const string marketApprox = "Market reference (approx.)";
 
         Product P(
             string en, string ru, ProductType type, ProductCategory cat,
             decimal pkgSize, string unit, decimal kcal, decimal p, decimal f, decimal c, decimal fib,
-            decimal? pricePln, bool veg, bool vegan, params Allergen[] allergens) => new()
+            decimal? unusedPrice, bool veg, bool vegan, params Allergen[] allergens) => new()
         {
             Id = Guid.NewGuid(),
             UserId = null,
@@ -41,10 +39,10 @@ public static class SeedData
             FiberPer100g = fib,
             IsLabelData = false,
             NutritionSource = usdaApprox,
-            PackagePrice = pricePln,
-            Currency = pricePln.HasValue ? "PLN" : null,
-            PriceSource = pricePln.HasValue ? marketApprox : null,
-            PriceLastUpdated = pricePln.HasValue ? today : null,
+            PackagePrice = null,
+            Currency = null,
+            PriceSource = null,
+            PriceLastUpdated = null,
             Allergens = allergens.ToList(),
             IsVegetarian = veg,
             IsVegan = vegan

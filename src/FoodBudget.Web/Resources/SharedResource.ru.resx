@@ -354,4 +354,19 @@
   <data name="ProductCat_SnacksSweets" xml:space="preserve"><value>Снеки и сладости</value></data>
   <data name="ProductCat_Frozen" xml:space="preserve"><value>Заморозка</value></data>
   <data name="ProductCat_Other" xml:space="preserve"><value>Другое</value></data>
+  <data name="Profile_Country" xml:space="preserve"><value>Страна</value></data>
+  <data name="Country_PL" xml:space="preserve"><value>Польша (PL)</value></data>
+  <data name="Onboarding_WeeklySpendLabel" xml:space="preserve"><value>Сколько вы сейчас тратите на еду в неделю? (необязательно)</value></data>
+  <data name="Onboarding_WeeklySpendHint" xml:space="preserve"><value>Используется для калибровки справочных цен под ваши привычки покупок.</value></data>
+  <data name="Settings_CalibrationFactor" xml:space="preserve"><value>Коэффициент калибровки справочных цен</value></data>
+  <data name="Settings_CalibrationHint" xml:space="preserve"><value>Множитель для официальных справочных цен (1.00 = базовый уровень).</value></data>
+  <data name="Recipes_ApproxPrefix" xml:space="preserve"><value>примерно</value></data>
+  <data name="Recipes_PricesKnownFormat" xml:space="preserve"><value>Цены известны для {0} из {1} продуктов</value></data>
+  <data name="Recipes_PriceSourceFormat" xml:space="preserve"><value>Источник: {0} ({1})</value></data>
+  <data name="Products_ImportCsv" xml:space="preserve"><value>Импорт CSV (GUS)</value></data>
+  <data name="Products_ImportSuccess" xml:space="preserve"><value>Импортировано справочных цен: {0} (пропущено: {1}, не сопоставлено: {2}).</value></data>
+  <data name="Products_MarkPurchased" xml:space="preserve"><value>Отметить купленным</value></data>
+  <data name="Products_PaidAmountLabel" xml:space="preserve"><value>Сколько заплатили? (необязательно)</value></data>
+  <data name="Products_PaidAmountHint" xml:space="preserve"><value>Оставьте пустым, чтобы пропустить, или введите фактическую сумму.</value></data>
+  <data name="Products_PurchaseRecorded" xml:space="preserve"><value>Покупка отмечена.</value></data>
 </root>

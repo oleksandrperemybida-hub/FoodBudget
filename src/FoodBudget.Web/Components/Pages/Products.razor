@@ -7,6 +7,8 @@
 
 @inject AuthenticationStateProvider AuthStateProvider
 @inject ICatalogService CatalogService
+@inject IUserProfileService ProfileService
+@inject IReferencePriceService ReferencePriceService
 @inject ToastService ToastService
 @inject IStringLocalizer<SharedResource> L
 
@@ -18,10 +20,17 @@
         <h1 class="fb-page-title">@L["Products_Heading"]</h1>
         <p class="fb-page-subtitle">@L["Products_Subtitle"]</p>
     </div>
-    <FbButton Variant="primary" Size="sm" OnClick="() => showAddModal = true">
-        <FbIcon Name="plus" />
-        <span>@L["Products_AddCustom"]</span>
-    </FbButton>
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+        <label class="fb-btn fb-btn--secondary fb-btn--sm" style="cursor: pointer;">
+            <FbIcon Name="download" />
+            <span>@L["Products_ImportCsv"]</span>
+            <InputFile OnChange="ImportCsvAsync" accept=".csv" class="d-none" />
+        </label>
+        <FbButton Variant="primary" Size="sm" OnClick="() => showAddModal = true">
+            <FbIcon Name="plus" />
+            <span>@L["Products_AddCustom"]</span>
+        </FbButton>
+    </div>
 </div>
 
 <FbCard CssClass="mb-4">
@@ -72,10 +81,14 @@
                 @L["Products_Per100g"]: <strong>@product.CaloriesPer100g @L["Nutrition_KcalUnit"]</strong>
                 (P @product.ProteinPer100g / F @product.FatPer100g / C @product.CarbsPer100g)
             </div>
-            <div class="small">
+            <div class="small mb-3">
                 @product.PackageSize.ToString("0.##") @product.Unit —
                 <strong>@(product.PackagePrice.HasValue ? $"{product.PackagePrice:0.00} {product.Currency}" : L["Recipes_PriceUnknown"])</strong>
             </div>
+            <FbButton Variant="ghost" Size="sm" OnClick="() => OpenPurchaseModal(product)">
+                <FbIcon Name="check" />
+                <span>@L["Products_MarkPurchased"]</span>
+            </FbButton>
         </FbCard>
     }
 </div>
@@ -152,9 +165,23 @@
     </div>
 </FbModal>
 
+<FbModal IsOpen="@showPurchaseModal" Title="@L["Products_MarkPurchased"]" OnClose="() => showPurchaseModal = false">
+    <p class="fw-semibold mb-2">@(purchaseProduct?.GetLocalizedName(culture))</p>
+    <div class="mb-3">
+        <label class="form-label">@L["Products_PaidAmountLabel"]</label>
+        <input type="number" min="0" step="0.01" class="form-control" @bind="paidAmountInput" />
+        <div class="form-text text-muted">@L["Products_PaidAmountHint"]</div>
+    </div>
+    <div class="d-flex justify-content-end gap-2">
+        <FbButton Variant="ghost" OnClick="() => showPurchaseModal = false">@L["Onboarding_Back"]</FbButton>
+        <FbButton Variant="primary" OnClick="ConfirmPurchaseAsync">@L["Common_Save"]</FbButton>
+    </div>
+</FbModal>
+
 @code {
     private string culture = "en";
     private string? userId;
+    private UserProfile? profile;
     private string? search;
     private string? selectedCategory;
     private string? selectedType;
@@ -163,12 +190,51 @@
     private bool showAddModal;
     private CreateProductRequest newProduct = new();
 
+    private bool showPurchaseModal;
+    private Product? purchaseProduct;
+    private decimal? paidAmountInput;
+
     protected override async Task OnInitializedAsync()
     {
         culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(userId))
+        {
+            profile = await ProfileService.GetByUserIdAsync(userId);
+        }
         await LoadProductsAsync();
+    }
+
+    private void OpenPurchaseModal(Product product)
+    {
+        purchaseProduct = product;
+        paidAmountInput = null;
+        showPurchaseModal = true;
+    }
+
+    private async Task ConfirmPurchaseAsync()
+    {
+        if (!string.IsNullOrEmpty(userId) && purchaseProduct is not null)
+        {
+            await ReferencePriceService.RecordUserPurchaseAsync(
+                userId,
+                purchaseProduct.Id,
+                paidAmountInput,
+                profile?.Currency ?? "PLN");
+            ToastService.Show(L["Products_PurchaseRecorded"], ToastLevel.Success);
+            await LoadProductsAsync();
+        }
+        showPurchaseModal = false;
+    }
+
+    private async Task ImportCsvAsync(InputFileChangeEventArgs e)
+    {
+        using var stream = e.File.OpenReadStream(maxAllowedSize: 2 * 1024 * 1024);
+        var result = await ReferencePriceService.ImportFromCsvAsync(stream, profile?.Country ?? "PL");
+        ToastService.Show(
+            string.Format(L["Products_ImportSuccess"], result.ImportedCount, result.SkippedCount, result.UnmatchedCount),
+            ToastLevel.Success);
     }
 
     private async Task LoadProductsAsync()

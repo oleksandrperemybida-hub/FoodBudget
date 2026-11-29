@@ -28,6 +28,7 @@ public static class DependencyInjection
         services.AddSingleton<Microsoft.AspNetCore.Identity.IEmailSender<ApplicationUser>>(sp => sp.GetRequiredService<FileLoggingEmailSender>());
         services.AddScoped<IUserProfileService, UserProfileService>();
         services.AddScoped<ICatalogService, CatalogService>();
+        services.AddScoped<IReferencePriceService, ReferencePriceService>();
         services.AddSingleton<ICalorieCalculationService, FoodBudget.Core.Services.CalorieCalculationService>();
         services.AddSingleton<IMacroCalculationService, FoodBudget.Core.Services.MacroCalculationService>();
         services.AddSingleton<IPriceCalculationService, FoodBudget.Core.Services.PriceCalculationService>();

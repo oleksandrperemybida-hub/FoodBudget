@@ -12,6 +12,7 @@ public class UserProfile
 
     public string? DisplayName { get; set; }
     public string PreferredCulture { get; set; } = "en";
+    public string Country { get; set; } = "PL";
     public string Currency { get; set; } = "PLN";
     public string TimeZoneId { get; set; } = "Europe/Warsaw";
     public MeasurementSystem MeasurementSystem { get; set; } = MeasurementSystem.Metric;
@@ -19,6 +20,8 @@ public class UserProfile
     public int HouseholdSize { get; set; } = 1;
     public decimal BudgetAmount { get; set; } = 200m;
     public BudgetPeriod BudgetPeriod { get; set; } = BudgetPeriod.Weekly;
+    public decimal? WeeklyFoodSpendEstimate { get; set; }
+    public decimal PriceCalibrationFactor { get; set; } = 1.00m;
     public NutritionMode NutritionMode { get; set; } = NutritionMode.Flexible;
 
     public int? Age { get; set; }

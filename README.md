@@ -62,6 +62,24 @@ dotnet run --project src/FoodBudget.Web
 
 Navigate to `https://localhost:5001`
 
+### Importing Official Reference Prices (GUS Poland CSV)
+
+FoodBudget does not fabricate food prices. On `/products`, click **Import GUS CSV** to upload official reference prices exported from Poland's Statistics Office (GUS Dziedzinowe Bazy Wiedzy `https://dbw.stat.gov.pl` or Bank Danych Lokalnych `https://bdl.stat.gov.pl`).
+
+Required CSV format (`;` or `,` separated, UTF-8):
+
+```csv
+ItemName;ProductCategory;Country;Currency;PricePerUnit;Unit;UnitGrams;SourceName;SourceUrl;DataDate
+Rolled oats;GrainsPasta;PL;PLN;8.50;kg;1000;GUS DBW;https://dbw.stat.gov.pl;2026-10-01
+Chicken breast;MeatPoultry;PL;PLN;24.90;kg;1000;GUS DBW;https://dbw.stat.gov.pl;2026-10-01
+```
+
+- `ItemName`: English or Russian product name (matched against catalog)
+- `ProductCategory`: fallback enum (`Vegetables`, `Fruits`, `Dairy`, `MeatPoultry`, `FishSeafood`, `GrainsPasta`, `Bakery`, `LegumesNuts`, `OilsCondiments`, `Beverages`, `ReadyMeals`, `SnacksSweets`, `Frozen`, `Other`)
+- `Country` / `Currency`: ISO code (e.g. `PL` / `PLN` — currencies are never mixed)
+- `PricePerUnit` / `Unit` / `UnitGrams`: numeric price per `UnitGrams` grams
+- `SourceName` / `SourceUrl` / `DataDate` (`YYYY-MM-DD`)
+
 ## License
 
 Free for personal and non-commercial use.

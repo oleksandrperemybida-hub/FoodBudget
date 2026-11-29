@@ -7,6 +7,8 @@
 
 @inject AuthenticationStateProvider AuthStateProvider
 @inject ICatalogService CatalogService
+@inject IUserProfileService ProfileService
+@inject IReferencePriceService ReferencePriceService
 @inject IMacroCalculationService MacroService
 @inject IPriceCalculationService PriceService
 @inject IStringLocalizer<SharedResource> L
@@ -30,7 +32,13 @@ else if (recipe is null)
 else
 {
     var nutrition = ComputeNutrition();
-    var cost = PriceService.CalculateRecipeCost(recipe, targetServings);
+    var cost = PriceService.CalculateRecipeCost(
+        recipe,
+        targetServings,
+        profile?.Country ?? "PL",
+        profile?.Currency ?? "PLN",
+        profile?.PriceCalibrationFactor ?? 1.0m,
+        referencePrices);
 
     <div class="fb-page-header">
         <div>
@@ -79,9 +87,24 @@ else
                 <div class="col-4">
                     <div class="text-muted small">@L["Recipes_EstCost"]</div>
                     <strong class="fs-5">
-                        @(cost.CostForTargetServings.HasValue ? $"{cost.CostForTargetServings:0.00} {cost.Currency}" : L["Recipes_PriceUnknown"])
+                        @if (cost.CostForTargetServings.HasValue)
+                        {
+                            @($"{(cost.IsApproximate ? L["Recipes_ApproxPrefix"].Value + " " : "")}{cost.CostForTargetServings:0.00} {cost.Currency}")
+                        }
+                        else
+                        {
+                            @L["Recipes_PriceUnknown"]
+                        }
                     </strong>
-                    <div class="text-muted small">@L["Nutrition_ApproximateBadge"]</div>
+                    <div class="text-muted small">
+                        @string.Format(L["Recipes_PricesKnownFormat"], cost.KnownPriceIngredientsCount, cost.TotalIngredientsCount)
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(cost.SourceName) && cost.DataDate.HasValue)
+                    {
+                        <div class="text-muted small">
+                            @string.Format(L["Recipes_PriceSourceFormat"], cost.SourceName, cost.DataDate.Value.ToString("yyyy-MM-dd"))
+                        </div>
+                    }
                 </div>
             </div>
         </FbCard>
@@ -113,6 +136,8 @@ else
     private string culture = "en";
     private bool isLoading = true;
     private Recipe? recipe;
+    private UserProfile? profile;
+    private IReadOnlyList<ReferencePrice> referencePrices = [];
     private int targetServings = 2;
 
     protected override async Task OnInitializedAsync()
@@ -120,7 +145,12 @@ else
         culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(userId))
+        {
+            profile = await ProfileService.GetByUserIdAsync(userId);
+        }
 
+        referencePrices = await ReferencePriceService.GetByCountryAsync(profile?.Country ?? "PL");
         recipe = await CatalogService.GetRecipeByIdAsync(Id, userId);
         if (recipe is not null)
         {

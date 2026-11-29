@@ -18,6 +18,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Product> Products => Set<Product>();
     public DbSet<Recipe> Recipes => Set<Recipe>();
     public DbSet<RecipeIngredient> RecipeIngredients => Set<RecipeIngredient>();
+    public DbSet<ReferencePrice> ReferencePrices => Set<ReferencePrice>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -46,9 +47,12 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(p => p.UserId).IsRequired().HasMaxLength(450);
             entity.Property(p => p.DisplayName).HasMaxLength(100);
             entity.Property(p => p.PreferredCulture).IsRequired().HasMaxLength(10).HasDefaultValue("en");
+            entity.Property(p => p.Country).IsRequired().HasMaxLength(10).HasDefaultValue("PL");
             entity.Property(p => p.Currency).IsRequired().HasMaxLength(10).HasDefaultValue("PLN");
             entity.Property(p => p.TimeZoneId).IsRequired().HasMaxLength(64).HasDefaultValue("Europe/Warsaw");
             entity.Property(p => p.BudgetAmount).HasPrecision(18, 2);
+            entity.Property(p => p.WeeklyFoodSpendEstimate).HasPrecision(18, 2);
+            entity.Property(p => p.PriceCalibrationFactor).HasPrecision(5, 2).HasDefaultValue(1.00m);
             entity.Property(p => p.HeightCm).HasPrecision(5, 1);
             entity.Property(p => p.WeightKg).HasPrecision(5, 1);
             entity.Property(p => p.ManualCalorieTarget).HasPrecision(7, 1);
@@ -128,6 +132,24 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
                 .WithMany()
                 .HasForeignKey(ri => ri.ProductId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<ReferencePrice>(entity =>
+        {
+            entity.HasKey(rp => rp.Id);
+            entity.HasIndex(rp => new { rp.Country, rp.Currency });
+            entity.Property(rp => rp.ItemName).IsRequired().HasMaxLength(180);
+            entity.Property(rp => rp.Country).IsRequired().HasMaxLength(10);
+            entity.Property(rp => rp.Currency).IsRequired().HasMaxLength(10);
+            entity.Property(rp => rp.PricePerUnit).HasPrecision(18, 2);
+            entity.Property(rp => rp.Unit).IsRequired().HasMaxLength(20);
+            entity.Property(rp => rp.UnitGrams).HasPrecision(10, 2);
+            entity.Property(rp => rp.SourceName).IsRequired().HasMaxLength(180);
+            entity.Property(rp => rp.SourceUrl).HasMaxLength(400);
+            entity.HasOne(rp => rp.Product)
+                .WithMany()
+                .HasForeignKey(rp => rp.ProductId)
+                .OnDelete(DeleteBehavior.SetNull);
         });
     }
 

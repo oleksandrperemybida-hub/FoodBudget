@@ -117,6 +117,7 @@ FoodBudget.sln
 - **Единая модель для seed и пользовательских данных:** `Product` и `Recipe` имеют nullable `UserId` (`null` — глобальный seed-каталог, не-`null` — пользовательские позиции). `CatalogService` всегда фильтрует по `UserId == null || UserId == userId`, изолируя пользовательские продукты и рецепты.
 - **Seed-каталог:** 36 продуктов и 32 оригинальных двуязычных рецепта (RU+EN) с привязкой к ингредиентам (`RecipeIngredient`), поэтому КБЖУ и ориентировочная стоимость всегда считаются по ингредиентам через `MacroCalculationService` и `PriceCalculationService`.
 - **Честные цены (`PriceCalculationService`):** при отсутствии цены упаковки или несовместимой единице измерения возвращается `Unknown` (`null`) — цены не выдумываются и граммы с миллилитрами без коэффициента не смешиваются.
+- **Справочные цены GUS и калибровка:** выдуманные цены из `SeedData` удалены (`PackagePrice = null`). Добавлены `UserProfile.Country` (по умолчанию `PL`), `WeeklyFoodSpendEstimate`, `PriceCalibrationFactor`, модель `ReferencePrice` и импорт из CSV (`ReferencePriceService`) для данных GUS DBW/BDL. Приоритет расчёта: (1) цена пользователя, (2) справочная цена страны/валюты × коэффициент калибровки (с пометкой «примерно», источником и датой), (3) `Unknown`.
 
 ---
 

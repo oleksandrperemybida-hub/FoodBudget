@@ -354,4 +354,19 @@
   <data name="ProductCat_SnacksSweets" xml:space="preserve"><value>Snacks &amp; Sweets</value></data>
   <data name="ProductCat_Frozen" xml:space="preserve"><value>Frozen</value></data>
   <data name="ProductCat_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Profile_Country" xml:space="preserve"><value>Country</value></data>
+  <data name="Country_PL" xml:space="preserve"><value>Poland (PL)</value></data>
+  <data name="Onboarding_WeeklySpendLabel" xml:space="preserve"><value>How much do you currently spend on food per week? (optional)</value></data>
+  <data name="Onboarding_WeeklySpendHint" xml:space="preserve"><value>Used to calibrate reference prices to your shopping habits.</value></data>
+  <data name="Settings_CalibrationFactor" xml:space="preserve"><value>Reference price calibration factor</value></data>
+  <data name="Settings_CalibrationHint" xml:space="preserve"><value>Multiplier applied to official reference prices (1.00 = baseline).</value></data>
+  <data name="Recipes_ApproxPrefix" xml:space="preserve"><value>approx.</value></data>
+  <data name="Recipes_PricesKnownFormat" xml:space="preserve"><value>Prices known for {0} of {1} products</value></data>
+  <data name="Recipes_PriceSourceFormat" xml:space="preserve"><value>Source: {0} ({1})</value></data>
+  <data name="Products_ImportCsv" xml:space="preserve"><value>Import GUS CSV</value></data>
+  <data name="Products_ImportSuccess" xml:space="preserve"><value>Imported {0} reference prices (skipped: {1}, unmatched: {2}).</value></data>
+  <data name="Products_MarkPurchased" xml:space="preserve"><value>Mark purchased</value></data>
+  <data name="Products_PaidAmountLabel" xml:space="preserve"><value>How much did you pay? (optional)</value></data>
+  <data name="Products_PaidAmountHint" xml:space="preserve"><value>Leave empty to skip, or enter the actual amount paid.</value></data>
+  <data name="Products_PurchaseRecorded" xml:space="preserve"><value>Purchase recorded.</value></data>
 </root>
