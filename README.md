@@ -80,6 +80,10 @@ Chicken breast;MeatPoultry;PL;PLN;24.90;kg;1000;GUS DBW;https://dbw.stat.gov.pl;
 - `PricePerUnit` / `Unit` / `UnitGrams`: numeric price per `UnitGrams` grams
 - `SourceName` / `SourceUrl` / `DataDate` (`YYYY-MM-DD`)
 
+### Deployment & Backups
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for Docker, low-cost VPS/PaaS hosting, HTTPS/HSTS reverse proxy setup, and SQLite backup scripts (`scripts/backup-sqlite.sh`, `scripts/backup-sqlite.ps1`).
+
 ## License
 
 Free for personal and non-commercial use.
