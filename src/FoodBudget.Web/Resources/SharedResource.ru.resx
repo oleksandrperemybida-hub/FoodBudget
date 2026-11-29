@@ -369,4 +369,49 @@
   <data name="Products_PaidAmountLabel" xml:space="preserve"><value>Сколько заплатили? (необязательно)</value></data>
   <data name="Products_PaidAmountHint" xml:space="preserve"><value>Оставьте пустым, чтобы пропустить, или введите фактическую сумму.</value></data>
   <data name="Products_PurchaseRecorded" xml:space="preserve"><value>Покупка отмечена.</value></data>
+  <data name="Nav_Pantry" xml:space="preserve"><value>Кладовая</value></data>
+  <data name="Nav_Expiration" xml:space="preserve"><value>Сроки</value></data>
+  <data name="Pantry_Title" xml:space="preserve"><value>Моя кладовая — FoodBudget</value></data>
+  <data name="Pantry_Heading" xml:space="preserve"><value>Моя кладовая</value></data>
+  <data name="Pantry_Subtitle" xml:space="preserve"><value>Учёт продуктов дома с приоритетом FEFO и историей всех операций.</value></data>
+  <data name="Pantry_AddItem" xml:space="preserve"><value>Добавить в кладовую</value></data>
+  <data name="Pantry_Empty" xml:space="preserve"><value>Кладовая пуста. Добавьте продукты, которые уже есть дома.</value></data>
+  <data name="Pantry_Name" xml:space="preserve"><value>Название продукта</value></data>
+  <data name="Pantry_Quantity" xml:space="preserve"><value>Количество</value></data>
+  <data name="Pantry_Unit" xml:space="preserve"><value>Единица</value></data>
+  <data name="Pantry_PurchaseDate" xml:space="preserve"><value>Дата покупки</value></data>
+  <data name="Pantry_ExpirationDate" xml:space="preserve"><value>Срок годности (необязательно)</value></data>
+  <data name="Pantry_ExpirationType" xml:space="preserve"><value>Тип срока</value></data>
+  <data name="Pantry_StorageLocation" xml:space="preserve"><value>Место хранения</value></data>
+  <data name="Pantry_UseWithinDays" xml:space="preserve"><value>Использовать дней после открытия</value></data>
+  <data name="Pantry_MarkUsed" xml:space="preserve"><value>Списать</value></data>
+  <data name="Pantry_MarkOpened" xml:space="preserve"><value>Открыто</value></data>
+  <data name="Pantry_HistoryTitle" xml:space="preserve"><value>История операций</value></data>
+  <data name="Pantry_HistoryEmpty" xml:space="preserve"><value>Операций пока нет.</value></data>
+  <data name="Pantry_ItemAdded" xml:space="preserve"><value>Добавлено в кладовую!</value></data>
+  <data name="ExpType_UseBy" xml:space="preserve"><value>Годен до (Use By — безопасность)</value></data>
+  <data name="ExpType_BestBefore" xml:space="preserve"><value>Лучше до (Best Before — качество)</value></data>
+  <data name="ExpType_EstimatedExpiry" xml:space="preserve"><value>Примерный срок (оценка)</value></data>
+  <data name="Storage_Refrigerator" xml:space="preserve"><value>Холодильник</value></data>
+  <data name="Storage_Freezer" xml:space="preserve"><value>Морозилка</value></data>
+  <data name="Storage_Pantry" xml:space="preserve"><value>Кладовая / шкаф</value></data>
+  <data name="Storage_RoomTemperature" xml:space="preserve"><value>Комнатная температура</value></data>
+  <data name="Storage_Other" xml:space="preserve"><value>Другое</value></data>
+  <data name="ExpStatus_Expired" xml:space="preserve"><value>Истёк</value></data>
+  <data name="ExpStatus_ExpiringToday" xml:space="preserve"><value>Истекает сегодня</value></data>
+  <data name="ExpStatus_ExpiringSoon" xml:space="preserve"><value>Скоро истекает</value></data>
+  <data name="ExpStatus_Fresh" xml:space="preserve"><value>Свежий</value></data>
+  <data name="ExpStatus_Unknown" xml:space="preserve"><value>Неизвестно</value></data>
+  <data name="PantryOp_Added" xml:space="preserve"><value>Добавлен</value></data>
+  <data name="PantryOp_QuantityChanged" xml:space="preserve"><value>Изменено кол-во</value></data>
+  <data name="PantryOp_Used" xml:space="preserve"><value>Использован</value></data>
+  <data name="PantryOp_Opened" xml:space="preserve"><value>Открыт</value></data>
+  <data name="PantryOp_LocationChanged" xml:space="preserve"><value>Перемещён</value></data>
+  <data name="PantryOp_Removed" xml:space="preserve"><value>Удалён</value></data>
+  <data name="Expiration_Title" xml:space="preserve"><value>Трекер сроков — FoodBudget</value></data>
+  <data name="Expiration_Heading" xml:space="preserve"><value>Трекер сроков годности (FEFO)</value></data>
+  <data name="Expiration_Subtitle" xml:space="preserve"><value>Сортировка по ближайшему сроку. Use By — строгий предел безопасности; Best Before — ориентир качества.</value></data>
+  <data name="Expiration_UnsafeUseBy" xml:space="preserve"><value>Истёк Use By — исключён из рекомендаций</value></data>
+  <data name="Expiration_BestBeforeNote" xml:space="preserve"><value>После Best Before — проверьте качество; не считается автоматически опасным</value></data>
+  <data name="Expiration_DaysLeft" xml:space="preserve"><value>осталось {0} дн.</value></data>
 </root>

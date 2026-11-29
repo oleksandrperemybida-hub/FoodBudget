@@ -1,0 +1,262 @@
+@page "/pantry"
+@attribute [Authorize]
+@rendermode InteractiveServer
+
+@using System.Security.Claims
+
+@inject AuthenticationStateProvider AuthStateProvider
+@inject IPantryService PantryService
+@inject IShelfLifeService ShelfLifeService
+@inject ToastService ToastService
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["Pantry_Title"]</PageTitle>
+<FbToastHost />
+
+<div class="fb-page-header">
+    <div>
+        <h1 class="fb-page-title">@L["Pantry_Heading"]</h1>
+        <p class="fb-page-subtitle">@L["Pantry_Subtitle"]</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <FbButton Variant="secondary" Size="sm" Href="expiration">
+            <FbIcon Name="expiry" />
+            <span>@L["Nav_Expiration"]</span>
+        </FbButton>
+        <FbButton Variant="primary" Size="sm" OnClick="() => showAddModal = true">
+            <FbIcon Name="plus" />
+            <span>@L["Pantry_AddItem"]</span>
+        </FbButton>
+    </div>
+</div>
+
+@if (isLoading)
+{
+    <FbCard><FbSkeleton Height="120px" /></FbCard>
+}
+else if (items.Count == 0)
+{
+    <FbEmptyState Icon="pantry" Title="@L["Pantry_Empty"]" />
+}
+else
+{
+    <div class="fb-grid-cards fb-stagger">
+        @foreach (var item in items)
+        {
+            var eval = ShelfLifeService.Evaluate(item, today);
+            var tone = eval.Status switch
+            {
+                ExpirationStatus.Expired => item.ExpirationType == ExpirationType.UseBy ? "danger" : "warning",
+                ExpirationStatus.ExpiringToday => "danger",
+                ExpirationStatus.ExpiringSoon => "warning",
+                ExpirationStatus.Fresh => "success",
+                _ => "neutral"
+            };
+
+            <FbCard>
+                <div class="fb-card-header">
+                    <FbBadge Tone="@tone">@L[$"ExpStatus_{eval.Status}"]</FbBadge>
+                    <FbBadge Tone="neutral">@L[$"Storage_{item.StorageLocation}"]</FbBadge>
+                </div>
+
+                <h2 class="fb-card-title mb-1">@item.Name</h2>
+                <div class="small text-muted mb-2">
+                    @L[$"ProductCat_{item.Category}"] • <strong>@item.Quantity.ToString("0.##") @item.Unit</strong>
+                </div>
+
+                <div class="small text-muted mb-3">
+                    @L[$"ExpType_{eval.EffectiveType}"]
+                    @if (eval.EffectiveDate.HasValue)
+                    {
+                        <span>— @eval.EffectiveDate.Value.ToString("yyyy-MM-dd")</span>
+                    }
+                    @if (eval.IsEstimated && !string.IsNullOrWhiteSpace(eval.RuleSource))
+                    {
+                        <span>(@eval.RuleSource)</span>
+                    }
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <FbButton Variant="secondary" Size="sm" OnClick="() => UseOnePortionAsync(item)">
+                        <span>@L["Pantry_MarkUsed"]</span>
+                    </FbButton>
+                    @if (!item.OpenedAt.HasValue)
+                    {
+                        <FbButton Variant="ghost" Size="sm" OnClick="() => MarkOpenedAsync(item)">
+                            <span>@L["Pantry_MarkOpened"]</span>
+                        </FbButton>
+                    }
+                    <FbButton Variant="ghost" Size="sm" OnClick="() => DeleteItemAsync(item)">
+                        <FbIcon Name="trash" />
+                    </FbButton>
+                </div>
+            </FbCard>
+        }
+    </div>
+}
+
+<FbCard CssClass="mt-5">
+    <h2 class="fb-card-title mb-3">@L["Pantry_HistoryTitle"]</h2>
+    @if (history.Count == 0)
+    {
+        <p class="text-muted mb-0">@L["Pantry_HistoryEmpty"]</p>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-2 small">
+            @foreach (var tx in history.Take(15))
+            {
+                <div class="d-flex justify-content-between gap-2">
+                    <span>
+                        <strong>@tx.ItemName</strong> — @L[$"PantryOp_{tx.OperationType}"]
+                        @if (tx.QuantityDelta != 0m)
+                        {
+                            <span>(@(tx.QuantityDelta > 0 ? "+" : "")@tx.QuantityDelta.ToString("0.##"))</span>
+                        }
+                    </span>
+                    <span class="text-muted">@tx.CreatedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</span>
+                </div>
+            }
+        </div>
+    }
+</FbCard>
+
+<FbModal IsOpen="@showAddModal" Title="@L["Pantry_AddItem"]" OnClose="() => showAddModal = false">
+    <div class="mb-3">
+        <label class="form-label">@L["Pantry_Name"]</label>
+        <input type="text" class="form-control" maxlength="160" @bind="newItem.Name" />
+    </div>
+    <div class="row g-2 mb-3">
+        <div class="col-6">
+            <label class="form-label">@L["Products_Category"]</label>
+            <select class="form-select" @bind="newItem.Category">
+                @foreach (var cat in Enum.GetValues<ProductCategory>())
+                {
+                    <option value="@cat">@L[$"ProductCat_{cat}"]</option>
+                }
+            </select>
+        </div>
+        <div class="col-6">
+            <label class="form-label">@L["Pantry_StorageLocation"]</label>
+            <select class="form-select" @bind="newItem.StorageLocation">
+                @foreach (var loc in Enum.GetValues<StorageLocation>())
+                {
+                    <option value="@loc">@L[$"Storage_{loc}"]</option>
+                }
+            </select>
+        </div>
+        <div class="col-6">
+            <label class="form-label">@L["Pantry_Quantity"]</label>
+            <input type="number" min="0" step="10" class="form-control" @bind="newItem.Quantity" />
+        </div>
+        <div class="col-6">
+            <label class="form-label">@L["Pantry_Unit"]</label>
+            <input type="text" maxlength="20" class="form-control" @bind="newItem.Unit" />
+        </div>
+        <div class="col-6">
+            <label class="form-label">@L["Pantry_ExpirationType"]</label>
+            <select class="form-select" @bind="newItem.ExpirationType">
+                @foreach (var et in Enum.GetValues<ExpirationType>())
+                {
+                    <option value="@et">@L[$"ExpType_{et}"]</option>
+                }
+            </select>
+        </div>
+        <div class="col-6">
+            <label class="form-label">@L["Pantry_ExpirationDate"]</label>
+            <input type="date" class="form-control" @bind="newItem.ExpirationDate" />
+        </div>
+        <div class="col-6">
+            <label class="form-label">@L["Pantry_PurchaseDate"]</label>
+            <input type="date" class="form-control" @bind="newItem.PurchaseDate" />
+        </div>
+        <div class="col-6">
+            <label class="form-label">@L["Pantry_UseWithinDays"]</label>
+            <input type="number" min="1" max="365" class="form-control" @bind="newItem.UseWithinDaysAfterOpening" />
+        </div>
+    </div>
+    <div class="d-flex justify-content-end gap-2">
+        <FbButton Variant="ghost" OnClick="() => showAddModal = false">@L["Onboarding_Back"]</FbButton>
+        <FbButton Variant="primary" OnClick="AddItemAsync">@L["Common_Save"]</FbButton>
+    </div>
+</FbModal>
+
+@code {
+    private readonly DateOnly today = DateOnly.FromDateTime(DateTime.UtcNow);
+    private string? userId;
+    private bool isLoading = true;
+    private bool showAddModal;
+    private AddPantryItemRequest newItem = new();
+    private IReadOnlyList<PantryItem> items = [];
+    private IReadOnlyList<PantryTransaction> history = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        if (string.IsNullOrEmpty(userId))
+        {
+            isLoading = false;
+            return;
+        }
+
+        isLoading = true;
+        var raw = await PantryService.GetItemsAsync(userId);
+        items = ShelfLifeService.OrderByFefo(raw, today);
+        history = await PantryService.GetHistoryAsync(userId);
+        isLoading = false;
+    }
+
+    private async Task AddItemAsync()
+    {
+        if (string.IsNullOrEmpty(userId) || string.IsNullOrWhiteSpace(newItem.Name))
+        {
+            return;
+        }
+
+        await PantryService.AddItemAsync(userId, newItem);
+        newItem = new AddPantryItemRequest();
+        showAddModal = false;
+        ToastService.Show(L["Pantry_ItemAdded"], ToastLevel.Success);
+        await LoadAsync();
+    }
+
+    private async Task UseOnePortionAsync(PantryItem item)
+    {
+        if (string.IsNullOrEmpty(userId))
+        {
+            return;
+        }
+
+        var deduct = item.Quantity >= 100m ? 100m : item.Quantity;
+        await PantryService.MarkUsedAsync(userId, item.Id, deduct);
+        await LoadAsync();
+    }
+
+    private async Task MarkOpenedAsync(PantryItem item)
+    {
+        if (string.IsNullOrEmpty(userId))
+        {
+            return;
+        }
+
+        await PantryService.MarkOpenedAsync(userId, item.Id, today, item.UseWithinDaysAfterOpening ?? 3);
+        await LoadAsync();
+    }
+
+    private async Task DeleteItemAsync(PantryItem item)
+    {
+        if (string.IsNullOrEmpty(userId))
+        {
+            return;
+        }
+
+        await PantryService.DeleteItemAsync(userId, item.Id);
+        await LoadAsync();
+    }
+}

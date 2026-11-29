@@ -369,4 +369,49 @@
   <data name="Products_PaidAmountLabel" xml:space="preserve"><value>How much did you pay? (optional)</value></data>
   <data name="Products_PaidAmountHint" xml:space="preserve"><value>Leave empty to skip, or enter the actual amount paid.</value></data>
   <data name="Products_PurchaseRecorded" xml:space="preserve"><value>Purchase recorded.</value></data>
+  <data name="Nav_Pantry" xml:space="preserve"><value>My Pantry</value></data>
+  <data name="Nav_Expiration" xml:space="preserve"><value>Expiration</value></data>
+  <data name="Pantry_Title" xml:space="preserve"><value>My Pantry — FoodBudget</value></data>
+  <data name="Pantry_Heading" xml:space="preserve"><value>My Pantry</value></data>
+  <data name="Pantry_Subtitle" xml:space="preserve"><value>Track what you have at home with FEFO priority and full operation history.</value></data>
+  <data name="Pantry_AddItem" xml:space="preserve"><value>Add to pantry</value></data>
+  <data name="Pantry_Empty" xml:space="preserve"><value>Your pantry is empty. Add products you already have at home.</value></data>
+  <data name="Pantry_Name" xml:space="preserve"><value>Product name</value></data>
+  <data name="Pantry_Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Pantry_Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="Pantry_PurchaseDate" xml:space="preserve"><value>Purchase date</value></data>
+  <data name="Pantry_ExpirationDate" xml:space="preserve"><value>Expiration date (optional)</value></data>
+  <data name="Pantry_ExpirationType" xml:space="preserve"><value>Date type</value></data>
+  <data name="Pantry_StorageLocation" xml:space="preserve"><value>Storage location</value></data>
+  <data name="Pantry_UseWithinDays" xml:space="preserve"><value>Use within days after opening</value></data>
+  <data name="Pantry_MarkUsed" xml:space="preserve"><value>Use</value></data>
+  <data name="Pantry_MarkOpened" xml:space="preserve"><value>Opened</value></data>
+  <data name="Pantry_HistoryTitle" xml:space="preserve"><value>Operation History</value></data>
+  <data name="Pantry_HistoryEmpty" xml:space="preserve"><value>No operations recorded yet.</value></data>
+  <data name="Pantry_ItemAdded" xml:space="preserve"><value>Added to pantry!</value></data>
+  <data name="ExpType_UseBy" xml:space="preserve"><value>Use By (safety)</value></data>
+  <data name="ExpType_BestBefore" xml:space="preserve"><value>Best Before (quality)</value></data>
+  <data name="ExpType_EstimatedExpiry" xml:space="preserve"><value>Estimated Expiry (approx.)</value></data>
+  <data name="Storage_Refrigerator" xml:space="preserve"><value>Refrigerator</value></data>
+  <data name="Storage_Freezer" xml:space="preserve"><value>Freezer</value></data>
+  <data name="Storage_Pantry" xml:space="preserve"><value>Pantry</value></data>
+  <data name="Storage_RoomTemperature" xml:space="preserve"><value>Room temperature</value></data>
+  <data name="Storage_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="ExpStatus_Expired" xml:space="preserve"><value>Expired</value></data>
+  <data name="ExpStatus_ExpiringToday" xml:space="preserve"><value>Expires today</value></data>
+  <data name="ExpStatus_ExpiringSoon" xml:space="preserve"><value>Expiring soon</value></data>
+  <data name="ExpStatus_Fresh" xml:space="preserve"><value>Fresh</value></data>
+  <data name="ExpStatus_Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="PantryOp_Added" xml:space="preserve"><value>Added</value></data>
+  <data name="PantryOp_QuantityChanged" xml:space="preserve"><value>Quantity updated</value></data>
+  <data name="PantryOp_Used" xml:space="preserve"><value>Used</value></data>
+  <data name="PantryOp_Opened" xml:space="preserve"><value>Opened</value></data>
+  <data name="PantryOp_LocationChanged" xml:space="preserve"><value>Moved</value></data>
+  <data name="PantryOp_Removed" xml:space="preserve"><value>Removed</value></data>
+  <data name="Expiration_Title" xml:space="preserve"><value>Expiration Tracker — FoodBudget</value></data>
+  <data name="Expiration_Heading" xml:space="preserve"><value>Expiration Tracker (FEFO)</value></data>
+  <data name="Expiration_Subtitle" xml:space="preserve"><value>Sorted by earliest applicable date. Use By dates are strict safety limits; Best Before is quality guidance.</value></data>
+  <data name="Expiration_UnsafeUseBy" xml:space="preserve"><value>Past Use By — excluded from recommendations</value></data>
+  <data name="Expiration_BestBeforeNote" xml:space="preserve"><value>Past Best Before — check smell/appearance; not automatically unsafe</value></data>
+  <data name="Expiration_DaysLeft" xml:space="preserve"><value>{0} d left</value></data>
 </root>

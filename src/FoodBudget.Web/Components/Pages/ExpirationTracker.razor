@@ -1,0 +1,99 @@
+@page "/expiration"
+@attribute [Authorize]
+@rendermode InteractiveServer
+
+@using System.Security.Claims
+
+@inject AuthenticationStateProvider AuthStateProvider
+@inject IPantryService PantryService
+@inject IShelfLifeService ShelfLifeService
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["Expiration_Title"]</PageTitle>
+
+<div class="fb-page-header">
+    <div>
+        <h1 class="fb-page-title">@L["Expiration_Heading"]</h1>
+        <p class="fb-page-subtitle">@L["Expiration_Subtitle"]</p>
+    </div>
+    <FbButton Variant="secondary" Size="sm" Href="pantry">
+        <FbIcon Name="pantry" />
+        <span>@L["Nav_Pantry"]</span>
+    </FbButton>
+</div>
+
+@if (isLoading)
+{
+    <FbCard><FbSkeleton Height="120px" /></FbCard>
+}
+else if (orderedItems.Count == 0)
+{
+    <FbEmptyState Icon="expiry" Title="@L["Pantry_Empty"]" />
+}
+else
+{
+    <div class="fb-grid-cards fb-stagger">
+        @foreach (var item in orderedItems)
+        {
+            var eval = ShelfLifeService.Evaluate(item, today);
+            var tone = eval.Status switch
+            {
+                ExpirationStatus.Expired => eval.IsSafeToRecommend ? "warning" : "danger",
+                ExpirationStatus.ExpiringToday => "danger",
+                ExpirationStatus.ExpiringSoon => "warning",
+                ExpirationStatus.Fresh => "success",
+                _ => "neutral"
+            };
+
+            <FbCard>
+                <div class="fb-card-header">
+                    <FbBadge Tone="@tone">@L[$"ExpStatus_{eval.Status}"]</FbBadge>
+                    @if (eval.DaysRemaining.HasValue && eval.DaysRemaining.Value >= 0)
+                    {
+                        <FbBadge Tone="neutral">@string.Format(L["Expiration_DaysLeft"], eval.DaysRemaining.Value)</FbBadge>
+                    }
+                </div>
+
+                <h2 class="fb-card-title mb-1">@item.Name</h2>
+                <div class="small text-muted mb-2">
+                    @L[$"Storage_{item.StorageLocation}"] • @item.Quantity.ToString("0.##") @item.Unit
+                </div>
+
+                <div class="small mb-2">
+                    <strong>@L[$"ExpType_{eval.EffectiveType}"]</strong>
+                    @if (eval.EffectiveDate.HasValue)
+                    {
+                        <span>: @eval.EffectiveDate.Value.ToString("yyyy-MM-dd")</span>
+                    }
+                </div>
+
+                @if (!eval.IsSafeToRecommend)
+                {
+                    <div class="alert alert-danger py-2 px-3 small mb-0">@L["Expiration_UnsafeUseBy"]</div>
+                }
+                else if (eval.IsPastBestBeforeQualityOnly)
+                {
+                    <div class="alert alert-warning py-2 px-3 small mb-0">@L["Expiration_BestBeforeNote"]</div>
+                }
+            </FbCard>
+        }
+    </div>
+}
+
+@code {
+    private readonly DateOnly today = DateOnly.FromDateTime(DateTime.UtcNow);
+    private bool isLoading = true;
+    private IReadOnlyList<PantryItem> orderedItems = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(userId))
+        {
+            var items = await PantryService.GetItemsAsync(userId);
+            orderedItems = ShelfLifeService.OrderByFefo(items, today);
+        }
+        isLoading = false;
+    }
+}

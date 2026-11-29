@@ -49,10 +49,10 @@
 - [x] Добавить seed-данные (30+ рецептов)
 - [x] Implement PriceCalculationService
 
-### Этап 8: Pantry и Expiration Tracker
-- [ ] Реализовать My Pantry с историей операций
-- [ ] ShelfLifeService для расчета сроков годности
-- [ ] FEFO-алгоритм
+### Этап 8: Pantry и Expiration Tracker ✅
+- [x] Реализовать My Pantry с историей операций
+- [x] ShelfLifeService для расчета сроков годности
+- [x] FEFO-алгоритм
 
 ### Этап 9: Meal Planner
 - [ ] MealPlanningService
@@ -83,5 +83,5 @@
 ---
 
 ## Текущая задача
-**Этап 8** — My Pantry и Expiration Tracker (3 типа сроков годности, ShelfLifeService, FEFO).
+**Этап 9** — Meal Planner (`MealPlanningService` с приоритетами: аллергены, сроки FEFO, цели, бюджет, продукты дома).
 Известные проблемы: нет.
