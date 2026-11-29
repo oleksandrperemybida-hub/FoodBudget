@@ -282,4 +282,91 @@
   <data name="Nutrition_ManualFat" xml:space="preserve"><value>Fat (g)</value></data>
   <data name="Nutrition_ManualCarbs" xml:space="preserve"><value>Carbs (g)</value></data>
   <data name="Nutrition_ManualFiber" xml:space="preserve"><value>Fiber (g)</value></data>
+  <data name="Nav_Recipes" xml:space="preserve"><value>Recipes</value></data>
+  <data name="Nav_Products" xml:space="preserve"><value>Products</value></data>
+  <data name="Recipes_Title" xml:space="preserve"><value>Recipe Library — FoodBudget</value></data>
+  <data name="Recipes_Heading" xml:space="preserve"><value>Recipe Library</value></data>
+  <data name="Recipes_Subtitle" xml:space="preserve"><value>Original RU/EN recipes with ingredient-calculated nutrition and estimated cost.</value></data>
+  <data name="Recipes_SearchPlaceholder" xml:space="preserve"><value>Search recipes or cuisines...</value></data>
+  <data name="Recipes_AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="Recipes_AllTypes" xml:space="preserve"><value>All types</value></data>
+  <data name="Recipes_RespectAllergens" xml:space="preserve"><value>Exclude my allergens</value></data>
+  <data name="Recipes_AddCustom" xml:space="preserve"><value>New recipe</value></data>
+  <data name="Recipes_Empty" xml:space="preserve"><value>No recipes match your filters.</value></data>
+  <data name="Recipes_Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Recipes_Servings" xml:space="preserve"><value>Servings</value></data>
+  <data name="Recipes_PerServing" xml:space="preserve"><value>Per serving</value></data>
+  <data name="Recipes_Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Recipes_ForServings" xml:space="preserve"><value>For {0} serv.</value></data>
+  <data name="Recipes_EstCost" xml:space="preserve"><value>Est. cost</value></data>
+  <data name="Recipes_PriceUnknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Recipes_Ingredients" xml:space="preserve"><value>Ingredients</value></data>
+  <data name="Recipes_Instructions" xml:space="preserve"><value>Instructions</value></data>
+  <data name="Recipes_NutritionBreakdown" xml:space="preserve"><value>Nutrition (approximate, from ingredients)</value></data>
+  <data name="Recipes_BackToLibrary" xml:space="preserve"><value>Back to recipes</value></data>
+  <data name="Recipes_NotFound" xml:space="preserve"><value>Recipe not found.</value></data>
+  <data name="Recipes_CustomSaved" xml:space="preserve"><value>Custom recipe created!</value></data>
+  <data name="Recipes_NameEn" xml:space="preserve"><value>Name (EN)</value></data>
+  <data name="Recipes_NameRu" xml:space="preserve"><value>Name (RU)</value></data>
+  <data name="Recipes_Description" xml:space="preserve"><value>Short description</value></data>
+  <data name="Recipes_TimeMinutes" xml:space="preserve"><value>Cooking time (min)</value></data>
+  <data name="Recipes_BaseServings" xml:space="preserve"><value>Base servings</value></data>
+  <data name="Recipes_AddIngredient" xml:space="preserve"><value>Add ingredient</value></data>
+  <data name="Recipes_Grams" xml:space="preserve"><value>Grams (g)</value></data>
+  <data name="RecipeCat_Breakfast" xml:space="preserve"><value>Breakfast</value></data>
+  <data name="RecipeCat_Lunch" xml:space="preserve"><value>Lunch</value></data>
+  <data name="RecipeCat_Dinner" xml:space="preserve"><value>Dinner</value></data>
+  <data name="RecipeCat_Snack" xml:space="preserve"><value>Snack</value></data>
+  <data name="RecipeCat_Soup" xml:space="preserve"><value>Soup</value></data>
+  <data name="RecipeCat_Salad" xml:space="preserve"><value>Salad</value></data>
+  <data name="RecipeCat_Dessert" xml:space="preserve"><value>Dessert</value></data>
+  <data name="RecipeCat_QuickMeal" xml:space="preserve"><value>Quick meal</value></data>
+  <data name="RecipeType_FullCooking" xml:space="preserve"><value>Full cooking</value></data>
+  <data name="RecipeType_SemiPrepared" xml:space="preserve"><value>Semi-prepared</value></data>
+  <data name="RecipeType_ReadyToEat" xml:space="preserve"><value>Ready-to-eat</value></data>
+  <data name="Products_Title" xml:space="preserve"><value>Product Catalog — FoodBudget</value></data>
+  <data name="Products_Heading" xml:space="preserve"><value>Product Catalog</value></data>
+  <data name="Products_Subtitle" xml:space="preserve"><value>Raw ingredients, semi-finished items, prepared meals, and packaged foods.</value></data>
+  <data name="Products_SearchPlaceholder" xml:space="preserve"><value>Search products or brands...</value></data>
+  <data name="Products_AddCustom" xml:space="preserve"><value>Add product</value></data>
+  <data name="Products_CustomSaved" xml:space="preserve"><value>Product added to your catalog!</value></data>
+  <data name="Products_Brand" xml:space="preserve"><value>Brand (optional)</value></data>
+  <data name="Products_Type" xml:space="preserve"><value>Product type</value></data>
+  <data name="Products_Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Products_PackageSize" xml:space="preserve"><value>Package weight/size (g)</value></data>
+  <data name="Products_PackagePrice" xml:space="preserve"><value>Package price (optional)</value></data>
+  <data name="Products_Per100g" xml:space="preserve"><value>per 100 g</value></data>
+  <data name="ProductType_RawIngredient" xml:space="preserve"><value>Raw ingredient</value></data>
+  <data name="ProductType_PreparedMeal" xml:space="preserve"><value>Prepared meal</value></data>
+  <data name="ProductType_SemiFinished" xml:space="preserve"><value>Semi-finished</value></data>
+  <data name="ProductType_PackagedFood" xml:space="preserve"><value>Packaged food</value></data>
+  <data name="ProductCat_Vegetables" xml:space="preserve"><value>Vegetables</value></data>
+  <data name="ProductCat_Fruits" xml:space="preserve"><value>Fruits</value></data>
+  <data name="ProductCat_Dairy" xml:space="preserve"><value>Dairy</value></data>
+  <data name="ProductCat_MeatPoultry" xml:space="preserve"><value>Meat &amp; Poultry</value></data>
+  <data name="ProductCat_FishSeafood" xml:space="preserve"><value>Fish &amp; Seafood</value></data>
+  <data name="ProductCat_GrainsPasta" xml:space="preserve"><value>Grains &amp; Pasta</value></data>
+  <data name="ProductCat_Bakery" xml:space="preserve"><value>Bakery</value></data>
+  <data name="ProductCat_LegumesNuts" xml:space="preserve"><value>Legumes &amp; Nuts</value></data>
+  <data name="ProductCat_OilsCondiments" xml:space="preserve"><value>Oils &amp; Condiments</value></data>
+  <data name="ProductCat_Beverages" xml:space="preserve"><value>Beverages</value></data>
+  <data name="ProductCat_ReadyMeals" xml:space="preserve"><value>Ready meals</value></data>
+  <data name="ProductCat_SnacksSweets" xml:space="preserve"><value>Snacks &amp; Sweets</value></data>
+  <data name="ProductCat_Frozen" xml:space="preserve"><value>Frozen</value></data>
+  <data name="ProductCat_Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Profile_Country" xml:space="preserve"><value>Country</value></data>
+  <data name="Country_PL" xml:space="preserve"><value>Poland (PL)</value></data>
+  <data name="Onboarding_WeeklySpendLabel" xml:space="preserve"><value>How much do you currently spend on food per week? (optional)</value></data>
+  <data name="Onboarding_WeeklySpendHint" xml:space="preserve"><value>Used to calibrate reference prices to your shopping habits.</value></data>
+  <data name="Settings_CalibrationFactor" xml:space="preserve"><value>Reference price calibration factor</value></data>
+  <data name="Settings_CalibrationHint" xml:space="preserve"><value>Multiplier applied to official reference prices (1.00 = baseline).</value></data>
+  <data name="Recipes_ApproxPrefix" xml:space="preserve"><value>approx.</value></data>
+  <data name="Recipes_PricesKnownFormat" xml:space="preserve"><value>Prices known for {0} of {1} products</value></data>
+  <data name="Recipes_PriceSourceFormat" xml:space="preserve"><value>Source: {0} ({1})</value></data>
+  <data name="Products_ImportCsv" xml:space="preserve"><value>Import GUS CSV</value></data>
+  <data name="Products_ImportSuccess" xml:space="preserve"><value>Imported {0} reference prices (skipped: {1}, unmatched: {2}).</value></data>
+  <data name="Products_MarkPurchased" xml:space="preserve"><value>Mark purchased</value></data>
+  <data name="Products_PaidAmountLabel" xml:space="preserve"><value>How much did you pay? (optional)</value></data>
+  <data name="Products_PaidAmountHint" xml:space="preserve"><value>Leave empty to skip, or enter the actual amount paid.</value></data>
+  <data name="Products_PurchaseRecorded" xml:space="preserve"><value>Purchase recorded.</value></data>
 </root>

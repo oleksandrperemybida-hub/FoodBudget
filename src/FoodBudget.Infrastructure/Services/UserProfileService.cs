@@ -89,12 +89,28 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
 
         profile.DisplayName = TrimOrNull(request.DisplayName, 100);
         profile.PreferredCulture = NormalizeCulture(request.PreferredCulture);
+        profile.Country = string.IsNullOrWhiteSpace(request.Country) ? "PL" : request.Country.Trim().ToUpperInvariant();
         profile.Currency = NormalizeCurrency(request.Currency);
         profile.TimeZoneId = string.IsNullOrWhiteSpace(request.TimeZoneId) ? "Europe/Warsaw" : request.TimeZoneId.Trim();
         profile.MeasurementSystem = request.MeasurementSystem;
         profile.HouseholdSize = Math.Clamp(request.HouseholdSize, 1, 20);
         profile.BudgetAmount = request.BudgetAmount < 0 ? 0 : decimal.Round(request.BudgetAmount, 2);
         profile.BudgetPeriod = request.BudgetPeriod;
+        profile.WeeklyFoodSpendEstimate = request.WeeklyFoodSpendEstimate is > 0m
+            ? decimal.Round(request.WeeklyFoodSpendEstimate.Value, 2)
+            : null;
+
+        if (request.PriceCalibrationFactor is > 0m)
+        {
+            profile.PriceCalibrationFactor = Math.Clamp(decimal.Round(request.PriceCalibrationFactor.Value, 2), 0.25m, 5.00m);
+        }
+        else if (profile.WeeklyFoodSpendEstimate is > 0m)
+        {
+            // Baseline reference: ~150 PLN/person/week; calibrated within [0.50, 2.50]
+            var baseline = 150m * profile.HouseholdSize;
+            profile.PriceCalibrationFactor = Math.Clamp(decimal.Round(profile.WeeklyFoodSpendEstimate.Value / baseline, 2), 0.50m, 2.50m);
+        }
+
         profile.NutritionMode = request.NutritionMode;
         profile.Age = request.Age is >= 1 and <= 120 ? request.Age : null;
         profile.HeightCm = request.HeightCm is >= 50m and <= 260m ? decimal.Round(request.HeightCm.Value, 1) : null;

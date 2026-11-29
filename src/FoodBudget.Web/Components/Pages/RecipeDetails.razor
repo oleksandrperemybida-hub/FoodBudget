@@ -1,0 +1,179 @@
+@page "/recipes/{Id:guid}"
+@attribute [Authorize]
+@rendermode InteractiveServer
+
+@using System.Globalization
+@using System.Security.Claims
+
+@inject AuthenticationStateProvider AuthStateProvider
+@inject ICatalogService CatalogService
+@inject IUserProfileService ProfileService
+@inject IReferencePriceService ReferencePriceService
+@inject IMacroCalculationService MacroService
+@inject IPriceCalculationService PriceService
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@(recipe?.GetLocalizedName(culture) ?? L["Recipes_Title"])</PageTitle>
+
+<div class="mb-3">
+    <FbButton Variant="ghost" Size="sm" Href="recipes">
+        <span>← @L["Recipes_BackToLibrary"]</span>
+    </FbButton>
+</div>
+
+@if (isLoading)
+{
+    <FbCard><FbSkeleton Height="200px" /></FbCard>
+}
+else if (recipe is null)
+{
+    <FbEmptyState Icon="recipes" Title="@L["Recipes_NotFound"]" />
+}
+else
+{
+    var nutrition = ComputeNutrition();
+    var cost = PriceService.CalculateRecipeCost(
+        recipe,
+        targetServings,
+        profile?.Country ?? "PL",
+        profile?.Currency ?? "PLN",
+        profile?.PriceCalibrationFactor ?? 1.0m,
+        referencePrices);
+
+    <div class="fb-page-header">
+        <div>
+            <div class="d-flex flex-wrap gap-2 mb-2">
+                <FbBadge Tone="primary">@L[$"RecipeCat_{recipe.Category}"]</FbBadge>
+                <FbBadge Tone="neutral">@L[$"RecipeType_{recipe.RecipeType}"]</FbBadge>
+                <FbBadge Tone="info">@string.Format(L["Recipes_Minutes"], recipe.CookingTimeMinutes)</FbBadge>
+            </div>
+            <h1 class="fb-page-title">@recipe.GetLocalizedName(culture)</h1>
+            <p class="fb-page-subtitle">@recipe.GetLocalizedDescription(culture)</p>
+        </div>
+
+        <div style="min-width: 160px;">
+            <label for="servings-input" class="form-label">@L["Recipes_Servings"]</label>
+            <input id="servings-input" type="number" min="1" max="20" class="form-control" @bind="targetServings" @bind:event="oninput" />
+        </div>
+    </div>
+
+    @if (recipe.Allergens.Count > 0)
+    {
+        <div class="alert alert-warning mb-4" role="note">
+            <strong>@L["Profile_Allergens"]:</strong>
+            @string.Join(", ", recipe.Allergens.Select(a => L[$"Allergen_{a}"].Value)).
+            @L["Onboarding_AllergenDisclaimer"]
+        </div>
+    }
+
+    <div class="fb-settings-grid">
+        <FbCard>
+            <h2 class="fb-card-title mb-3">@L["Recipes_NutritionBreakdown"]</h2>
+            <div class="row g-3 text-center">
+                <div class="col-4">
+                    <div class="text-muted small">@L["Recipes_PerServing"]</div>
+                    <strong class="fs-5">@nutrition.PerServing.Calories @L["Nutrition_KcalUnit"]</strong>
+                    <div class="text-muted small">
+                        @nutrition.PerServing.ProteinG / @nutrition.PerServing.FatG / @nutrition.PerServing.CarbsG @L["Nutrition_GramUnit"]
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="text-muted small">@string.Format(L["Recipes_ForServings"], targetServings)</div>
+                    <strong class="fs-5">@nutrition.ForTargetServings.Calories @L["Nutrition_KcalUnit"]</strong>
+                    <div class="text-muted small">
+                        @nutrition.ForTargetServings.ProteinG / @nutrition.ForTargetServings.FatG / @nutrition.ForTargetServings.CarbsG @L["Nutrition_GramUnit"]
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="text-muted small">@L["Recipes_EstCost"]</div>
+                    <strong class="fs-5">
+                        @if (cost.CostForTargetServings.HasValue)
+                        {
+                            @($"{(cost.IsApproximate ? L["Recipes_ApproxPrefix"].Value + " " : "")}{cost.CostForTargetServings:0.00} {cost.Currency}")
+                        }
+                        else
+                        {
+                            @L["Recipes_PriceUnknown"]
+                        }
+                    </strong>
+                    <div class="text-muted small">
+                        @string.Format(L["Recipes_PricesKnownFormat"], cost.KnownPriceIngredientsCount, cost.TotalIngredientsCount)
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(cost.SourceName) && cost.DataDate.HasValue)
+                    {
+                        <div class="text-muted small">
+                            @string.Format(L["Recipes_PriceSourceFormat"], cost.SourceName, cost.DataDate.Value.ToString("yyyy-MM-dd"))
+                        </div>
+                    }
+                </div>
+            </div>
+        </FbCard>
+
+        <FbCard>
+            <h2 class="fb-card-title mb-3">@L["Recipes_Ingredients"]</h2>
+            <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                @foreach (var ing in recipe.Ingredients)
+                {
+                    var scaledGrams = decimal.Round(ing.Grams / Math.Max(1, recipe.BaseServings) * targetServings, 1);
+                    <li class="d-flex justify-content-between gap-2">
+                        <span>@(ing.Product?.GetLocalizedName(culture) ?? "—")</span>
+                        <strong>@scaledGrams g</strong>
+                    </li>
+                }
+            </ul>
+        </FbCard>
+    </div>
+
+    <FbCard CssClass="mt-4">
+        <h2 class="fb-card-title mb-2">@L["Recipes_Instructions"]</h2>
+        <p class="mb-0" style="white-space: pre-line;">@recipe.GetLocalizedInstructions(culture)</p>
+    </FbCard>
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+
+    private string culture = "en";
+    private bool isLoading = true;
+    private Recipe? recipe;
+    private UserProfile? profile;
+    private IReadOnlyList<ReferencePrice> referencePrices = [];
+    private int targetServings = 2;
+
+    protected override async Task OnInitializedAsync()
+    {
+        culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(userId))
+        {
+            profile = await ProfileService.GetByUserIdAsync(userId);
+        }
+
+        referencePrices = await ReferencePriceService.GetByCountryAsync(profile?.Country ?? "PL");
+        recipe = await CatalogService.GetRecipeByIdAsync(Id, userId);
+        if (recipe is not null)
+        {
+            targetServings = recipe.BaseServings;
+        }
+
+        isLoading = false;
+    }
+
+    private RecipeNutritionSummary ComputeNutrition()
+    {
+        var inputs = recipe!.Ingredients
+            .Where(i => i.Product is not null)
+            .Select(i => new IngredientNutritionInput(
+                i.Grams,
+                new NutritionValues(
+                    i.Product!.CaloriesPer100g,
+                    i.Product.ProteinPer100g,
+                    i.Product.FatPer100g,
+                    i.Product.CarbsPer100g,
+                    i.Product.FiberPer100g),
+                i.Product.IsLabelData));
+
+        return MacroService.CalculateRecipeNutrition(inputs, recipe.BaseServings, targetServings);
+    }
+}

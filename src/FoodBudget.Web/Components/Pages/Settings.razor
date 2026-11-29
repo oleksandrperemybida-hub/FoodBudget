@@ -59,7 +59,13 @@ else
                         <option value="@MeasurementSystem.Imperial">@L["Profile_Imperial"]</option>
                     </select>
                 </div>
-                <div class="col-12">
+                <div class="col-md-6">
+                    <label for="set-country" class="form-label">@L["Profile_Country"]</label>
+                    <select id="set-country" class="form-select" @bind="model.Country">
+                        <option value="PL">@L["Country_PL"]</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
                     <label for="set-tz" class="form-label">@L["Profile_TimeZone"]</label>
                     <select id="set-tz" class="form-select" @bind="model.TimeZoneId">
                         @foreach (var tz in commonTimeZones)
@@ -95,6 +101,11 @@ else
                 <div class="col-md-6">
                     <label for="set-currency" class="form-label">@L["Profile_Currency"]</label>
                     <input id="set-currency" type="text" maxlength="10" class="form-control" @bind="model.Currency" />
+                </div>
+                <div class="col-12">
+                    <label for="set-calibration" class="form-label">@L["Settings_CalibrationFactor"]</label>
+                    <input id="set-calibration" type="number" step="0.05" min="0.25" max="5.00" class="form-control" @bind="model.PriceCalibrationFactor" />
+                    <div class="form-text text-muted">@L["Settings_CalibrationHint"]</div>
                 </div>
             </div>
         </FbCard>
@@ -282,12 +293,15 @@ else
         {
             DisplayName = profile.DisplayName,
             PreferredCulture = profile.PreferredCulture,
+            Country = profile.Country,
             Currency = profile.Currency,
             TimeZoneId = commonTimeZones.Contains(profile.TimeZoneId) ? profile.TimeZoneId : "Europe/Warsaw",
             MeasurementSystem = profile.MeasurementSystem,
             HouseholdSize = profile.HouseholdSize,
             BudgetAmount = profile.BudgetAmount,
             BudgetPeriod = profile.BudgetPeriod,
+            WeeklyFoodSpendEstimate = profile.WeeklyFoodSpendEstimate,
+            PriceCalibrationFactor = profile.PriceCalibrationFactor,
             NutritionMode = profile.NutritionMode,
             Age = profile.Age,
             HeightCm = profile.HeightCm,

@@ -282,4 +282,91 @@
   <data name="Nutrition_ManualFat" xml:space="preserve"><value>Жиры (г)</value></data>
   <data name="Nutrition_ManualCarbs" xml:space="preserve"><value>Углеводы (г)</value></data>
   <data name="Nutrition_ManualFiber" xml:space="preserve"><value>Клетчатка (г)</value></data>
+  <data name="Nav_Recipes" xml:space="preserve"><value>Рецепты</value></data>
+  <data name="Nav_Products" xml:space="preserve"><value>Продукты</value></data>
+  <data name="Recipes_Title" xml:space="preserve"><value>База рецептов — FoodBudget</value></data>
+  <data name="Recipes_Heading" xml:space="preserve"><value>База рецептов</value></data>
+  <data name="Recipes_Subtitle" xml:space="preserve"><value>Оригинальные рецепты RU/EN с расчётом КБЖУ по ингредиентам и ориентировочной стоимостью.</value></data>
+  <data name="Recipes_SearchPlaceholder" xml:space="preserve"><value>Поиск рецептов или кухонь...</value></data>
+  <data name="Recipes_AllCategories" xml:space="preserve"><value>Все категории</value></data>
+  <data name="Recipes_AllTypes" xml:space="preserve"><value>Все типы</value></data>
+  <data name="Recipes_RespectAllergens" xml:space="preserve"><value>Исключить мои аллергены</value></data>
+  <data name="Recipes_AddCustom" xml:space="preserve"><value>Новый рецепт</value></data>
+  <data name="Recipes_Empty" xml:space="preserve"><value>По выбранным фильтрам рецепты не найдены.</value></data>
+  <data name="Recipes_Minutes" xml:space="preserve"><value>{0} мин</value></data>
+  <data name="Recipes_Servings" xml:space="preserve"><value>Порции</value></data>
+  <data name="Recipes_PerServing" xml:space="preserve"><value>На порцию</value></data>
+  <data name="Recipes_Total" xml:space="preserve"><value>Всего</value></data>
+  <data name="Recipes_ForServings" xml:space="preserve"><value>На {0} порц.</value></data>
+  <data name="Recipes_EstCost" xml:space="preserve"><value>Оценка цены</value></data>
+  <data name="Recipes_PriceUnknown" xml:space="preserve"><value>Неизвестно</value></data>
+  <data name="Recipes_Ingredients" xml:space="preserve"><value>Ингредиенты</value></data>
+  <data name="Recipes_Instructions" xml:space="preserve"><value>Приготовление</value></data>
+  <data name="Recipes_NutritionBreakdown" xml:space="preserve"><value>Пищевая ценность (приблизительно, по ингредиентам)</value></data>
+  <data name="Recipes_BackToLibrary" xml:space="preserve"><value>К списку рецептов</value></data>
+  <data name="Recipes_NotFound" xml:space="preserve"><value>Рецепт не найден.</value></data>
+  <data name="Recipes_CustomSaved" xml:space="preserve"><value>Пользовательский рецепт создан!</value></data>
+  <data name="Recipes_NameEn" xml:space="preserve"><value>Название (EN)</value></data>
+  <data name="Recipes_NameRu" xml:space="preserve"><value>Название (RU)</value></data>
+  <data name="Recipes_Description" xml:space="preserve"><value>Краткое описание</value></data>
+  <data name="Recipes_TimeMinutes" xml:space="preserve"><value>Время готовки (мин)</value></data>
+  <data name="Recipes_BaseServings" xml:space="preserve"><value>Базовых порций</value></data>
+  <data name="Recipes_AddIngredient" xml:space="preserve"><value>Добавить ингредиент</value></data>
+  <data name="Recipes_Grams" xml:space="preserve"><value>Граммы (г)</value></data>
+  <data name="RecipeCat_Breakfast" xml:space="preserve"><value>Завтрак</value></data>
+  <data name="RecipeCat_Lunch" xml:space="preserve"><value>Обед</value></data>
+  <data name="RecipeCat_Dinner" xml:space="preserve"><value>Ужин</value></data>
+  <data name="RecipeCat_Snack" xml:space="preserve"><value>Перекус</value></data>
+  <data name="RecipeCat_Soup" xml:space="preserve"><value>Суп</value></data>
+  <data name="RecipeCat_Salad" xml:space="preserve"><value>Салат</value></data>
+  <data name="RecipeCat_Dessert" xml:space="preserve"><value>Десерт</value></data>
+  <data name="RecipeCat_QuickMeal" xml:space="preserve"><value>Быстрое блюдо</value></data>
+  <data name="RecipeType_FullCooking" xml:space="preserve"><value>Полная готовка</value></data>
+  <data name="RecipeType_SemiPrepared" xml:space="preserve"><value>Полуфабрикат</value></data>
+  <data name="RecipeType_ReadyToEat" xml:space="preserve"><value>Готовое блюдо</value></data>
+  <data name="Products_Title" xml:space="preserve"><value>База продуктов — FoodBudget</value></data>
+  <data name="Products_Heading" xml:space="preserve"><value>База продуктов</value></data>
+  <data name="Products_Subtitle" xml:space="preserve"><value>Базовые ингредиенты, полуфабрикаты, готовые блюда и упакованные продукты.</value></data>
+  <data name="Products_SearchPlaceholder" xml:space="preserve"><value>Поиск продуктов или брендов...</value></data>
+  <data name="Products_AddCustom" xml:space="preserve"><value>Добавить продукт</value></data>
+  <data name="Products_CustomSaved" xml:space="preserve"><value>Продукт добавлен в ваш каталог!</value></data>
+  <data name="Products_Brand" xml:space="preserve"><value>Бренд (необязательно)</value></data>
+  <data name="Products_Type" xml:space="preserve"><value>Тип продукта</value></data>
+  <data name="Products_Category" xml:space="preserve"><value>Категория</value></data>
+  <data name="Products_PackageSize" xml:space="preserve"><value>Вес/размер упаковки (г)</value></data>
+  <data name="Products_PackagePrice" xml:space="preserve"><value>Цена упаковки (необязательно)</value></data>
+  <data name="Products_Per100g" xml:space="preserve"><value>на 100 г</value></data>
+  <data name="ProductType_RawIngredient" xml:space="preserve"><value>Сырой ингредиент</value></data>
+  <data name="ProductType_PreparedMeal" xml:space="preserve"><value>Готовое блюдо</value></data>
+  <data name="ProductType_SemiFinished" xml:space="preserve"><value>Полуфабрикат</value></data>
+  <data name="ProductType_PackagedFood" xml:space="preserve"><value>Упакованный продукт</value></data>
+  <data name="ProductCat_Vegetables" xml:space="preserve"><value>Овощи</value></data>
+  <data name="ProductCat_Fruits" xml:space="preserve"><value>Фрукты</value></data>
+  <data name="ProductCat_Dairy" xml:space="preserve"><value>Молочные</value></data>
+  <data name="ProductCat_MeatPoultry" xml:space="preserve"><value>Мясо и птица</value></data>
+  <data name="ProductCat_FishSeafood" xml:space="preserve"><value>Рыба и морепродукты</value></data>
+  <data name="ProductCat_GrainsPasta" xml:space="preserve"><value>Крупы и паста</value></data>
+  <data name="ProductCat_Bakery" xml:space="preserve"><value>Выпечка и хлеб</value></data>
+  <data name="ProductCat_LegumesNuts" xml:space="preserve"><value>Бобовые и орехи</value></data>
+  <data name="ProductCat_OilsCondiments" xml:space="preserve"><value>Масла и соусы</value></data>
+  <data name="ProductCat_Beverages" xml:space="preserve"><value>Напитки</value></data>
+  <data name="ProductCat_ReadyMeals" xml:space="preserve"><value>Готовые блюда</value></data>
+  <data name="ProductCat_SnacksSweets" xml:space="preserve"><value>Снеки и сладости</value></data>
+  <data name="ProductCat_Frozen" xml:space="preserve"><value>Заморозка</value></data>
+  <data name="ProductCat_Other" xml:space="preserve"><value>Другое</value></data>
+  <data name="Profile_Country" xml:space="preserve"><value>Страна</value></data>
+  <data name="Country_PL" xml:space="preserve"><value>Польша (PL)</value></data>
+  <data name="Onboarding_WeeklySpendLabel" xml:space="preserve"><value>Сколько вы сейчас тратите на еду в неделю? (необязательно)</value></data>
+  <data name="Onboarding_WeeklySpendHint" xml:space="preserve"><value>Используется для калибровки справочных цен под ваши привычки покупок.</value></data>
+  <data name="Settings_CalibrationFactor" xml:space="preserve"><value>Коэффициент калибровки справочных цен</value></data>
+  <data name="Settings_CalibrationHint" xml:space="preserve"><value>Множитель для официальных справочных цен (1.00 = базовый уровень).</value></data>
+  <data name="Recipes_ApproxPrefix" xml:space="preserve"><value>примерно</value></data>
+  <data name="Recipes_PricesKnownFormat" xml:space="preserve"><value>Цены известны для {0} из {1} продуктов</value></data>
+  <data name="Recipes_PriceSourceFormat" xml:space="preserve"><value>Источник: {0} ({1})</value></data>
+  <data name="Products_ImportCsv" xml:space="preserve"><value>Импорт CSV (GUS)</value></data>
+  <data name="Products_ImportSuccess" xml:space="preserve"><value>Импортировано справочных цен: {0} (пропущено: {1}, не сопоставлено: {2}).</value></data>
+  <data name="Products_MarkPurchased" xml:space="preserve"><value>Отметить купленным</value></data>
+  <data name="Products_PaidAmountLabel" xml:space="preserve"><value>Сколько заплатили? (необязательно)</value></data>
+  <data name="Products_PaidAmountHint" xml:space="preserve"><value>Оставьте пустым, чтобы пропустить, или введите фактическую сумму.</value></data>
+  <data name="Products_PurchaseRecorded" xml:space="preserve"><value>Покупка отмечена.</value></data>
 </root>

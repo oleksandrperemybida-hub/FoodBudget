@@ -1,0 +1,320 @@
+@page "/recipes"
+@attribute [Authorize]
+@rendermode InteractiveServer
+
+@using System.Globalization
+@using System.Security.Claims
+
+@inject AuthenticationStateProvider AuthStateProvider
+@inject ICatalogService CatalogService
+@inject IUserProfileService ProfileService
+@inject IReferencePriceService ReferencePriceService
+@inject IMacroCalculationService MacroService
+@inject IPriceCalculationService PriceService
+@inject ToastService ToastService
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["Recipes_Title"]</PageTitle>
+<FbToastHost />
+
+<div class="fb-page-header">
+    <div>
+        <h1 class="fb-page-title">@L["Recipes_Heading"]</h1>
+        <p class="fb-page-subtitle">@L["Recipes_Subtitle"]</p>
+    </div>
+    <FbButton Variant="primary" Size="sm" OnClick="() => showCreateModal = true">
+        <FbIcon Name="plus" />
+        <span>@L["Recipes_AddCustom"]</span>
+    </FbButton>
+</div>
+
+<FbCard CssClass="mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <input type="search"
+                   class="form-control"
+                   placeholder="@L["Recipes_SearchPlaceholder"]"
+                   @bind="search"
+                   @bind:event="oninput"
+                   @bind:after="LoadRecipesAsync" />
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" @bind="selectedCategory" @bind:after="LoadRecipesAsync">
+                <option value="">@L["Recipes_AllCategories"]</option>
+                @foreach (var cat in Enum.GetValues<RecipeCategory>())
+                {
+                    <option value="@cat">@L[$"RecipeCat_{cat}"]</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" @bind="selectedType" @bind:after="LoadRecipesAsync">
+                <option value="">@L["Recipes_AllTypes"]</option>
+                @foreach (var t in Enum.GetValues<RecipeType>())
+                {
+                    <option value="@t">@L[$"RecipeType_{t}"]</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <div class="form-check">
+                <input id="rec-allergens" type="checkbox" class="form-check-input" @bind="excludeUserAllergens" @bind:after="LoadRecipesAsync" />
+                <label class="form-check-label" for="rec-allergens">@L["Recipes_RespectAllergens"]</label>
+            </div>
+        </div>
+    </div>
+</FbCard>
+
+@if (isLoading)
+{
+    <div class="fb-grid-cards">
+        <FbCard><FbSkeleton Height="120px" /></FbCard>
+        <FbCard><FbSkeleton Height="120px" /></FbCard>
+        <FbCard><FbSkeleton Height="120px" /></FbCard>
+    </div>
+}
+else if (recipes.Count == 0)
+{
+    <FbEmptyState Icon="recipes" Title="@L["Recipes_Empty"]" />
+}
+else
+{
+    <div class="fb-grid-cards fb-stagger">
+        @foreach (var recipe in recipes)
+        {
+            var nutrition = ComputePerServing(recipe);
+            var cost = PriceService.CalculateRecipeCost(
+                recipe,
+                recipe.BaseServings,
+                profile?.Country ?? "PL",
+                profile?.Currency ?? "PLN",
+                profile?.PriceCalibrationFactor ?? 1.0m,
+                referencePrices);
+
+            <FbCard Interactive="true">
+                <div class="fb-card-header">
+                    <FbBadge Tone="primary">@L[$"RecipeCat_{recipe.Category}"]</FbBadge>
+                    <FbBadge Tone="neutral">@string.Format(L["Recipes_Minutes"], recipe.CookingTimeMinutes)</FbBadge>
+                </div>
+
+                <h2 class="fb-card-title mb-1">
+                    <a href="@($"recipes/{recipe.Id}")">@recipe.GetLocalizedName(culture)</a>
+                </h2>
+                <p class="text-muted small mb-3">@recipe.GetLocalizedDescription(culture)</p>
+
+                <div class="d-flex flex-wrap gap-2 mb-2" style="font-size: 0.8125rem;">
+                    <span><strong>@nutrition.Calories</strong> @L["Nutrition_KcalUnit"]</span>
+                    <span class="text-muted">•</span>
+                    <span>@L["Nutrition_ProteinLabel"]: <strong>@nutrition.ProteinG@L["Nutrition_GramUnit"]</strong></span>
+                    <span class="text-muted">•</span>
+                    <span>
+                        @L["Recipes_EstCost"]:
+                        <strong>
+                            @if (cost.CostPerServing.HasValue)
+                            {
+                                @($"{(cost.IsApproximate ? L["Recipes_ApproxPrefix"].Value + " " : "")}{cost.CostPerServing:0.00} {cost.Currency}")
+                            }
+                            else
+                            {
+                                @L["Recipes_PriceUnknown"]
+                            }
+                        </strong>
+                    </span>
+                </div>
+                <div class="text-muted small mb-3">
+                    @string.Format(L["Recipes_PricesKnownFormat"], cost.KnownPriceIngredientsCount, cost.TotalIngredientsCount)
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                    <span class="text-muted small">@L[$"RecipeType_{recipe.RecipeType}"] • @recipe.GetLocalizedCuisine(culture)</span>
+                    <FbButton Variant="secondary" Size="sm" Href="@($"recipes/{recipe.Id}")">
+                        <FbIcon Name="arrow-right" />
+                    </FbButton>
+                </div>
+            </FbCard>
+        }
+    </div>
+}
+
+<FbModal IsOpen="@showCreateModal" Title="@L["Recipes_AddCustom"]" OnClose="() => showCreateModal = false">
+    <div class="mb-3">
+        <label class="form-label">@L["Recipes_NameEn"]</label>
+        <input type="text" class="form-control" maxlength="180" @bind="newRecipe.NameEn" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">@L["Recipes_NameRu"]</label>
+        <input type="text" class="form-control" maxlength="180" @bind="newRecipe.NameRu" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">@L["Recipes_Description"]</label>
+        <input type="text" class="form-control" maxlength="500" @bind="newRecipe.DescriptionEn" />
+    </div>
+    <div class="row g-2 mb-3">
+        <div class="col-6">
+            <label class="form-label">@L["Products_Category"]</label>
+            <select class="form-select" @bind="newRecipe.Category">
+                @foreach (var cat in Enum.GetValues<RecipeCategory>())
+                {
+                    <option value="@cat">@L[$"RecipeCat_{cat}"]</option>
+                }
+            </select>
+        </div>
+        <div class="col-6">
+            <label class="form-label">@L["Products_Type"]</label>
+            <select class="form-select" @bind="newRecipe.RecipeType">
+                @foreach (var t in Enum.GetValues<RecipeType>())
+                {
+                    <option value="@t">@L[$"RecipeType_{t}"]</option>
+                }
+            </select>
+        </div>
+        <div class="col-6">
+            <label class="form-label">@L["Recipes_TimeMinutes"]</label>
+            <input type="number" min="1" max="600" class="form-control" @bind="newRecipe.CookingTimeMinutes" />
+        </div>
+        <div class="col-6">
+            <label class="form-label">@L["Recipes_BaseServings"]</label>
+            <input type="number" min="1" max="20" class="form-control" @bind="newRecipe.BaseServings" />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">@L["Recipes_Ingredients"]</label>
+        <div class="row g-2 align-items-center mb-2">
+            <div class="col-7">
+                <select class="form-select" @bind="selectedProductId">
+                    @foreach (var prod in allProducts)
+                    {
+                        <option value="@prod.Id">@prod.GetLocalizedName(culture)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-3">
+                <input type="number" min="1" step="10" class="form-control" @bind="selectedGrams" />
+            </div>
+            <div class="col-2">
+                <FbButton Variant="secondary" Size="sm" OnClick="AddIngredientRow">
+                    <FbIcon Name="plus" />
+                </FbButton>
+            </div>
+        </div>
+        @if (newRecipe.Ingredients.Count > 0)
+        {
+            <ul class="list-unstyled small mb-0">
+                @foreach (var ing in newRecipe.Ingredients)
+                {
+                    var pName = allProducts.FirstOrDefault(p => p.Id == ing.ProductId)?.GetLocalizedName(culture) ?? "";
+                    <li>• @pName — @ing.Grams g</li>
+                }
+            </ul>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">@L["Recipes_Instructions"]</label>
+        <textarea class="form-control" rows="3" @bind="newRecipe.InstructionsEn"></textarea>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2">
+        <FbButton Variant="ghost" OnClick="() => showCreateModal = false">@L["Onboarding_Back"]</FbButton>
+        <FbButton Variant="primary" OnClick="CreateRecipeAsync">@L["Common_Save"]</FbButton>
+    </div>
+</FbModal>
+
+@code {
+    private string culture = "en";
+    private string? userId;
+    private UserProfile? profile;
+    private bool isLoading = true;
+    private string? search;
+    private string? selectedCategory;
+    private string? selectedType;
+    private bool excludeUserAllergens = true;
+
+    private IReadOnlyList<Recipe> recipes = [];
+    private IReadOnlyList<Product> allProducts = [];
+    private IReadOnlyList<ReferencePrice> referencePrices = [];
+
+    private bool showCreateModal;
+    private CreateRecipeRequest newRecipe = new();
+    private Guid selectedProductId;
+    private decimal selectedGrams = 100m;
+
+    protected override async Task OnInitializedAsync()
+    {
+        culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(userId))
+        {
+            profile = await ProfileService.GetByUserIdAsync(userId);
+        }
+
+        referencePrices = await ReferencePriceService.GetByCountryAsync(profile?.Country ?? "PL");
+        allProducts = await CatalogService.GetProductsAsync(userId);
+        if (allProducts.Count > 0)
+        {
+            selectedProductId = allProducts[0].Id;
+        }
+
+        await LoadRecipesAsync();
+    }
+
+    private async Task LoadRecipesAsync()
+    {
+        isLoading = true;
+        RecipeCategory? cat = Enum.TryParse<RecipeCategory>(selectedCategory, out var c) ? c : null;
+        RecipeType? type = Enum.TryParse<RecipeType>(selectedType, out var t) ? t : null;
+        var excluded = excludeUserAllergens && profile is not null ? profile.Allergens : null;
+
+        recipes = await CatalogService.GetRecipesAsync(
+            userId,
+            search,
+            cat,
+            type,
+            excluded,
+            vegetarianOnly: profile?.IsVegetarian ?? false,
+            veganOnly: profile?.IsVegan ?? false);
+        isLoading = false;
+    }
+
+    private NutritionValues ComputePerServing(Recipe recipe)
+    {
+        var inputs = recipe.Ingredients
+            .Where(i => i.Product is not null)
+            .Select(i => new IngredientNutritionInput(
+                i.Grams,
+                new NutritionValues(
+                    i.Product!.CaloriesPer100g,
+                    i.Product.ProteinPer100g,
+                    i.Product.FatPer100g,
+                    i.Product.CarbsPer100g,
+                    i.Product.FiberPer100g),
+                i.Product.IsLabelData));
+
+        return MacroService.CalculateRecipeNutrition(inputs, recipe.BaseServings, 1).PerServing;
+    }
+
+    private void AddIngredientRow()
+    {
+        if (selectedProductId != Guid.Empty && selectedGrams > 0m)
+        {
+            newRecipe.Ingredients.Add((selectedProductId, selectedGrams));
+        }
+    }
+
+    private async Task CreateRecipeAsync()
+    {
+        if (string.IsNullOrEmpty(userId)
+            || (string.IsNullOrWhiteSpace(newRecipe.NameEn) && string.IsNullOrWhiteSpace(newRecipe.NameRu)))
+        {
+            return;
+        }
+
+        await CatalogService.CreateCustomRecipeAsync(userId, newRecipe);
+        newRecipe = new CreateRecipeRequest();
+        showCreateModal = false;
+        ToastService.Show(L["Recipes_CustomSaved"], ToastLevel.Success);
+        await LoadRecipesAsync();
+    }
+}
