@@ -492,4 +492,19 @@
   <data name="Currency_CZK" xml:space="preserve"><value>Czech Koruna</value></data>
   <data name="Currency_GBP" xml:space="preserve"><value>British Pound</value></data>
   <data name="Currency_USD" xml:space="preserve"><value>US Dollar</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Prefs_DoNotUse" xml:space="preserve"><value>Do not use (excluded products)</value></data>
+  <data name="Prefs_DoNotUsePlaceholder" xml:space="preserve"><value>Type a product (e.g. grapes, milk, peanuts)...</value></data>
+  <data name="Prefs_DoNotUseWarning" xml:space="preserve"><value>The app only checks ingredient names — always check product packaging yourself.</value></data>
+  <data name="Prefs_Favorites" xml:space="preserve"><value>Favorite products</value></data>
+  <data name="Prefs_FavoritesPlaceholder" xml:space="preserve"><value>Type a favorite product (e.g. salmon, oats)...</value></data>
+  <data name="Prefs_StepTitle" xml:space="preserve"><value>Food preferences</value></data>
+  <data name="Prefs_StepHint" xml:space="preserve"><value>Recipes with excluded products are never recommended. Favorite products get higher priority.</value></data>
+  <data name="Recipes_FromPriceFormat" xml:space="preserve"><value>from {0:0.00} {1} (prices known for {2} of {3} products)</value></data>
+  <data name="Recipes_InsufficientPriceData" xml:space="preserve"><value>Insufficient data</value></data>
+  <data name="Products_NutritionPerPackage" xml:space="preserve"><value>Nutrition per package</value></data>
+  <data name="Dashboard_ExcludedLabel" xml:space="preserve"><value>Excluded products</value></data>
+  <data name="Auth_SessionExpiredMessage" xml:space="preserve">
+    <value>Your session has expired or your account was not found. Please sign in again.</value>
+  </data>
 </root>

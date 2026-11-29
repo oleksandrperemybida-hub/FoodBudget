@@ -6,13 +6,13 @@ A web application that helps users plan meals, manage food inventory, and optimi
 
 ## Features
 
-- **Meal Planning**: Generate 1–7 day meal plans honoring allergens, FEFO pantry items, nutrition mode (including Flexible), cooking time, and tight-budget replanning ("I have less money left")
+- **Meal Planning**: Generate 1–7 day meal plans honoring excluded products, favorite products, 4-day variety cooldown, FEFO pantry items, nutrition mode (including Flexible), cooking time, and tight-budget replanning ("I have less money left")
 - **Food Pantry & Expiration Tracker**: Home inventory with full operation history, 3 distinct expiry types (`Use By`, `Best Before`, `Estimated Expiry`), `USDA FoodKeeper` storage rules, and FEFO sorting
 - **Shopping Lists**: Auto-generated from meal plans with pantry deduction, optional paid-amount tracking, transfer to Pantry, CSV export, and print support
 - **Nutrition Tracking**: Approximate Mifflin-St Jeor calorie & macro targets, manual overrides, Flexible mode without calorie pressure, and ingredient-based recipe calculation
 - **Multi-language Support**: Russian and English
-- **Product & Recipe Catalog**: 36+ products and 32 original bilingual RU/EN recipes with ingredient-based nutrition, serving scaling, allergen filtering, and `PriceCalculationService`
-- **Onboarding & User Profile**: 5-step setup wizard (household size, budget, nutrition mode, optional body metrics, 14 allergens & food preferences) and regional settings
+- **Product & Recipe Catalog**: 44 raw/USDA products and 60 original bilingual RU/EN `FullCooking` recipes with ingredient-based nutrition, serving scaling, excluded-product filtering, and `PriceCalculationService` (zero fabricated prices; partial totals show `from X (prices known for N of M products)`)
+- **Onboarding & User Profile**: Setup wizard (household size, country/currency, budget, nutrition mode, optional body metrics, `ExcludedProducts` & `FavoriteProducts` tag inputs) and regional settings
 - **Responsive Design**: Mobile-first with light/dark themes
 
 ## Tech Stack

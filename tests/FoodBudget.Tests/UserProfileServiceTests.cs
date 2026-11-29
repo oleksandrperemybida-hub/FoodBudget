@@ -1,4 +1,5 @@
 using FoodBudget.Core.Enums;
+using FoodBudget.Core.Exceptions;
 using FoodBudget.Core.Models;
 using FoodBudget.Infrastructure.Data;
 using FoodBudget.Infrastructure.Identity;
@@ -72,10 +73,8 @@ public class UserProfileServiceTests
             WeightKg = 62.5m,
             ActivityLevel = ActivityLevel.Active,
             BiologicalSex = BiologicalSex.Female,
-            Allergens = [Allergen.Peanuts, Allergen.Milk, Allergen.Peanuts],
-            IsVegetarian = true,
-            FavoriteFoods = "oats, berries",
-            FavoriteCuisines = "Mediterranean"
+            ExcludedProducts = ["peanuts", "milk", "Peanuts"],
+            FavoriteProducts = ["oats", "berries"]
         });
 
         Assert.True(saved.OnboardingCompleted);
@@ -85,9 +84,10 @@ public class UserProfileServiceTests
         Assert.Equal(3, saved.HouseholdSize);
         Assert.Equal(350.50m, saved.BudgetAmount);
         Assert.Equal(NutritionMode.Maintenance, saved.NutritionMode);
-        Assert.Equal(2, saved.Allergens.Count);
-        Assert.Contains(Allergen.Peanuts, saved.Allergens);
-        Assert.Contains(Allergen.Milk, saved.Allergens);
+        Assert.Equal(2, saved.ExcludedProducts.Count);
+        Assert.Contains("peanuts", saved.ExcludedProducts);
+        Assert.Contains("milk", saved.ExcludedProducts);
+        Assert.Equal(2, saved.FavoriteProducts.Count);
 
         var reloaded = await service.GetByUserIdAsync(user.Id);
         Assert.NotNull(reloaded);
@@ -112,7 +112,7 @@ public class UserProfileServiceTests
             DisplayName = "User A",
             BudgetAmount = 500m,
             Currency = "PLN",
-            Allergens = [Allergen.Gluten]
+            ExcludedProducts = ["gluten"]
         });
 
         // User B must not see User A's profile
@@ -125,7 +125,7 @@ public class UserProfileServiceTests
             DisplayName = "User B",
             BudgetAmount = 120m,
             Currency = "USD",
-            Allergens = [Allergen.Soy]
+            ExcludedProducts = ["soy"]
         });
 
         var reloadedA = await service.GetByUserIdAsync(userA.Id);
@@ -135,10 +135,10 @@ public class UserProfileServiceTests
         Assert.NotNull(reloadedB);
         Assert.Equal("User A", reloadedA.DisplayName);
         Assert.Equal(500m, reloadedA.BudgetAmount);
-        Assert.Equal([Allergen.Gluten], reloadedA.Allergens);
+        Assert.Equal(["gluten"], reloadedA.ExcludedProducts);
         Assert.Equal("User B", reloadedB.DisplayName);
         Assert.Equal(120m, reloadedB.BudgetAmount);
-        Assert.Equal([Allergen.Soy], reloadedB.Allergens);
+        Assert.Equal(["soy"], reloadedB.ExcludedProducts);
     }
 
     [Fact]
@@ -152,5 +152,45 @@ public class UserProfileServiceTests
         Assert.Equal("CZK", CountryCurrencyCatalog.GetDefaultCurrency("CZ"));
         Assert.Equal("GBP", CountryCurrencyCatalog.GetDefaultCurrency("GB"));
         Assert.Equal("USD", CountryCurrencyCatalog.GetDefaultCurrency("US"));
+    }
+
+    [Fact]
+    public async Task GetOrCreateAsync_AndSaveProfileAsync_ThrowUserNotFoundException_WhenUserDoesNotExist()
+    {
+        var (connection, provider) = await CreateTestContextAsync();
+        await using var _ = connection;
+        await using var __ = provider;
+        await using var scope = provider.CreateAsyncScope();
+
+        var service = scope.ServiceProvider.GetRequiredService<UserProfileService>();
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        const string staleUserId = "deleted-or-stale-user-id";
+
+        await Assert.ThrowsAsync<UserNotFoundException>(() => service.GetOrCreateAsync(staleUserId));
+        await Assert.ThrowsAsync<UserNotFoundException>(() => service.SaveProfileAsync(staleUserId, new UserProfileUpdateRequest
+        {
+            DisplayName = "Ghost"
+        }));
+
+        Assert.Empty(await db.UserProfiles.ToListAsync());
+    }
+
+    [Fact]
+    public async Task GetOrCreateAsync_RepeatedCalls_ReturnSameSingleProfile()
+    {
+        var (connection, provider) = await CreateTestContextAsync();
+        await using var _ = connection;
+        await using var __ = provider;
+        await using var scope = provider.CreateAsyncScope();
+
+        var user = await CreateUserAsync(scope.ServiceProvider, "repeat@foodbudget.local");
+        var service = scope.ServiceProvider.GetRequiredService<UserProfileService>();
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+
+        var first = await service.GetOrCreateAsync(user.Id, defaultDisplayName: "Repeat User", defaultCulture: "ru");
+        var second = await service.GetOrCreateAsync(user.Id, defaultDisplayName: "Other Name", defaultCulture: "en");
+
+        Assert.Equal(first.Id, second.Id);
+        Assert.Equal(1, await db.UserProfiles.CountAsync(p => p.UserId == user.Id));
     }
 }

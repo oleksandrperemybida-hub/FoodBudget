@@ -66,7 +66,18 @@ else
             <div>
                 <span class="text-muted me-2">@L["Recipes_EstCost"]:</span>
                 <strong>
-                    @(totalCost.HasValue ? $"{L["Recipes_ApproxPrefix"]} {totalCost:0.00} {currency}" : L["Recipes_PriceUnknown"])
+                    @if (totalCost.HasValue && knownCount < toBuyItems.Count)
+                    {
+                        @string.Format(L["Recipes_FromPriceFormat"], totalCost.Value, currency, knownCount, toBuyItems.Count)
+                    }
+                    else if (totalCost.HasValue)
+                    {
+                        @($"{L["Recipes_ApproxPrefix"]} {totalCost:0.00} {currency}")
+                    }
+                    else
+                    {
+                        @L["Recipes_InsufficientPriceData"]
+                    }
                 </strong>
             </div>
         </div>

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using FoodBudget.Core.Entities;
 using FoodBudget.Core.Enums;
 using FoodBudget.Infrastructure.Identity;
@@ -45,6 +46,17 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
             c => c.ToList());
 
+        var stringListConverter = new ValueConverter<List<string>, string>(
+            v => JsonSerializer.Serialize(v ?? new List<string>(), (JsonSerializerOptions?)null),
+            v => string.IsNullOrWhiteSpace(v)
+                ? new List<string>()
+                : JsonSerializer.Deserialize<List<string>>(v, (JsonSerializerOptions?)null) ?? new List<string>());
+
+        var stringListComparer = new ValueComparer<List<string>>(
+            (c1, c2) => (c1 ?? new List<string>()).SequenceEqual(c2 ?? new List<string>()),
+            c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
+            c => c.ToList());
+
         builder.Entity<UserProfile>(entity =>
         {
             entity.HasKey(p => p.Id);
@@ -65,13 +77,12 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(p => p.ManualFatG).HasPrecision(6, 1);
             entity.Property(p => p.ManualCarbsG).HasPrecision(6, 1);
             entity.Property(p => p.ManualFiberG).HasPrecision(6, 1);
-            entity.Property(p => p.FavoriteFoods).HasMaxLength(500);
-            entity.Property(p => p.DislikedFoods).HasMaxLength(500);
-            entity.Property(p => p.ForbiddenFoods).HasMaxLength(500);
-            entity.Property(p => p.FavoriteCuisines).HasMaxLength(300);
-            entity.Property(p => p.Allergens)
-                .HasConversion(allergenConverter)
-                .Metadata.SetValueComparer(allergenComparer);
+            entity.Property(p => p.ExcludedProducts)
+                .HasConversion(stringListConverter)
+                .Metadata.SetValueComparer(stringListComparer);
+            entity.Property(p => p.FavoriteProducts)
+                .HasConversion(stringListConverter)
+                .Metadata.SetValueComparer(stringListComparer);
 
             entity.HasOne<ApplicationUser>()
                 .WithOne()

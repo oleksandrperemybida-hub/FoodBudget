@@ -70,24 +70,29 @@ public class MealPlanningServiceTests
             HouseholdSize = 2,
             BudgetAmount = 250m,
             Currency = "PLN",
-            Allergens = [Allergen.Milk, Allergen.Peanuts]
+            ExcludedProducts = ["виноград", "молоко"]
         });
 
         var planner = scope.ServiceProvider.GetRequiredService<IMealPlanningService>();
         var result = await planner.GeneratePlanAsync(userA.Id, new MealPlanGenerateRequest
         {
-            DaysCount = 3,
+            DaysCount = 7,
             MealsPerDay = 3
         });
 
         Assert.True(result.Success);
         Assert.NotNull(result.Plan);
-        Assert.Equal(9, result.Plan.Entries.Count);
+        Assert.Equal(21, result.Plan.Entries.Count);
 
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         var recipeIds = result.Plan.Entries.Where(e => e.RecipeId.HasValue).Select(e => e.RecipeId!.Value).Distinct().ToList();
-        var usedRecipes = await db.Recipes.Where(r => recipeIds.Contains(r.Id)).ToListAsync();
-        Assert.DoesNotContain(usedRecipes, r => r.Allergens.Contains(Allergen.Milk) || r.Allergens.Contains(Allergen.Peanuts));
+        var usedRecipes = await db.Recipes
+            .Include(r => r.Ingredients)
+            .ThenInclude(i => i.Product)
+            .Where(r => recipeIds.Contains(r.Id))
+            .ToListAsync();
+        Assert.DoesNotContain(usedRecipes, r => IngredientMatcher.RecipeMatchesAnyTerm(r, ["виноград", "молоко"]));
+        Assert.True(recipeIds.Count >= 10, $"Expected high variety across 7-day plan, got {recipeIds.Count} distinct recipes.");
 
         // User B must not see User A's plan
         var planForB = await planner.GetLatestPlanAsync(userB.Id);

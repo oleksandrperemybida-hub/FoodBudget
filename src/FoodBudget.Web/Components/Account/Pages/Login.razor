@@ -68,10 +68,18 @@
     [SupplyParameterFromQuery]
     private string? ReturnUrl { get; set; }
 
+    [SupplyParameterFromQuery]
+    private string? Reason { get; set; }
+
     protected override async Task OnInitializedAsync()
     {
         Input ??= new();
         editContext = new EditContext(Input);
+
+        if (string.Equals(Reason, "session_expired", StringComparison.OrdinalIgnoreCase))
+        {
+            errorMessage = L["Auth_SessionExpiredMessage"];
+        }
 
         if (HttpMethods.IsGet(HttpContext.Request.Method))
         {

@@ -38,6 +38,8 @@ public class PantryService(ApplicationDbContext dbContext) : IPantryService
         ArgumentException.ThrowIfNullOrWhiteSpace(userId);
         ArgumentNullException.ThrowIfNull(request);
 
+        await dbContext.EnsureUserExistsAsync(userId, cancellationToken);
+
         var name = request.Name.Trim();
         if (string.IsNullOrWhiteSpace(name))
         {

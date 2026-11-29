@@ -57,12 +57,10 @@ else
         </div>
     </div>
 
-    @if (recipe.Allergens.Count > 0)
+    @if (profile is not null && FoodBudget.Core.Services.IngredientMatcher.RecipeMatchesAnyTerm(recipe, profile.ExcludedProducts))
     {
-        <div class="alert alert-warning mb-4" role="note">
-            <strong>@L["Profile_Allergens"]:</strong>
-            @string.Join(", ", recipe.Allergens.Select(a => L[$"Allergen_{a}"].Value)).
-            @L["Onboarding_AllergenDisclaimer"]
+        <div class="alert alert-danger mb-4" role="note">
+            <strong>@L["Prefs_DoNotUse"]:</strong> @L["Prefs_DoNotUseWarning"]
         </div>
     }
 
@@ -90,18 +88,19 @@ else
                 <div class="@(targetServings != 1 ? "col-4" : "col-6")">
                     <div class="text-muted small">@L["Recipes_EstCost"]</div>
                     <strong class="fs-5">
-                        @if (cost.CostForTargetServings.HasValue)
+                        @if (cost.HasUnknownPrices && cost.CostForTargetServings.HasValue)
+                        {
+                            @string.Format(L["Recipes_FromPriceFormat"], cost.CostForTargetServings.Value, cost.Currency, cost.KnownPriceIngredientsCount, cost.TotalIngredientsCount)
+                        }
+                        else if (cost.CostForTargetServings.HasValue)
                         {
                             @($"{(cost.IsApproximate ? L["Recipes_ApproxPrefix"].Value + " " : "")}{cost.CostForTargetServings:0.00} {cost.Currency}")
                         }
                         else
                         {
-                            @L["Recipes_PriceUnknown"]
+                            @L["Recipes_InsufficientPriceData"]
                         }
                     </strong>
-                    <div class="text-muted small">
-                        @string.Format(L["Recipes_PricesKnownFormat"], cost.KnownPriceIngredientsCount, cost.TotalIngredientsCount)
-                    </div>
                     @if (!string.IsNullOrWhiteSpace(cost.SourceName) && cost.DataDate.HasValue)
                     {
                         <div class="text-muted small">

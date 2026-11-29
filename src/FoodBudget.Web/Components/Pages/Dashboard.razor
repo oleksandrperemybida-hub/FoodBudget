@@ -13,6 +13,7 @@
 @inject IPantryService PantryService
 @inject IShelfLifeService ShelfLifeService
 @inject IShoppingListService ShoppingListService
+@inject NavigationManager Navigation
 @inject IStringLocalizer<SharedResource> L
 
 <PageTitle>@L["Dashboard_Title"]</PageTitle>
@@ -250,7 +251,16 @@
 
         if (string.IsNullOrEmpty(userId)) return;
 
-        profile = await ProfileService.GetOrCreateAsync(userId, defaultDisplayName: null, defaultCulture: culture);
+        try
+        {
+            profile = await ProfileService.GetOrCreateAsync(userId, defaultDisplayName: null, defaultCulture: culture);
+        }
+        catch (UserNotFoundException)
+        {
+            Navigation.NavigateTo("/Account/ForceLogout?reason=session_expired", forceLoad: true);
+            return;
+        }
+
         if (!string.IsNullOrWhiteSpace(profile.DisplayName))
         {
             displayName = profile.DisplayName;
