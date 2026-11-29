@@ -21,6 +21,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<ReferencePrice> ReferencePrices => Set<ReferencePrice>();
     public DbSet<PantryItem> PantryItems => Set<PantryItem>();
     public DbSet<PantryTransaction> PantryTransactions => Set<PantryTransaction>();
+    public DbSet<MealPlan> MealPlans => Set<MealPlan>();
+    public DbSet<MealPlanEntry> MealPlanEntries => Set<MealPlanEntry>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -179,6 +181,34 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(t => t.ItemName).IsRequired().HasMaxLength(160);
             entity.Property(t => t.QuantityDelta).HasPrecision(10, 2);
             entity.Property(t => t.Notes).HasMaxLength(300);
+        });
+
+        builder.Entity<MealPlan>(entity =>
+        {
+            entity.HasKey(p => p.Id);
+            entity.Property(p => p.Id).ValueGeneratedNever();
+            entity.HasIndex(p => new { p.UserId, p.CreatedAtUtc });
+            entity.Property(p => p.UserId).IsRequired().HasMaxLength(450);
+            entity.Property(p => p.BudgetLimit).HasPrecision(18, 2);
+            entity.Property(p => p.Currency).IsRequired().HasMaxLength(10);
+        });
+
+        builder.Entity<MealPlanEntry>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.TitleEn).IsRequired().HasMaxLength(180);
+            entity.Property(e => e.TitleRu).IsRequired().HasMaxLength(180);
+            entity.Property(e => e.CaloriesPerServing).HasPrecision(7, 1);
+            entity.Property(e => e.ProteinPerServing).HasPrecision(6, 1);
+            entity.Property(e => e.FatPerServing).HasPrecision(6, 1);
+            entity.Property(e => e.CarbsPerServing).HasPrecision(6, 1);
+            entity.Property(e => e.EstimatedCost).HasPrecision(18, 2);
+            entity.Property(e => e.Currency).HasMaxLength(10);
+            entity.HasOne(e => e.MealPlan)
+                .WithMany(p => p.Entries)
+                .HasForeignKey(e => e.MealPlanId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 

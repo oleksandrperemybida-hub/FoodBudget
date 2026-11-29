@@ -414,4 +414,32 @@
   <data name="Expiration_UnsafeUseBy" xml:space="preserve"><value>Past Use By — excluded from recommendations</value></data>
   <data name="Expiration_BestBeforeNote" xml:space="preserve"><value>Past Best Before — check smell/appearance; not automatically unsafe</value></data>
   <data name="Expiration_DaysLeft" xml:space="preserve"><value>{0} d left</value></data>
+  <data name="Nav_MealPlanner" xml:space="preserve"><value>Meal Plan</value></data>
+  <data name="Planner_Title" xml:space="preserve"><value>Meal Planner — FoodBudget</value></data>
+  <data name="Planner_Heading" xml:space="preserve"><value>Meal Planner</value></data>
+  <data name="Planner_Subtitle" xml:space="preserve"><value>Personalized meal plans prioritizing allergens, FEFO pantry items, nutrition mode, and budget.</value></data>
+  <data name="Planner_DaysCount" xml:space="preserve"><value>Days</value></data>
+  <data name="Planner_MealsPerDay" xml:space="preserve"><value>Meals per day</value></data>
+  <data name="Planner_MaxCookingTime" xml:space="preserve"><value>Max cooking time (min, optional)</value></data>
+  <data name="Planner_GenerateBtn" xml:space="preserve"><value>Generate plan</value></data>
+  <data name="Planner_LessMoneyBtn" xml:space="preserve"><value>I have less money left</value></data>
+  <data name="Planner_LessMoneyTitle" xml:space="preserve"><value>Replan for remaining budget</value></data>
+  <data name="Planner_RemainingBudget" xml:space="preserve"><value>Remaining budget</value></data>
+  <data name="Planner_RemainingDays" xml:space="preserve"><value>Remaining days</value></data>
+  <data name="Planner_ReplanBtn" xml:space="preserve"><value>Replan menu</value></data>
+  <data name="Planner_Replace" xml:space="preserve"><value>Replace</value></data>
+  <data name="Planner_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Planner_UsesPantry" xml:space="preserve"><value>Uses pantry</value></data>
+  <data name="Planner_MoreProtein" xml:space="preserve"><value>More protein</value></data>
+  <data name="Planner_LessTime" xml:space="preserve"><value>Less time</value></data>
+  <data name="Planner_MoreVeggies" xml:space="preserve"><value>More veggies</value></data>
+  <data name="Planner_Empty" xml:space="preserve"><value>No meal plan yet. Click "Generate plan" above to build one.</value></data>
+  <data name="Planner_NoMatchingRecipes" xml:space="preserve"><value>No recipes matched your strict filters (allergens, diet, cooking time). Try relaxing the time limit or preferences.</value></data>
+  <data name="Planner_PlanNotFound" xml:space="preserve"><value>Meal plan not found.</value></data>
+  <data name="Planner_GeneratedToast" xml:space="preserve"><value>Meal plan generated!</value></data>
+  <data name="Planner_ReplannedToast" xml:space="preserve"><value>Menu replanned for your remaining budget!</value></data>
+  <data name="MealSlot_Breakfast" xml:space="preserve"><value>Breakfast</value></data>
+  <data name="MealSlot_Lunch" xml:space="preserve"><value>Lunch</value></data>
+  <data name="MealSlot_Dinner" xml:space="preserve"><value>Dinner</value></data>
+  <data name="MealSlot_Snack" xml:space="preserve"><value>Snack</value></data>
 </root>
