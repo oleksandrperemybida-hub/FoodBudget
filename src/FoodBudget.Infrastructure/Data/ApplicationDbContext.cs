@@ -19,6 +19,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Recipe> Recipes => Set<Recipe>();
     public DbSet<RecipeIngredient> RecipeIngredients => Set<RecipeIngredient>();
     public DbSet<ReferencePrice> ReferencePrices => Set<ReferencePrice>();
+    public DbSet<PantryItem> PantryItems => Set<PantryItem>();
+    public DbSet<PantryTransaction> PantryTransactions => Set<PantryTransaction>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -150,6 +152,33 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
                 .WithMany()
                 .HasForeignKey(rp => rp.ProductId)
                 .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        builder.Entity<PantryItem>(entity =>
+        {
+            entity.HasKey(i => i.Id);
+            entity.HasIndex(i => i.UserId);
+            entity.Property(i => i.UserId).IsRequired().HasMaxLength(450);
+            entity.Property(i => i.Name).IsRequired().HasMaxLength(160);
+            entity.Property(i => i.Quantity).HasPrecision(10, 2);
+            entity.Property(i => i.Unit).IsRequired().HasMaxLength(20);
+            entity.Property(i => i.Price).HasPrecision(18, 2);
+            entity.Property(i => i.Currency).HasMaxLength(10);
+            entity.Property(i => i.Notes).HasMaxLength(300);
+            entity.HasOne(i => i.Product)
+                .WithMany()
+                .HasForeignKey(i => i.ProductId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        builder.Entity<PantryTransaction>(entity =>
+        {
+            entity.HasKey(t => t.Id);
+            entity.HasIndex(t => new { t.UserId, t.CreatedAtUtc });
+            entity.Property(t => t.UserId).IsRequired().HasMaxLength(450);
+            entity.Property(t => t.ItemName).IsRequired().HasMaxLength(160);
+            entity.Property(t => t.QuantityDelta).HasPrecision(10, 2);
+            entity.Property(t => t.Notes).HasMaxLength(300);
         });
     }
 

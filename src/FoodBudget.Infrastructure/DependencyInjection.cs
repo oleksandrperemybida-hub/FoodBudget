@@ -29,9 +29,11 @@ public static class DependencyInjection
         services.AddScoped<IUserProfileService, UserProfileService>();
         services.AddScoped<ICatalogService, CatalogService>();
         services.AddScoped<IReferencePriceService, ReferencePriceService>();
+        services.AddScoped<IPantryService, PantryService>();
         services.AddSingleton<ICalorieCalculationService, FoodBudget.Core.Services.CalorieCalculationService>();
         services.AddSingleton<IMacroCalculationService, FoodBudget.Core.Services.MacroCalculationService>();
         services.AddSingleton<IPriceCalculationService, FoodBudget.Core.Services.PriceCalculationService>();
+        services.AddSingleton<IShelfLifeService, FoodBudget.Core.Services.ShelfLifeService>();
 
         return services;
     }
