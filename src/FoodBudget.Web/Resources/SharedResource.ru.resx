@@ -456,4 +456,24 @@
   <data name="Shopping_ToBuy" xml:space="preserve"><value>Докупить</value></data>
   <data name="Shopping_TransferredToast" xml:space="preserve"><value>Перенесено покупок в кладовую: {0}.</value></data>
   <data name="Shopping_GeneratedToast" xml:space="preserve"><value>Список покупок обновлён по меню!</value></data>
+  <data name="Nav_Statistics" xml:space="preserve"><value>Статистика</value></data>
+  <data name="Dashboard_Greeting" xml:space="preserve"><value>Здравствуйте, {0}!</value></data>
+  <data name="Dashboard_BudgetSpent" xml:space="preserve"><value>Потрачено / по плану</value></data>
+  <data name="Dashboard_BudgetRemaining" xml:space="preserve"><value>Остаток</value></data>
+  <data name="Dashboard_TodayMenu" xml:space="preserve"><value>Меню на сегодня</value></data>
+  <data name="Dashboard_NoMenuToday" xml:space="preserve"><value>На сегодня блюда не запланированы.</value></data>
+  <data name="Dashboard_OpenPlanner" xml:space="preserve"><value>Открыть планировщик</value></data>
+  <data name="Dashboard_ExpiringItems" xml:space="preserve"><value>Скоро истекают (FEFO)</value></data>
+  <data name="Dashboard_NoExpiring" xml:space="preserve"><value>Нет продуктов со сроком в ближайшие 3 дня.</value></data>
+  <data name="Dashboard_PantrySummary" xml:space="preserve"><value>Продукты дома</value></data>
+  <data name="Dashboard_ShoppingSummary" xml:space="preserve"><value>Список покупок</value></data>
+  <data name="Dashboard_ItemsToBuy" xml:space="preserve"><value>К покупке: {0} поз.</value></data>
+  <data name="Dashboard_ItemsInPantry" xml:space="preserve"><value>Дома: {0} поз.</value></data>
+  <data name="Dashboard_TodayMacros" xml:space="preserve"><value>КБЖУ на сегодня (на 1 чел.)</value></data>
+  <data name="Dashboard_RemainingKcal" xml:space="preserve"><value>осталось {0} ккал</value></data>
+  <data name="Stats_Title" xml:space="preserve"><value>Статистика — FoodBudget</value></data>
+  <data name="Stats_Heading" xml:space="preserve"><value>Статистика питания и бюджета</value></data>
+  <data name="Stats_Subtitle" xml:space="preserve"><value>Обзор запланированных калорий, БЖУ, бюджета и свежести запасов.</value></data>
+  <data name="Stats_DailyNutrition" xml:space="preserve"><value>КБЖУ по дням</value></data>
+  <data name="Stats_PantryBreakdown" xml:space="preserve"><value>Состояние кладовой</value></data>
 </root>
