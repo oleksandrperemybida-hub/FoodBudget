@@ -141,6 +141,8 @@ public class ReferencePriceService(ApplicationDbContext dbContext) : IReferenceP
             return; // Optional field skipped
         }
 
+        await dbContext.EnsureUserExistsAsync(userId, cancellationToken);
+
         var product = await dbContext.Products
             .FirstOrDefaultAsync(p => p.Id == productId && (p.UserId == null || p.UserId == userId), cancellationToken);
 

@@ -1,4 +1,5 @@
 using FoodBudget.Core.Enums;
+using FoodBudget.Core.Exceptions;
 using FoodBudget.Core.Models;
 using FoodBudget.Infrastructure.Data;
 using FoodBudget.Infrastructure.Identity;
@@ -151,5 +152,45 @@ public class UserProfileServiceTests
         Assert.Equal("CZK", CountryCurrencyCatalog.GetDefaultCurrency("CZ"));
         Assert.Equal("GBP", CountryCurrencyCatalog.GetDefaultCurrency("GB"));
         Assert.Equal("USD", CountryCurrencyCatalog.GetDefaultCurrency("US"));
+    }
+
+    [Fact]
+    public async Task GetOrCreateAsync_AndSaveProfileAsync_ThrowUserNotFoundException_WhenUserDoesNotExist()
+    {
+        var (connection, provider) = await CreateTestContextAsync();
+        await using var _ = connection;
+        await using var __ = provider;
+        await using var scope = provider.CreateAsyncScope();
+
+        var service = scope.ServiceProvider.GetRequiredService<UserProfileService>();
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        const string staleUserId = "deleted-or-stale-user-id";
+
+        await Assert.ThrowsAsync<UserNotFoundException>(() => service.GetOrCreateAsync(staleUserId));
+        await Assert.ThrowsAsync<UserNotFoundException>(() => service.SaveProfileAsync(staleUserId, new UserProfileUpdateRequest
+        {
+            DisplayName = "Ghost"
+        }));
+
+        Assert.Empty(await db.UserProfiles.ToListAsync());
+    }
+
+    [Fact]
+    public async Task GetOrCreateAsync_RepeatedCalls_ReturnSameSingleProfile()
+    {
+        var (connection, provider) = await CreateTestContextAsync();
+        await using var _ = connection;
+        await using var __ = provider;
+        await using var scope = provider.CreateAsyncScope();
+
+        var user = await CreateUserAsync(scope.ServiceProvider, "repeat@foodbudget.local");
+        var service = scope.ServiceProvider.GetRequiredService<UserProfileService>();
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+
+        var first = await service.GetOrCreateAsync(user.Id, defaultDisplayName: "Repeat User", defaultCulture: "ru");
+        var second = await service.GetOrCreateAsync(user.Id, defaultDisplayName: "Other Name", defaultCulture: "en");
+
+        Assert.Equal(first.Id, second.Id);
+        Assert.Equal(1, await db.UserProfiles.CountAsync(p => p.UserId == user.Id));
     }
 }

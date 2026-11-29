@@ -504,4 +504,7 @@
   <data name="Recipes_InsufficientPriceData" xml:space="preserve"><value>Недостаточно данных</value></data>
   <data name="Products_NutritionPerPackage" xml:space="preserve"><value>Калорийность по упаковке</value></data>
   <data name="Dashboard_ExcludedLabel" xml:space="preserve"><value>Исключено продуктов</value></data>
+  <data name="Auth_SessionExpiredMessage" xml:space="preserve">
+    <value>Сессия устарела или учётная запись не найдена. Пожалуйста, войдите снова.</value>
+  </data>
 </root>

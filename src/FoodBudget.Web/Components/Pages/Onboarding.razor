@@ -265,7 +265,16 @@
 
         currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
         catalogProducts = await CatalogService.GetProductsAsync(userId);
-        var profile = await ProfileService.GetOrCreateAsync(userId, defaultDisplayName: null, defaultCulture: currentCulture);
+        UserProfile profile;
+        try
+        {
+            profile = await ProfileService.GetOrCreateAsync(userId, defaultDisplayName: null, defaultCulture: currentCulture);
+        }
+        catch (UserNotFoundException)
+        {
+            NavigationManager.NavigateTo("/Account/ForceLogout?reason=session_expired", forceLoad: true);
+            return;
+        }
 
         model = new UserProfileUpdateRequest
         {

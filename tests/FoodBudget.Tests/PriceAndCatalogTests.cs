@@ -1,5 +1,6 @@
 using FoodBudget.Core.Entities;
 using FoodBudget.Core.Enums;
+using FoodBudget.Core.Exceptions;
 using FoodBudget.Core.Interfaces;
 using FoodBudget.Core.Services;
 using FoodBudget.Infrastructure.Data;
@@ -288,5 +289,33 @@ public class PriceAndCatalogTests
         Assert.Single(userAProducts);
         Assert.Equal(6.40m, userAProducts[0].PackagePrice);
         Assert.Empty(userBProducts);
+    }
+
+    [Fact]
+    public async Task UserScopedServices_ThrowUserNotFoundException_WhenUserDoesNotExist()
+    {
+        var (connection, provider) = await CreateTestContextAsync();
+        await using var _ = connection;
+        await using var __ = provider;
+        await using var scope = provider.CreateAsyncScope();
+
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var catalog = scope.ServiceProvider.GetRequiredService<CatalogService>();
+        var pantry = new PantryService(db);
+        var refPrices = new ReferencePriceService(db);
+        var oats = await db.Products.FirstAsync(p => p.NameEn == "Rolled oats" && p.UserId == null);
+        const string missingUserId = "stale-cookie-user-id";
+
+        await Assert.ThrowsAsync<UserNotFoundException>(() =>
+            catalog.CreateCustomProductAsync(missingUserId, new CreateProductRequest { NameEn = "Test", NameRu = "Тест" }));
+
+        await Assert.ThrowsAsync<UserNotFoundException>(() =>
+            pantry.AddItemAsync(missingUserId, new AddPantryItemRequest { Name = "Milk", Quantity = 1m }));
+
+        await Assert.ThrowsAsync<UserNotFoundException>(() =>
+            refPrices.RecordUserPurchaseAsync(missingUserId, oats.Id, 5.00m, "PLN"));
+
+        Assert.Empty(await db.PantryItems.Where(p => p.UserId == missingUserId).ToListAsync());
+        Assert.Empty(await db.Products.Where(p => p.UserId == missingUserId).ToListAsync());
     }
 }

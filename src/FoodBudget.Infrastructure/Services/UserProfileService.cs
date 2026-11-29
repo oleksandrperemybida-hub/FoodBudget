@@ -1,4 +1,5 @@
 using FoodBudget.Core.Entities;
+using FoodBudget.Core.Exceptions;
 using FoodBudget.Core.Interfaces;
 using FoodBudget.Core.Models;
 using FoodBudget.Infrastructure.Data;
@@ -35,11 +36,13 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
             return existing;
         }
 
+        var user = await dbContext.Users
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken)
+            ?? throw new UserNotFoundException(userId);
+
         var resolvedDisplayName = string.IsNullOrWhiteSpace(defaultDisplayName)
-            ? await dbContext.Users
-                .Where(u => u.Id == userId)
-                .Select(u => u.DisplayName)
-                .FirstOrDefaultAsync(cancellationToken)
+            ? user.DisplayName
             : defaultDisplayName.Trim();
 
         var profile = new UserProfile
@@ -52,8 +55,23 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
         };
 
         dbContext.UserProfiles.Add(profile);
-        await dbContext.SaveChangesAsync(cancellationToken);
-        return profile;
+        try
+        {
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return profile;
+        }
+        catch (DbUpdateException)
+        {
+            // Concurrent request may have created the unique UserProfile row first
+            dbContext.Entry(profile).State = EntityState.Detached;
+            var concurrent = await dbContext.UserProfiles
+                .FirstOrDefaultAsync(p => p.UserId == userId, cancellationToken);
+            if (concurrent is not null)
+            {
+                return concurrent;
+            }
+            throw;
+        }
     }
 
     public async Task<UserProfile> SaveProfileAsync(
@@ -80,6 +98,8 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userId);
         ArgumentNullException.ThrowIfNull(request);
+
+        await dbContext.EnsureUserExistsAsync(userId, cancellationToken);
 
         var profile = await dbContext.UserProfiles
             .FirstOrDefaultAsync(p => p.UserId == userId, cancellationToken);

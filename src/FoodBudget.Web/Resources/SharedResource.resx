@@ -504,4 +504,7 @@
   <data name="Recipes_InsufficientPriceData" xml:space="preserve"><value>Insufficient data</value></data>
   <data name="Products_NutritionPerPackage" xml:space="preserve"><value>Nutrition per package</value></data>
   <data name="Dashboard_ExcludedLabel" xml:space="preserve"><value>Excluded products</value></data>
+  <data name="Auth_SessionExpiredMessage" xml:space="preserve">
+    <value>Your session has expired or your account was not found. Please sign in again.</value>
+  </data>
 </root>

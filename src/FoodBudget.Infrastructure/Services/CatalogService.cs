@@ -58,6 +58,8 @@ public class CatalogService(ApplicationDbContext dbContext) : ICatalogService
         ArgumentException.ThrowIfNullOrWhiteSpace(userId);
         ArgumentNullException.ThrowIfNull(request);
 
+        await dbContext.EnsureUserExistsAsync(userId, cancellationToken);
+
         var nameEn = string.IsNullOrWhiteSpace(request.NameEn) ? request.NameRu.Trim() : request.NameEn.Trim();
         var nameRu = string.IsNullOrWhiteSpace(request.NameRu) ? nameEn : request.NameRu.Trim();
 
@@ -164,6 +166,8 @@ public class CatalogService(ApplicationDbContext dbContext) : ICatalogService
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userId);
         ArgumentNullException.ThrowIfNull(request);
+
+        await dbContext.EnsureUserExistsAsync(userId, cancellationToken);
 
         var productIds = request.Ingredients.Select(i => i.ProductId).Distinct().ToList();
         var products = await dbContext.Products
