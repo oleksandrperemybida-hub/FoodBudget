@@ -13,6 +13,8 @@
 
 <PageTitle>@L["Settings_Title"]</PageTitle>
 
+<FbToastHost />
+
 <div class="fb-page-header">
     <div>
         <h1 class="fb-page-title">@L["Settings_Heading"]</h1>
@@ -198,6 +200,13 @@ else
         </FbCard>
     </div>
 
+    @if (!string.IsNullOrEmpty(statusMessage))
+    {
+        <div class="alert @(isError ? "alert-danger" : "alert-success") mt-4" role="alert">
+            @statusMessage
+        </div>
+    }
+
     <div class="mt-4 d-flex justify-content-end">
         <FbButton Variant="primary" Size="lg" OnClick="SaveAsync" Disabled="@isSaving">
             <FbIcon Name="check" />
@@ -222,6 +231,8 @@ else
 
     private bool isLoading = true;
     private bool isSaving;
+    private bool isError;
+    private string? statusMessage;
     private string? userId;
     private string initialCulture = "en";
     private UserProfileUpdateRequest model = new();
@@ -284,6 +295,8 @@ else
         }
 
         isSaving = true;
+        isError = false;
+        statusMessage = null;
         try
         {
             var saved = await ProfileService.SaveProfileAsync(userId, model);
@@ -294,7 +307,13 @@ else
                 return;
             }
 
+            statusMessage = L["Settings_SavedToast"];
             ToastService.Show(L["Settings_SavedToast"], ToastLevel.Success);
+        }
+        catch (Exception)
+        {
+            isError = true;
+            statusMessage = L["Common_Error"];
         }
         finally
         {
