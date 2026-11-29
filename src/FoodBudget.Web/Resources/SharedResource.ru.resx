@@ -414,4 +414,32 @@
   <data name="Expiration_UnsafeUseBy" xml:space="preserve"><value>Истёк Use By — исключён из рекомендаций</value></data>
   <data name="Expiration_BestBeforeNote" xml:space="preserve"><value>После Best Before — проверьте качество; не считается автоматически опасным</value></data>
   <data name="Expiration_DaysLeft" xml:space="preserve"><value>осталось {0} дн.</value></data>
+  <data name="Nav_MealPlanner" xml:space="preserve"><value>Меню</value></data>
+  <data name="Planner_Title" xml:space="preserve"><value>Планировщик меню — FoodBudget</value></data>
+  <data name="Planner_Heading" xml:space="preserve"><value>Планировщик меню</value></data>
+  <data name="Planner_Subtitle" xml:space="preserve"><value>Рацион с учётом аллергенов, сроков годности FEFO, режима питания и бюджета.</value></data>
+  <data name="Planner_DaysCount" xml:space="preserve"><value>Дней</value></data>
+  <data name="Planner_MealsPerDay" xml:space="preserve"><value>Приёмов пищи в день</value></data>
+  <data name="Planner_MaxCookingTime" xml:space="preserve"><value>Макс. время готовки (мин, необяз.)</value></data>
+  <data name="Planner_GenerateBtn" xml:space="preserve"><value>Сформировать меню</value></data>
+  <data name="Planner_LessMoneyBtn" xml:space="preserve"><value>У меня осталось меньше денег</value></data>
+  <data name="Planner_LessMoneyTitle" xml:space="preserve"><value>Пересборка меню под остаток бюджета</value></data>
+  <data name="Planner_RemainingBudget" xml:space="preserve"><value>Остаток бюджета</value></data>
+  <data name="Planner_RemainingDays" xml:space="preserve"><value>Осталось дней</value></data>
+  <data name="Planner_ReplanBtn" xml:space="preserve"><value>Пересобрать меню</value></data>
+  <data name="Planner_Replace" xml:space="preserve"><value>Заменить</value></data>
+  <data name="Planner_Remove" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Planner_UsesPantry" xml:space="preserve"><value>Из кладовой</value></data>
+  <data name="Planner_MoreProtein" xml:space="preserve"><value>Больше белка</value></data>
+  <data name="Planner_LessTime" xml:space="preserve"><value>Меньше времени</value></data>
+  <data name="Planner_MoreVeggies" xml:space="preserve"><value>Больше овощей</value></data>
+  <data name="Planner_Empty" xml:space="preserve"><value>Меню ещё не создано. Нажмите «Сформировать меню» выше.</value></data>
+  <data name="Planner_NoMatchingRecipes" xml:space="preserve"><value>Не найдено рецептов под заданные ограничения (аллергены, диета, время). Попробуйте увеличить лимит времени или ослабить фильтры.</value></data>
+  <data name="Planner_PlanNotFound" xml:space="preserve"><value>План питания не найден.</value></data>
+  <data name="Planner_GeneratedToast" xml:space="preserve"><value>Меню сформировано!</value></data>
+  <data name="Planner_ReplannedToast" xml:space="preserve"><value>Меню пересобрано под остаток бюджета!</value></data>
+  <data name="MealSlot_Breakfast" xml:space="preserve"><value>Завтрак</value></data>
+  <data name="MealSlot_Lunch" xml:space="preserve"><value>Обед</value></data>
+  <data name="MealSlot_Dinner" xml:space="preserve"><value>Ужин</value></data>
+  <data name="MealSlot_Snack" xml:space="preserve"><value>Перекус</value></data>
 </root>

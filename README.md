@@ -6,7 +6,7 @@ A web application that helps users plan meals, manage food inventory, and optimi
 
 ## Features
 
-- **Meal Planning**: Generate meal plans based on budget, preferences, and available ingredients
+- **Meal Planning**: Generate 1–7 day meal plans honoring allergens, FEFO pantry items, nutrition mode (including Flexible), cooking time, and tight-budget replanning ("I have less money left")
 - **Food Pantry & Expiration Tracker**: Home inventory with full operation history, 3 distinct expiry types (`Use By`, `Best Before`, `Estimated Expiry`), `USDA FoodKeeper` storage rules, and FEFO sorting
 - **Shopping Lists**: Auto-generated lists with prices and quantities
 - **Nutrition Tracking**: Approximate Mifflin-St Jeor calorie & macro targets, manual overrides, Flexible mode without calorie pressure, and ingredient-based recipe calculation
