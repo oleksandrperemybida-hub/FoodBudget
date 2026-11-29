@@ -4,5 +4,51 @@
 
 <PageTitle>@L["Dashboard_Title"]</PageTitle>
 
-<h1>@L["Dashboard_Heading"]</h1>
-<p>@L["Dashboard_Welcome"]</p>
+<div class="fb-page-header">
+    <div>
+        <h1 class="fb-page-title">@L["Dashboard_Heading"]</h1>
+        <p class="fb-page-subtitle">@L["Dashboard_Welcome"]</p>
+    </div>
+    <FbBadge Tone="success">
+        <FbIcon Name="shield" />
+        <span>@L["Dashboard_StatusActive"]</span>
+    </FbBadge>
+</div>
+
+<div class="fb-grid-cards fb-stagger">
+    <AuthorizeView>
+        <Authorized>
+            <FbCard Interactive="true">
+                <div class="fb-card-header">
+                    <h2 class="fb-card-title">@L["Dashboard_AccountCardTitle"]</h2>
+                    <FbIcon Name="user" />
+                </div>
+                <p class="text-muted mb-4">@string.Format(L["Dashboard_AccountCardDesc"], context.User.Identity?.Name)</p>
+                <FbButton Variant="primary" Size="sm" Href="Account/Manage">
+                    <span>@L["Dashboard_ManageAccountBtn"]</span>
+                    <FbIcon Name="arrow-right" />
+                </FbButton>
+            </FbCard>
+        </Authorized>
+    </AuthorizeView>
+
+    <FbCard Interactive="true">
+        <div class="fb-card-header">
+            <h2 class="fb-card-title">@L["Dashboard_WorkspaceCardTitle"]</h2>
+            <FbIcon Name="settings" />
+        </div>
+        <p class="text-muted mb-4">@L["Dashboard_WorkspaceCardDesc"]</p>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <LanguageSwitcher />
+            <ThemeToggle />
+        </div>
+    </FbCard>
+
+    <FbCard>
+        <div class="fb-card-header">
+            <h2 class="fb-card-title">@L["Dashboard_NextStageTitle"]</h2>
+            <FbIcon Name="sparkle" />
+        </div>
+        <p class="text-muted mb-0">@L["Dashboard_NextStageDesc"]</p>
+    </FbCard>
+</div>

@@ -1,20 +1,78 @@
 ﻿@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager NavigationManager
 @inject IStringLocalizer<SharedResource> L
 
-<div class="page">
-    <div class="sidebar">
+<div class="fb-shell">
+    <aside class="fb-sidebar">
         <NavMenu />
+    </aside>
+
+    <div class="fb-main">
+        <header class="fb-topbar">
+            <div class="fb-topbar__left">
+                <a class="fb-topbar__brand" href="">
+                    <span class="fb-topbar__brand-mark"><FbIcon Name="logo" /></span>
+                    <span>@L["App_Name"]</span>
+                </a>
+            </div>
+
+            <div class="fb-topbar__right">
+                <LanguageSwitcher />
+                <ThemeToggle />
+                <AuthorizeView>
+                    <Authorized>
+                        <a class="fb-user-pill" href="Account/Manage" title="@context.User.Identity?.Name">
+                            <FbIcon Name="user" />
+                            <span>@context.User.Identity?.Name</span>
+                        </a>
+                    </Authorized>
+                </AuthorizeView>
+            </div>
+        </header>
+
+        <main class="fb-content">
+            @Body
+        </main>
     </div>
 
-    <main>
-        <div class="top-row px-4 d-flex justify-content-end align-items-center gap-3">
-            <LanguageSwitcher />
-        </div>
+    <nav class="fb-bottom-nav" aria-label="@L["App_Name"]">
+        <NavLink class="fb-bottom-nav__item" href="" Match="NavLinkMatch.All">
+            <FbIcon Name="home" />
+            <span class="fb-bottom-nav__label">@L["Nav_Home"]</span>
+        </NavLink>
 
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
+        <AuthorizeView>
+            <Authorized>
+                <NavLink class="fb-bottom-nav__item" href="dashboard">
+                    <FbIcon Name="dashboard" />
+                    <span class="fb-bottom-nav__label">@L["Nav_Dashboard"]</span>
+                </NavLink>
+                <NavLink class="fb-bottom-nav__item" href="Account/Manage">
+                    <FbIcon Name="user" />
+                    <span class="fb-bottom-nav__label">@L["Nav_Account"]</span>
+                </NavLink>
+                <form action="Account/Logout" method="post" class="fb-bottom-nav__form">
+                    <AntiforgeryToken />
+                    <input type="hidden" name="ReturnUrl" value="@currentUrl" />
+                    <button type="submit" class="fb-bottom-nav__item">
+                        <FbIcon Name="logout" />
+                        <span class="fb-bottom-nav__label">@L["Nav_Logout"]</span>
+                    </button>
+                </form>
+            </Authorized>
+            <NotAuthorized>
+                <NavLink class="fb-bottom-nav__item" href="Account/Login">
+                    <FbIcon Name="login" />
+                    <span class="fb-bottom-nav__label">@L["Nav_Login"]</span>
+                </NavLink>
+                <NavLink class="fb-bottom-nav__item" href="Account/Register">
+                    <FbIcon Name="plus" />
+                    <span class="fb-bottom-nav__label">@L["Nav_Register"]</span>
+                </NavLink>
+            </NotAuthorized>
+        </AuthorizeView>
+    </nav>
 </div>
 
 <div id="blazor-error-ui" data-nosnippet>
@@ -22,3 +80,24 @@
     <a href="." class="reload">@L["Common_Reload"]</a>
     <span class="dismiss">✕</span>
 </div>
+
+@code {
+    private string? currentUrl;
+
+    protected override void OnInitialized()
+    {
+        currentUrl = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+        NavigationManager.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        currentUrl = NavigationManager.ToBaseRelativePath(e.Location);
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        NavigationManager.LocationChanged -= OnLocationChanged;
+    }
+}

@@ -2,17 +2,18 @@
 @layout FoodBudget.Web.Components.Layout.MainLayout
 @inject IStringLocalizer<SharedResource> L
 
-<h1>@L["Manage_Title"]</h1>
+<div class="fb-page-header">
+    <div>
+        <h1 class="fb-page-title">@L["Manage_Title"]</h1>
+        <p class="fb-page-subtitle">@L["Manage_Subtitle"]</p>
+    </div>
+</div>
 
-<div>
-    <p class="text-muted">@L["Manage_Subtitle"]</p>
-    <hr />
-    <div class="row">
-        <div class="col-lg-3">
-            <ManageNavMenu />
-        </div>
-        <div class="col-lg-9">
-            @Body
-        </div>
+<div class="fb-manage-grid">
+    <aside>
+        <ManageNavMenu />
+    </aside>
+    <div class="fb-card">
+        @Body
     </div>
 </div>

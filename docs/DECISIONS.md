@@ -88,6 +88,14 @@ FoodBudget.sln
 
 ---
 
+### Решение: Адаптивный внутренний App Shell и совместимость с Bootstrap-формами (2026-11-29, Этап 4)
+
+- **Навигация:** единый адаптивный shell в `MainLayout.razor` и `NavMenu.razor`: на экранах `>= 900px` отображается фиксированный левый sidebar (`256px`), на мобильных (`< 900px`) — нижняя панель навигации (`.fb-bottom-nav`) с крупными тач-элементами (`>= 48px`) и учётом `env(safe-area-inset-bottom)`.
+- **Верхняя панель (`fb-topbar`):** закреплена (`sticky`), содержит переключатели `LanguageSwitcher`, `ThemeToggle` и ссылку на профиль авторизованного пользователя.
+- **Стилизация Auth/Manage страниц:** вместо переписывания каждой формы Identity с нуля, в `components.css` добавлены theme-aware переопределения Bootstrap-классов (`.form-control`, `.form-check-input`, `.btn-primary`, `.alert-*`, `.text-muted`) через `--fb-*` токены, а все Auth-страницы (`Login`, `Register`, `ForgotPassword`, `ResetPassword`, `ForgotPasswordConfirmation`, `AccessDenied`, `Lockout`, `NotFound`) и `ManageLayout` переведены на `.auth-card` / `.fb-card`.
+
+---
+
 ## Будущие решения
 
 (Пусто - будет заполняться по мере принятия решений)

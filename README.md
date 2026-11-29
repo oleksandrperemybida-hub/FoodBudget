@@ -20,7 +20,7 @@ A web application that helps users plan meals, manage food inventory, and optimi
 - **Entity Framework Core 10** (`Microsoft.EntityFrameworkCore.Sqlite`)
 - **ASP.NET Core Identity** (Individual Accounts + Cookie Auth)
 - **xUnit** (Testing)
-- **Bootstrap 5** (UI, transitioning to custom SaaS Design System)
+- **Custom SaaS Design System** (`tokens.css`, `components.css`, `landing.css`, Light/Dark themes, mobile bottom nav + desktop sidebar, Bootstrap 5 form compatibility)
 
 ## Project Structure
 

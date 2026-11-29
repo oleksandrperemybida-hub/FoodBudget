@@ -151,4 +151,13 @@
   <data name="Landing_BudgetRow2" xml:space="preserve"><value>Экспорт списка покупок в CSV и печать</value></data>
   <data name="Landing_CtaTitle" xml:space="preserve"><value>Готовы навести порядок на кухне и в бюджете?</value></data>
   <data name="Landing_CtaSubtitle" xml:space="preserve"><value>Создайте бесплатный аккаунт за минуту и соберите свой первый рацион.</value></data>
+  <data name="Dashboard_AccountCardTitle" xml:space="preserve"><value>Аккаунт и безопасность</value></data>
+  <data name="Dashboard_AccountCardDesc" xml:space="preserve"><value>Вы вошли как {0}. Управляйте профилем, почтой, паролем и личными данными.</value></data>
+  <data name="Dashboard_ManageAccountBtn" xml:space="preserve"><value>Управление аккаунтом</value></data>
+  <data name="Dashboard_WorkspaceCardTitle" xml:space="preserve"><value>Настройки интерфейса</value></data>
+  <data name="Dashboard_WorkspaceCardDesc" xml:space="preserve"><value>Переключайте русский/английский язык и светлую/тёмную тему в верхней панели в любой момент.</value></data>
+  <data name="Dashboard_NextStageTitle" xml:space="preserve"><value>Профиль и онбординг</value></data>
+  <data name="Dashboard_NextStageDesc" xml:space="preserve"><value>Число человек, бюджет, режим питания, кладовая и планировщик меню появятся на следующих этапах.</value></data>
+  <data name="Dashboard_StatusActive" xml:space="preserve"><value>Активен</value></data>
+  <data name="Auth_BackToLogin" xml:space="preserve"><value>Вернуться ко входу</value></data>
 </root>

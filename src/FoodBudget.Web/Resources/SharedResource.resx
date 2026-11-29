@@ -151,4 +151,13 @@
   <data name="Landing_BudgetRow2" xml:space="preserve"><value>Export shopping list to CSV &amp; Print</value></data>
   <data name="Landing_CtaTitle" xml:space="preserve"><value>Ready to take control of your kitchen and budget?</value></data>
   <data name="Landing_CtaSubtitle" xml:space="preserve"><value>Create your free account in seconds and set up your pantry and meal plan.</value></data>
+  <data name="Dashboard_AccountCardTitle" xml:space="preserve"><value>Account &amp; Security</value></data>
+  <data name="Dashboard_AccountCardDesc" xml:space="preserve"><value>Signed in as {0}. Manage your profile, email, password, and personal data.</value></data>
+  <data name="Dashboard_ManageAccountBtn" xml:space="preserve"><value>Manage account</value></data>
+  <data name="Dashboard_WorkspaceCardTitle" xml:space="preserve"><value>Workspace Preferences</value></data>
+  <data name="Dashboard_WorkspaceCardDesc" xml:space="preserve"><value>Switch between English and Russian or light and dark themes anytime from the top bar.</value></data>
+  <data name="Dashboard_NextStageTitle" xml:space="preserve"><value>Profile &amp; Onboarding</value></data>
+  <data name="Dashboard_NextStageDesc" xml:space="preserve"><value>Household size, budget, nutrition goals, pantry, and meal planning are coming in the next stages.</value></data>
+  <data name="Dashboard_StatusActive" xml:space="preserve"><value>Active</value></data>
+  <data name="Auth_BackToLogin" xml:space="preserve"><value>Back to login</value></data>
 </root>
