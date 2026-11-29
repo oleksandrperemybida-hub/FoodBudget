@@ -86,6 +86,26 @@ namespace FoodBudget.Infrastructure.Data.Migrations
                     b.Property<bool>("IsVegetarian")
                         .HasColumnType("INTEGER");
 
+                    b.Property<decimal?>("ManualCalorieTarget")
+                        .HasPrecision(7, 1)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("ManualCarbsG")
+                        .HasPrecision(6, 1)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("ManualFatG")
+                        .HasPrecision(6, 1)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("ManualFiberG")
+                        .HasPrecision(6, 1)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("ManualProteinG")
+                        .HasPrecision(6, 1)
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("MeasurementSystem")
                         .HasColumnType("INTEGER");
 

@@ -144,6 +144,33 @@ else
                     </select>
                 </div>
             </div>
+
+            <hr class="my-4" />
+            <h3 class="h6 fw-bold mb-1">@L["Nutrition_ManualSection"]</h3>
+            <p class="text-muted small mb-3">@L["Nutrition_ManualHint"]</p>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="set-mkcal" class="form-label">@L["Nutrition_ManualCalories"]</label>
+                    <input id="set-mkcal" type="number" step="10" min="0" max="10000" class="form-control" @bind="model.ManualCalorieTarget" />
+                </div>
+                <div class="col-md-4">
+                    <label for="set-mp" class="form-label">@L["Nutrition_ManualProtein"]</label>
+                    <input id="set-mp" type="number" step="1" min="0" max="1000" class="form-control" @bind="model.ManualProteinG" />
+                </div>
+                <div class="col-md-4">
+                    <label for="set-mf" class="form-label">@L["Nutrition_ManualFat"]</label>
+                    <input id="set-mf" type="number" step="1" min="0" max="1000" class="form-control" @bind="model.ManualFatG" />
+                </div>
+                <div class="col-md-6">
+                    <label for="set-mc" class="form-label">@L["Nutrition_ManualCarbs"]</label>
+                    <input id="set-mc" type="number" step="1" min="0" max="2000" class="form-control" @bind="model.ManualCarbsG" />
+                </div>
+                <div class="col-md-6">
+                    <label for="set-mfib" class="form-label">@L["Nutrition_ManualFiber"]</label>
+                    <input id="set-mfib" type="number" step="1" min="0" max="300" class="form-control" @bind="model.ManualFiberG" />
+                </div>
+            </div>
         </FbCard>
 
         <FbCard>
@@ -267,6 +294,11 @@ else
             WeightKg = profile.WeightKg,
             ActivityLevel = profile.ActivityLevel,
             BiologicalSex = profile.BiologicalSex,
+            ManualCalorieTarget = profile.ManualCalorieTarget,
+            ManualProteinG = profile.ManualProteinG,
+            ManualFatG = profile.ManualFatG,
+            ManualCarbsG = profile.ManualCarbsG,
+            ManualFiberG = profile.ManualFiberG,
             Allergens = profile.Allergens.ToList(),
             IsVegetarian = profile.IsVegetarian,
             IsVegan = profile.IsVegan,

@@ -101,6 +101,11 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
         profile.WeightKg = request.WeightKg is >= 20m and <= 400m ? decimal.Round(request.WeightKg.Value, 1) : null;
         profile.ActivityLevel = request.ActivityLevel;
         profile.BiologicalSex = request.BiologicalSex;
+        profile.ManualCalorieTarget = ClampPositive(request.ManualCalorieTarget, 10000m);
+        profile.ManualProteinG = ClampPositive(request.ManualProteinG, 1000m);
+        profile.ManualFatG = ClampPositive(request.ManualFatG, 1000m);
+        profile.ManualCarbsG = ClampPositive(request.ManualCarbsG, 2000m);
+        profile.ManualFiberG = ClampPositive(request.ManualFiberG, 300m);
         profile.Allergens = request.Allergens.Distinct().ToList();
         profile.IsVegan = request.IsVegan;
         profile.IsVegetarian = request.IsVegetarian || request.IsVegan;
@@ -127,6 +132,9 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
         await dbContext.SaveChangesAsync(cancellationToken);
         return profile;
     }
+
+    private static decimal? ClampPositive(decimal? value, decimal max)
+        => value is > 0m ? decimal.Round(Math.Min(value.Value, max), 1) : null;
 
     private static string NormalizeCulture(string? culture)
         => string.Equals(culture, "ru", StringComparison.OrdinalIgnoreCase) ? "ru" : "en";
