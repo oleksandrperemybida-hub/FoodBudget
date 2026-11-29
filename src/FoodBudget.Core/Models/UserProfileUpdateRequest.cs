@@ -33,11 +33,6 @@ public class UserProfileUpdateRequest
     public decimal? ManualCarbsG { get; set; }
     public decimal? ManualFiberG { get; set; }
 
-    public List<Allergen> Allergens { get; set; } = [];
-    public bool IsVegetarian { get; set; }
-    public bool IsVegan { get; set; }
-    public string? FavoriteFoods { get; set; }
-    public string? DislikedFoods { get; set; }
-    public string? ForbiddenFoods { get; set; }
-    public string? FavoriteCuisines { get; set; }
+    public List<string> ExcludedProducts { get; set; } = [];
+    public List<string> FavoriteProducts { get; set; } = [];
 }

@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Security.Claims;
 using FoodBudget.Infrastructure;
 using FoodBudget.Infrastructure.Data;
 using FoodBudget.Infrastructure.Identity;
@@ -6,6 +7,8 @@ using FoodBudget.Web.Components;
 using FoodBudget.Web.Components.Account;
 using FoodBudget.Web.Localization;
 using FoodBudget.Web.Services;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
@@ -31,6 +34,52 @@ builder.Services.AddAuthentication(options =>
         options.DefaultSignInScheme = IdentityConstants.ExternalScheme;
     })
     .AddIdentityCookies();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    var originalOnValidatePrincipal = options.Events.OnValidatePrincipal;
+    options.Events.OnValidatePrincipal = async context =>
+    {
+        if (originalOnValidatePrincipal is not null)
+        {
+            await originalOnValidatePrincipal(context);
+        }
+
+        if (context.Principal is null)
+        {
+            return;
+        }
+
+        var userId = context.Principal.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            context.RejectPrincipal();
+            await context.HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+            return;
+        }
+
+        var db = context.HttpContext.RequestServices.GetRequiredService<ApplicationDbContext>();
+        var exists = await db.Users.AsNoTracking().AnyAsync(u => u.Id == userId);
+        if (!exists)
+        {
+            context.HttpContext.Items["SessionExpired"] = true;
+            context.RejectPrincipal();
+            await context.HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+        }
+    };
+
+    var originalOnRedirectToLogin = options.Events.OnRedirectToLogin;
+    options.Events.OnRedirectToLogin = async context =>
+    {
+        if (context.HttpContext.Items.ContainsKey("SessionExpired"))
+        {
+            var separator = context.RedirectUri.Contains('?') ? "&" : "?";
+            context.RedirectUri = $"{context.RedirectUri}{separator}reason=session_expired";
+        }
+
+        await originalOnRedirectToLogin(context);
+    };
+});
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
@@ -130,6 +179,32 @@ app.MapGet("/Culture/Set", async (
 
     return Results.LocalRedirect(safeRedirect);
 });
+
+app.MapPost("/Theme/Set", async (
+    string? theme,
+    HttpContext httpContext,
+    UserManager<ApplicationUser> userManager) =>
+{
+    var normalized = string.Equals(theme, "dark", StringComparison.OrdinalIgnoreCase) ? "dark" : "light";
+    var user = await userManager.GetUserAsync(httpContext.User);
+    if (user is not null && !string.Equals(user.PreferredTheme, normalized, StringComparison.Ordinal))
+    {
+        user.PreferredTheme = normalized;
+        await userManager.UpdateAsync(user);
+    }
+
+    return Results.Ok(new { theme = normalized });
+}).DisableAntiforgery();
+
+app.MapGet("/Account/ForceLogout", async (string? reason, HttpContext httpContext) =>
+{
+    await httpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+    await httpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+    var target = string.Equals(reason, "session_expired", StringComparison.OrdinalIgnoreCase)
+        ? "/Account/Login?reason=session_expired"
+        : "/Account/Login";
+    return Results.LocalRedirect(target);
+}).AllowAnonymous();
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()

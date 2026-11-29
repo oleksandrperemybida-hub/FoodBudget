@@ -1,4 +1,5 @@
 using FoodBudget.Core.Entities;
+using FoodBudget.Core.Exceptions;
 using FoodBudget.Core.Interfaces;
 using FoodBudget.Core.Models;
 using FoodBudget.Infrastructure.Data;
@@ -35,18 +36,42 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
             return existing;
         }
 
+        var user = await dbContext.Users
+            .AsNoTracking()
+            .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken)
+            ?? throw new UserNotFoundException(userId);
+
+        var resolvedDisplayName = string.IsNullOrWhiteSpace(defaultDisplayName)
+            ? user.DisplayName
+            : defaultDisplayName.Trim();
+
         var profile = new UserProfile
         {
             UserId = userId,
-            DisplayName = string.IsNullOrWhiteSpace(defaultDisplayName) ? null : defaultDisplayName.Trim(),
+            DisplayName = string.IsNullOrWhiteSpace(resolvedDisplayName) ? null : resolvedDisplayName.Trim(),
             PreferredCulture = NormalizeCulture(defaultCulture),
             CreatedAtUtc = DateTime.UtcNow,
             UpdatedAtUtc = DateTime.UtcNow
         };
 
         dbContext.UserProfiles.Add(profile);
-        await dbContext.SaveChangesAsync(cancellationToken);
-        return profile;
+        try
+        {
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return profile;
+        }
+        catch (DbUpdateException)
+        {
+            // Concurrent request may have created the unique UserProfile row first
+            dbContext.Entry(profile).State = EntityState.Detached;
+            var concurrent = await dbContext.UserProfiles
+                .FirstOrDefaultAsync(p => p.UserId == userId, cancellationToken);
+            if (concurrent is not null)
+            {
+                return concurrent;
+            }
+            throw;
+        }
     }
 
     public async Task<UserProfile> SaveProfileAsync(
@@ -73,6 +98,8 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userId);
         ArgumentNullException.ThrowIfNull(request);
+
+        await dbContext.EnsureUserExistsAsync(userId, cancellationToken);
 
         var profile = await dbContext.UserProfiles
             .FirstOrDefaultAsync(p => p.UserId == userId, cancellationToken);
@@ -122,13 +149,8 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
         profile.ManualFatG = ClampPositive(request.ManualFatG, 1000m);
         profile.ManualCarbsG = ClampPositive(request.ManualCarbsG, 2000m);
         profile.ManualFiberG = ClampPositive(request.ManualFiberG, 300m);
-        profile.Allergens = request.Allergens.Distinct().ToList();
-        profile.IsVegan = request.IsVegan;
-        profile.IsVegetarian = request.IsVegetarian || request.IsVegan;
-        profile.FavoriteFoods = TrimOrNull(request.FavoriteFoods, 500);
-        profile.DislikedFoods = TrimOrNull(request.DislikedFoods, 500);
-        profile.ForbiddenFoods = TrimOrNull(request.ForbiddenFoods, 500);
-        profile.FavoriteCuisines = TrimOrNull(request.FavoriteCuisines, 300);
+        profile.ExcludedProducts = NormalizeTerms(request.ExcludedProducts);
+        profile.FavoriteProducts = NormalizeTerms(request.FavoriteProducts);
 
         if (markOnboardingCompleted)
         {
@@ -148,6 +170,15 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
         await dbContext.SaveChangesAsync(cancellationToken);
         return profile;
     }
+
+    private static List<string> NormalizeTerms(IEnumerable<string>? terms)
+        => terms is null
+            ? []
+            : terms.Where(t => !string.IsNullOrWhiteSpace(t))
+                   .Select(t => t.Trim())
+                   .Distinct(StringComparer.OrdinalIgnoreCase)
+                   .Take(100)
+                   .ToList();
 
     private static decimal? ClampPositive(decimal? value, decimal max)
         => value is > 0m ? decimal.Round(Math.Min(value.Value, max), 1) : null;

@@ -13,6 +13,7 @@
 @inject IPantryService PantryService
 @inject IShelfLifeService ShelfLifeService
 @inject IShoppingListService ShoppingListService
+@inject NavigationManager Navigation
 @inject IStringLocalizer<SharedResource> L
 
 <PageTitle>@L["Dashboard_Title"]</PageTitle>
@@ -20,7 +21,11 @@
 
 <div class="fb-page-header">
     <div>
-        <h1 class="fb-page-title">@string.Format(L["Dashboard_Greeting"], displayName)</h1>
+        <h1 class="fb-page-title">
+            @(string.IsNullOrWhiteSpace(profile?.DisplayName)
+                ? L["Dashboard_GreetingNeutral"]
+                : string.Format(L["Dashboard_Greeting"], profile.DisplayName))
+        </h1>
         <p class="fb-page-subtitle">@L["Dashboard_Welcome"]</p>
     </div>
     @if (profile is not null)
@@ -242,11 +247,20 @@
         culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
-        displayName = authState.User.Identity?.Name ?? "User";
+        displayName = authState.User.Identity?.Name ?? string.Empty;
 
         if (string.IsNullOrEmpty(userId)) return;
 
-        profile = await ProfileService.GetOrCreateAsync(userId, displayName, culture);
+        try
+        {
+            profile = await ProfileService.GetOrCreateAsync(userId, defaultDisplayName: null, defaultCulture: culture);
+        }
+        catch (UserNotFoundException)
+        {
+            Navigation.NavigateTo("/Account/ForceLogout?reason=session_expired", forceLoad: true);
+            return;
+        }
+
         if (!string.IsNullOrWhiteSpace(profile.DisplayName))
         {
             displayName = profile.DisplayName;

@@ -7,9 +7,15 @@
     <div class="fb-toast-stack" aria-live="polite">
         @foreach (var toast in ToastService.Toasts)
         {
-            <div class="fb-toast">
-                <span>@toast.Text</span>
-                <button type="button" class="fb-btn fb-btn--ghost fb-btn--sm" @onclick="() => ToastService.Dismiss(toast.Id)">
+            var toastId = toast.Id;
+            <div class="fb-toast fb-toast--@toast.Level.ToString().ToLowerInvariant()"
+                 @onmouseenter="() => PauseTimer(toastId)"
+                 @onmouseleave="() => ResumeTimer(toast)">
+                <span class="fb-toast__text">@toast.Text</span>
+                <button type="button"
+                        class="fb-btn fb-btn--ghost fb-btn--sm"
+                        aria-label="Close"
+                        @onclick="() => DismissToast(toastId)">
                     <FbIcon Name="close" />
                 </button>
             </div>
@@ -18,9 +24,91 @@
 }
 
 @code {
+    private readonly Dictionary<Guid, CancellationTokenSource> _timers = [];
+
     protected override void OnInitialized() => ToastService.OnChanged += HandleChanged;
 
-    private void HandleChanged() => InvokeAsync(StateHasChanged);
+    private void HandleChanged()
+    {
+        SyncTimers();
+        InvokeAsync(StateHasChanged);
+    }
 
-    public void Dispose() => ToastService.OnChanged -= HandleChanged;
+    private void SyncTimers()
+    {
+        var activeIds = ToastService.Toasts.Select(t => t.Id).ToHashSet();
+
+        foreach (var staleId in _timers.Keys.Where(id => !activeIds.Contains(id)).ToList())
+        {
+            _timers[staleId].Cancel();
+            _timers[staleId].Dispose();
+            _timers.Remove(staleId);
+        }
+
+        foreach (var toast in ToastService.Toasts)
+        {
+            if (!_timers.ContainsKey(toast.Id))
+            {
+                StartTimer(toast.Id, toast.DurationMs);
+            }
+        }
+    }
+
+    private void StartTimer(Guid id, int durationMs)
+    {
+        var cts = new CancellationTokenSource();
+        _timers[id] = cts;
+        _ = AutoDismissAsync(id, durationMs, cts.Token);
+    }
+
+    private async Task AutoDismissAsync(Guid id, int durationMs, CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(durationMs, token);
+            if (!token.IsCancellationRequested)
+            {
+                await InvokeAsync(() => ToastService.Dismiss(id));
+            }
+        }
+        catch (TaskCanceledException)
+        {
+            // Paused on hover or manually dismissed
+        }
+    }
+
+    private void PauseTimer(Guid id)
+    {
+        if (_timers.TryGetValue(id, out var cts))
+        {
+            cts.Cancel();
+            cts.Dispose();
+            _timers.Remove(id);
+        }
+    }
+
+    private void ResumeTimer(ToastMessage toast)
+    {
+        if (!_timers.ContainsKey(toast.Id))
+        {
+            StartTimer(toast.Id, toast.DurationMs);
+        }
+    }
+
+    private void DismissToast(Guid id)
+    {
+        PauseTimer(id);
+        ToastService.Dismiss(id);
+    }
+
+    public void Dispose()
+    {
+        ToastService.OnChanged -= HandleChanged;
+        foreach (var cts in _timers.Values)
+        {
+            cts.Cancel();
+            cts.Dispose();
+        }
+        _timers.Clear();
+    }
 }

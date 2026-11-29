@@ -1,0 +1,106 @@
+@inject IStringLocalizer<SharedResource> L
+
+<div class="mb-3">
+    @if (!string.IsNullOrWhiteSpace(Label))
+    {
+        <label for="@inputId" class="form-label">@Label</label>
+    }
+
+    <div class="input-group">
+        <input id="@inputId"
+               type="text"
+               class="form-control"
+               list="@datalistId"
+               placeholder="@Placeholder"
+               @bind="draft"
+               @bind:event="oninput"
+               @onkeydown="HandleKeyDown" />
+        <button type="button" class="btn btn-outline-primary" @onclick="AddDraft">
+            <FbIcon Name="plus" />
+            <span class="ms-1">@L["Common_Add"]</span>
+        </button>
+    </div>
+
+    <datalist id="@datalistId">
+        @foreach (var suggestion in Suggestions)
+        {
+            var name = suggestion.GetLocalizedName(Culture);
+            if (!Values.Contains(name, StringComparer.OrdinalIgnoreCase))
+            {
+                <option value="@name"></option>
+            }
+        }
+    </datalist>
+
+    @if (Values.Count > 0)
+    {
+        <div class="fb-chip-group mt-2">
+            @foreach (var term in Values)
+            {
+                var current = term;
+                <span class="fb-chip @(ChipTone == "danger" ? "fb-chip--danger" : "") is-selected">
+                    <span>@current</span>
+                    <button type="button"
+                            class="btn-close btn-close-sm ms-1"
+                            style="font-size: 0.65rem;"
+                            aria-label="Remove @current"
+                            @onclick="() => RemoveTerm(current)"></button>
+                </span>
+            }
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(WarningText))
+    {
+        <div class="alert alert-warning mt-2 mb-0 py-2 px-3 small" role="note">
+            @WarningText
+        </div>
+    }
+</div>
+
+@code {
+    private readonly string inputId = $"pti-{Guid.NewGuid():N}";
+    private readonly string datalistId = $"pti-dl-{Guid.NewGuid():N}";
+    private string draft = string.Empty;
+
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public string? WarningText { get; set; }
+    [Parameter] public string ChipTone { get; set; } = "primary";
+    [Parameter] public string Culture { get; set; } = "en";
+    [Parameter] public IReadOnlyList<Product> Suggestions { get; set; } = [];
+    [Parameter] public List<string> Values { get; set; } = [];
+    [Parameter] public EventCallback<List<string>> ValuesChanged { get; set; }
+
+    private async Task AddDraft()
+    {
+        var trimmed = draft.Trim();
+        if (string.IsNullOrWhiteSpace(trimmed))
+        {
+            return;
+        }
+
+        if (!Values.Contains(trimmed, StringComparer.OrdinalIgnoreCase))
+        {
+            var updated = Values.ToList();
+            updated.Add(trimmed);
+            await ValuesChanged.InvokeAsync(updated);
+        }
+
+        draft = string.Empty;
+    }
+
+    private async Task RemoveTerm(string term)
+    {
+        var updated = Values.Where(v => !string.Equals(v, term, StringComparison.OrdinalIgnoreCase)).ToList();
+        await ValuesChanged.InvokeAsync(updated);
+    }
+
+    private async Task HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+        {
+            await AddDraft();
+        }
+    }
+}

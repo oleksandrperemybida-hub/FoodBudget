@@ -637,10 +637,6 @@ namespace FoodBudget.Infrastructure.Data.Migrations
                     b.Property<int?>("Age")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("Allergens")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
                     b.Property<int>("BiologicalSex")
                         .HasColumnType("INTEGER");
 
@@ -668,24 +664,16 @@ namespace FoodBudget.Infrastructure.Data.Migrations
                         .HasColumnType("TEXT")
                         .HasDefaultValue("PLN");
 
-                    b.Property<string>("DislikedFoods")
-                        .HasMaxLength(500)
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("DisplayName")
                         .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("FavoriteCuisines")
-                        .HasMaxLength(300)
+                    b.Property<string>("ExcludedProducts")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("FavoriteFoods")
-                        .HasMaxLength(500)
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("ForbiddenFoods")
-                        .HasMaxLength(500)
+                    b.Property<string>("FavoriteProducts")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<decimal?>("HeightCm")
@@ -693,12 +681,6 @@ namespace FoodBudget.Infrastructure.Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<int>("HouseholdSize")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("IsVegan")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("IsVegetarian")
                         .HasColumnType("INTEGER");
 
                     b.Property<decimal?>("ManualCalorieTarget")

@@ -7,6 +7,7 @@
 
 @inject AuthenticationStateProvider AuthStateProvider
 @inject IUserProfileService ProfileService
+@inject ICatalogService CatalogService
 @inject ToastService ToastService
 @inject NavigationManager NavigationManager
 @inject IStringLocalizer<SharedResource> L
@@ -79,6 +80,11 @@
                         <input id="exact-household" type="number" min="5" max="20" class="form-control" @bind="model.HouseholdSize" />
                     </div>
                 }
+
+                <div class="mt-4" style="max-width: 320px;">
+                    <label for="onb-name" class="form-label">@L["Profile_DisplayName"]</label>
+                    <input id="onb-name" type="text" maxlength="100" class="form-control" @bind="model.DisplayName" />
+                </div>
             }
             else if (currentStep == 2)
             {
@@ -102,9 +108,7 @@
                 <div class="row g-3">
                     <div class="col-md-4">
                         <label for="budget-country" class="form-label">@L["Profile_Country"]</label>
-                        <select id="budget-country" class="form-select" @bind="model.Country">
-                            <option value="PL">@L["Country_PL"]</option>
-                        </select>
+                        <CountrySelect Id="budget-country" @bind-Value="model.Country" OnCountrySelected="OnCountryChanged" />
                     </div>
                     <div class="col-md-4">
                         <label for="budget-amount" class="form-label">@L["Profile_BudgetAmount"]</label>
@@ -112,7 +116,7 @@
                     </div>
                     <div class="col-md-4">
                         <label for="budget-currency" class="form-label">@L["Profile_Currency"]</label>
-                        <input id="budget-currency" type="text" maxlength="10" class="form-control" @bind="model.Currency" />
+                        <CurrencySelect Id="budget-currency" @bind-Value="model.Currency" />
                     </div>
                 </div>
 
@@ -120,17 +124,6 @@
                     <label for="weekly-spend" class="form-label">@L["Onboarding_WeeklySpendLabel"]</label>
                     <input id="weekly-spend" type="number" step="1" min="0" class="form-control" style="max-width: 260px;" @bind="model.WeeklyFoodSpendEstimate" />
                     <div class="form-text text-muted">@L["Onboarding_WeeklySpendHint"]</div>
-                </div>
-
-                <div class="fb-chip-group mt-3">
-                    @foreach (var cur in new[] { "PLN", "EUR", "USD", "UAH", "GBP" })
-                    {
-                        <button type="button"
-                                class="fb-chip @(string.Equals(model.Currency, cur, StringComparison.OrdinalIgnoreCase) ? "is-selected" : "")"
-                                @onclick="() => model.Currency = cur">
-                            @cur
-                        </button>
-                    }
                 </div>
             }
             else if (currentStep == 3)
@@ -194,61 +187,23 @@
             }
             else if (currentStep == 5)
             {
-                <h2 class="fb-card-title mb-2">@L["Onboarding_Step5Title"]</h2>
-                <p class="text-muted mb-3">@L["Onboarding_Step5Hint"]</p>
+                <h2 class="fb-card-title mb-2">@L["Prefs_StepTitle"]</h2>
+                <p class="text-muted mb-4">@L["Prefs_StepHint"]</p>
 
-                <div class="alert alert-warning mb-4" role="note">
-                    @L["Onboarding_AllergenDisclaimer"]
-                </div>
+                <ProductTagInput Label="@L["Prefs_DoNotUse"]"
+                                 Placeholder="@L["Prefs_DoNotUsePlaceholder"]"
+                                 WarningText="@L["Prefs_DoNotUseWarning"]"
+                                 ChipTone="danger"
+                                 Culture="@currentCulture"
+                                 Suggestions="@catalogProducts"
+                                 @bind-Values="model.ExcludedProducts" />
 
-                <div class="mb-4">
-                    <label class="form-label">@L["Profile_Allergens"]</label>
-                    <div class="fb-chip-group">
-                        @foreach (var allergen in Enum.GetValues<Allergen>())
-                        {
-                            var selected = model.Allergens.Contains(allergen);
-                            <button type="button"
-                                    class="fb-chip fb-chip--danger @(selected ? "is-selected" : "")"
-                                    @onclick="() => ToggleAllergen(allergen)">
-                                @if (selected)
-                                {
-                                    <FbIcon Name="check" />
-                                }
-                                <span>@L[$"Allergen_{allergen}"]</span>
-                            </button>
-                        }
-                    </div>
-                </div>
-
-                <div class="d-flex flex-wrap gap-4 mb-4">
-                    <div class="form-check">
-                        <input id="pref-vegetarian" type="checkbox" class="form-check-input" @bind="model.IsVegetarian" />
-                        <label class="form-check-label" for="pref-vegetarian">@L["Profile_Vegetarian"]</label>
-                    </div>
-                    <div class="form-check">
-                        <input id="pref-vegan" type="checkbox" class="form-check-input" @bind="model.IsVegan" />
-                        <label class="form-check-label" for="pref-vegan">@L["Profile_Vegan"]</label>
-                    </div>
-                </div>
-
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label for="pref-fav" class="form-label">@L["Profile_FavoriteFoods"]</label>
-                        <input id="pref-fav" type="text" maxlength="500" class="form-control" @bind="model.FavoriteFoods" />
-                    </div>
-                    <div class="col-md-6">
-                        <label for="pref-disliked" class="form-label">@L["Profile_DislikedFoods"]</label>
-                        <input id="pref-disliked" type="text" maxlength="500" class="form-control" @bind="model.DislikedFoods" />
-                    </div>
-                    <div class="col-md-6">
-                        <label for="pref-forbidden" class="form-label">@L["Profile_ForbiddenFoods"]</label>
-                        <input id="pref-forbidden" type="text" maxlength="500" class="form-control" @bind="model.ForbiddenFoods" />
-                    </div>
-                    <div class="col-md-6">
-                        <label for="pref-cuisines" class="form-label">@L["Profile_FavoriteCuisines"]</label>
-                        <input id="pref-cuisines" type="text" maxlength="300" class="form-control" @bind="model.FavoriteCuisines" />
-                    </div>
-                </div>
+                <ProductTagInput Label="@L["Prefs_Favorites"]"
+                                 Placeholder="@L["Prefs_FavoritesPlaceholder"]"
+                                 ChipTone="primary"
+                                 Culture="@currentCulture"
+                                 Suggestions="@catalogProducts"
+                                 @bind-Values="model.FavoriteProducts" />
             }
 
             <div class="fb-wizard-actions">
@@ -290,6 +245,8 @@
 </div>
 
 @code {
+    private string currentCulture = "en";
+    private IReadOnlyList<Product> catalogProducts = [];
     private int currentStep = 1;
     private bool isLoading = true;
     private bool isSaving;
@@ -306,8 +263,18 @@
             return;
         }
 
-        var culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        var profile = await ProfileService.GetOrCreateAsync(userId, authState.User.Identity?.Name, culture);
+        currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        catalogProducts = await CatalogService.GetProductsAsync(userId);
+        UserProfile profile;
+        try
+        {
+            profile = await ProfileService.GetOrCreateAsync(userId, defaultDisplayName: null, defaultCulture: currentCulture);
+        }
+        catch (UserNotFoundException)
+        {
+            NavigationManager.NavigateTo("/Account/ForceLogout?reason=session_expired", forceLoad: true);
+            return;
+        }
 
         model = new UserProfileUpdateRequest
         {
@@ -328,13 +295,8 @@
             WeightKg = profile.WeightKg,
             ActivityLevel = profile.ActivityLevel,
             BiologicalSex = profile.BiologicalSex,
-            Allergens = profile.Allergens.ToList(),
-            IsVegetarian = profile.IsVegetarian,
-            IsVegan = profile.IsVegan,
-            FavoriteFoods = profile.FavoriteFoods,
-            DislikedFoods = profile.DislikedFoods,
-            ForbiddenFoods = profile.ForbiddenFoods,
-            FavoriteCuisines = profile.FavoriteCuisines
+            ExcludedProducts = profile.ExcludedProducts.ToList(),
+            FavoriteProducts = profile.FavoriteProducts.ToList()
         };
 
         isLoading = false;
@@ -342,12 +304,9 @@
 
     private void SelectHouseholdSize(int size) => model.HouseholdSize = size;
 
-    private void ToggleAllergen(Allergen allergen)
+    private void OnCountryChanged(string countryCode)
     {
-        if (!model.Allergens.Remove(allergen))
-        {
-            model.Allergens.Add(allergen);
-        }
+        model.Currency = CountryCurrencyCatalog.GetDefaultCurrency(countryCode);
     }
 
     private void PreviousStep()

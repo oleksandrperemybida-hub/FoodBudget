@@ -2,6 +2,7 @@ using FoodBudget.Core.Entities;
 using FoodBudget.Core.Enums;
 using FoodBudget.Core.Interfaces;
 using FoodBudget.Core.Models;
+using FoodBudget.Core.Services;
 using FoodBudget.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -46,12 +47,10 @@ public class MealPlanningService(
 
         var allRecipes = await catalogService.GetRecipesAsync(
             userId,
-            excludedAllergens: profile.Allergens,
-            vegetarianOnly: profile.IsVegetarian,
-            veganOnly: profile.IsVegan,
+            excludedTerms: profile.ExcludedProducts,
             cancellationToken: cancellationToken);
 
-        var candidates = FilterByForbiddenAndTime(allRecipes, profile, request.MaxCookingTimeMinutes);
+        var candidates = FilterByTime(allRecipes, request.MaxCookingTimeMinutes);
         if (candidates.Count == 0)
         {
             return new MealPlanResult(null, false, "Planner_NoMatchingRecipes", 0, 0, null);
@@ -78,6 +77,9 @@ public class MealPlanningService(
 
         var slots = GetSlotsForCount(mealsPerDay);
         var usedCounts = new Dictionary<Guid, int>();
+        var lastUsedDay = new Dictionary<Guid, int>();
+        RecipeCategory? prevCategory = null;
+        Guid? prevMainIngredientId = null;
 
         for (var d = 0; d < days; d++)
         {
@@ -85,11 +87,14 @@ public class MealPlanningService(
             foreach (var slot in slots)
             {
                 var scored = candidates
-                    .Select(r => ScoreRecipe(r, slot, profile, safeFefoPantry, refPrices, servings, request, usedCounts, today, tightBudget: false))
+                    .Select(r => ScoreRecipe(r, slot, profile, safeFefoPantry, refPrices, servings, request, usedCounts, lastUsedDay, d, prevCategory, prevMainIngredientId, today, tightBudget: false))
                     .OrderByDescending(x => x.Score)
                     .First();
 
                 usedCounts[scored.Recipe.Id] = usedCounts.GetValueOrDefault(scored.Recipe.Id) + 1;
+                lastUsedDay[scored.Recipe.Id] = d;
+                prevCategory = scored.Recipe.Category;
+                prevMainIngredientId = GetMainIngredientId(scored.Recipe);
                 plan.Entries.Add(BuildEntry(plan.Id, date, slot, scored.Recipe, servings, scored.Nutrition, scored.Cost, scored.UsesPantry));
             }
         }
@@ -120,12 +125,10 @@ public class MealPlanningService(
         var profile = await profileService.GetOrCreateAsync(userId, cancellationToken: cancellationToken);
         var allRecipes = await catalogService.GetRecipesAsync(
             userId,
-            excludedAllergens: profile.Allergens,
-            vegetarianOnly: profile.IsVegetarian,
-            veganOnly: profile.IsVegan,
+            excludedTerms: profile.ExcludedProducts,
             cancellationToken: cancellationToken);
 
-        var candidates = FilterByForbiddenAndTime(allRecipes, profile, maxCookingTime: null);
+        var candidates = FilterByTime(allRecipes, maxCookingTime: null);
         if (candidates.Count == 0)
         {
             return new MealPlanResult(null, false, "Planner_NoMatchingRecipes", 0, 0, null);
@@ -149,6 +152,9 @@ public class MealPlanningService(
 
         var slots = GetSlotsForCount(plan.MealsPerDay);
         var usedCounts = new Dictionary<Guid, int>();
+        var lastUsedDay = new Dictionary<Guid, int>();
+        RecipeCategory? prevCategory = null;
+        Guid? prevMainIngredientId = null;
         var dummyReq = new MealPlanGenerateRequest();
 
         for (var d = 0; d < daysToReplan; d++)
@@ -157,11 +163,14 @@ public class MealPlanningService(
             foreach (var slot in slots)
             {
                 var scored = candidates
-                    .Select(r => ScoreRecipe(r, slot, profile, safeFefoPantry, refPrices, plan.Servings, dummyReq, usedCounts, today, tightBudget: true))
+                    .Select(r => ScoreRecipe(r, slot, profile, safeFefoPantry, refPrices, plan.Servings, dummyReq, usedCounts, lastUsedDay, d, prevCategory, prevMainIngredientId, today, tightBudget: true))
                     .OrderByDescending(x => x.Score)
                     .First();
 
                 usedCounts[scored.Recipe.Id] = usedCounts.GetValueOrDefault(scored.Recipe.Id) + 1;
+                lastUsedDay[scored.Recipe.Id] = d;
+                prevCategory = scored.Recipe.Category;
+                prevMainIngredientId = GetMainIngredientId(scored.Recipe);
                 var entry = BuildEntry(plan.Id, date, slot, scored.Recipe, plan.Servings, scored.Nutrition, scored.Cost, scored.UsesPantry);
                 plan.Entries.Add(entry);
                 dbContext.MealPlanEntries.Add(entry);
@@ -190,12 +199,10 @@ public class MealPlanningService(
         var profile = await profileService.GetOrCreateAsync(userId, cancellationToken: cancellationToken);
         var allRecipes = await catalogService.GetRecipesAsync(
             userId,
-            excludedAllergens: profile.Allergens,
-            vegetarianOnly: profile.IsVegetarian,
-            veganOnly: profile.IsVegan,
+            excludedTerms: profile.ExcludedProducts,
             cancellationToken: cancellationToken);
 
-        var candidates = FilterByForbiddenAndTime(allRecipes, profile, maxCookingTime: null)
+        var candidates = FilterByTime(allRecipes, maxCookingTime: null)
             .Where(r => r.Id != entry.RecipeId)
             .ToList();
 
@@ -211,7 +218,7 @@ public class MealPlanningService(
         var usedCounts = plan.Entries.Where(e => e.RecipeId.HasValue).GroupBy(e => e.RecipeId!.Value).ToDictionary(g => g.Key, g => g.Count());
 
         var picked = candidates
-            .Select(r => ScoreRecipe(r, entry.MealSlot, profile, safeFefoPantry, refPrices, entry.Servings, new MealPlanGenerateRequest(), usedCounts, today, tightBudget: false))
+            .Select(r => ScoreRecipe(r, entry.MealSlot, profile, safeFefoPantry, refPrices, entry.Servings, new MealPlanGenerateRequest(), usedCounts, new Dictionary<Guid, int>(), 0, null, null, today, tightBudget: false))
             .OrderByDescending(x => x.Score)
             .First();
 
@@ -338,32 +345,13 @@ public class MealPlanningService(
         return await GetLatestPlanAsync(userId, cancellationToken);
     }
 
-    private List<Recipe> FilterByForbiddenAndTime(IReadOnlyList<Recipe> recipes, UserProfile profile, int? maxCookingTime)
-    {
-        var forbidden = SplitTerms(profile.ForbiddenFoods);
+    private static List<Recipe> FilterByTime(IReadOnlyList<Recipe> recipes, int? maxCookingTime)
+        => maxCookingTime is > 0
+            ? recipes.Where(r => r.CookingTimeMinutes <= maxCookingTime.Value).ToList()
+            : recipes.ToList();
 
-        return recipes.Where(r =>
-        {
-            if (maxCookingTime is > 0 && r.CookingTimeMinutes > maxCookingTime.Value)
-            {
-                return false;
-            }
-
-            if (forbidden.Count > 0)
-            {
-                var matchesForbidden = r.Ingredients.Any(i =>
-                    i.Product is not null && forbidden.Any(f =>
-                        i.Product.NameEn.Contains(f, StringComparison.OrdinalIgnoreCase)
-                        || i.Product.NameRu.Contains(f, StringComparison.OrdinalIgnoreCase)));
-                if (matchesForbidden)
-                {
-                    return false;
-                }
-            }
-
-            return true;
-        }).ToList();
-    }
+    private static Guid? GetMainIngredientId(Recipe recipe)
+        => recipe.Ingredients.OrderByDescending(i => i.Grams).FirstOrDefault()?.ProductId;
 
     private (Recipe Recipe, decimal Score, NutritionValues Nutrition, RecipeCostResult Cost, bool UsesPantry) ScoreRecipe(
         Recipe recipe,
@@ -374,6 +362,10 @@ public class MealPlanningService(
         int servings,
         MealPlanGenerateRequest request,
         Dictionary<Guid, int> usedCounts,
+        Dictionary<Guid, int> lastUsedDay,
+        int dayIndex,
+        RecipeCategory? prevCategory,
+        Guid? prevMainIngredientId,
         DateOnly today,
         bool tightBudget)
     {
@@ -449,32 +441,31 @@ public class MealPlanningService(
             score += 15m;
         }
 
-        // Priority 7: Favorites & Disliked
-        var favorites = SplitTerms(profile.FavoriteFoods);
-        var disliked = SplitTerms(profile.DislikedFoods);
-        var cuisines = SplitTerms(profile.FavoriteCuisines);
-
-        if (cuisines.Any(c => recipe.CuisineEn.Contains(c, StringComparison.OrdinalIgnoreCase) || recipe.CuisineRu.Contains(c, StringComparison.OrdinalIgnoreCase)))
+        // Favorite products boost
+        if (IngredientMatcher.RecipeMatchesAnyTerm(recipe, profile.FavoriteProducts))
         {
-            score += 12m;
+            score += 25m;
         }
 
-        foreach (var ing in recipe.Ingredients)
+        // Variety: cooldown of 4 days + alternate category & main ingredient
+        if (lastUsedDay.TryGetValue(recipe.Id, out var lastDay) && dayIndex - lastDay < 4)
         {
-            if (ing.Product is null) continue;
-            if (favorites.Any(f => ing.Product.NameEn.Contains(f, StringComparison.OrdinalIgnoreCase) || ing.Product.NameRu.Contains(f, StringComparison.OrdinalIgnoreCase)))
-            {
-                score += 10m;
-            }
-            if (disliked.Any(d => ing.Product.NameEn.Contains(d, StringComparison.OrdinalIgnoreCase) || ing.Product.NameRu.Contains(d, StringComparison.OrdinalIgnoreCase)))
-            {
-                score -= 25m;
-            }
+            score -= 1000m;
         }
 
-        // Priority 8: Variety
         var used = usedCounts.GetValueOrDefault(recipe.Id);
-        score -= used * 28m;
+        score -= used * 35m;
+
+        if (prevCategory.HasValue && recipe.Category == prevCategory.Value)
+        {
+            score -= 20m;
+        }
+
+        var mainIng = GetMainIngredientId(recipe);
+        if (prevMainIngredientId.HasValue && mainIng == prevMainIngredientId.Value)
+        {
+            score -= 30m;
+        }
 
         return (recipe, score, nutrition, cost, usesPantry);
     }
@@ -533,9 +524,4 @@ public class MealPlanningService(
         4 => [MealSlot.Breakfast, MealSlot.Lunch, MealSlot.Dinner, MealSlot.Snack],
         _ => [MealSlot.Breakfast, MealSlot.Lunch, MealSlot.Dinner]
     };
-
-    private static List<string> SplitTerms(string? raw)
-        => string.IsNullOrWhiteSpace(raw)
-            ? []
-            : raw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
 }
