@@ -1,0 +1,371 @@
+@page "/onboarding"
+@attribute [Authorize]
+@rendermode InteractiveServer
+
+@using System.Globalization
+@using System.Security.Claims
+
+@inject AuthenticationStateProvider AuthStateProvider
+@inject IUserProfileService ProfileService
+@inject ToastService ToastService
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["Onboarding_Title"]</PageTitle>
+
+<div class="fb-wizard">
+    <div class="fb-page-header">
+        <div>
+            <h1 class="fb-page-title">@L["Onboarding_Heading"]</h1>
+            <p class="fb-page-subtitle">@L["Onboarding_Subtitle"]</p>
+        </div>
+    </div>
+
+    <div class="fb-wizard-steps" aria-label="@L["Onboarding_Heading"]">
+        @for (var i = 1; i <= 5; i++)
+        {
+            var stepNum = i;
+            var stepClass = stepNum == currentStep ? "is-active" : (stepNum < currentStep ? "is-done" : "");
+            <div class="fb-wizard-step @stepClass">
+                <span class="fb-wizard-step__dot">
+                    @if (stepNum < currentStep)
+                    {
+                        <FbIcon Name="check" />
+                    }
+                    else
+                    {
+                        @stepNum
+                    }
+                </span>
+                <span class="fb-wizard-step__label">@L[$"Onboarding_Step{stepNum}Label"]</span>
+            </div>
+        }
+    </div>
+
+    @if (isLoading)
+    {
+        <FbCard>
+            <FbSkeleton Height="28px" Width="55%" />
+            <div class="mt-3"><FbSkeleton Height="80px" /></div>
+        </FbCard>
+    }
+    else
+    {
+        <FbCard>
+            @if (currentStep == 1)
+            {
+                <h2 class="fb-card-title mb-2">@L["Onboarding_Step1Title"]</h2>
+                <p class="text-muted mb-4">@L["Onboarding_Step1Hint"]</p>
+
+                <div class="fb-choice-grid mb-3">
+                    @foreach (var size in new[] { 1, 2, 3, 4, 5 })
+                    {
+                        var selected = size < 5 ? model.HouseholdSize == size : model.HouseholdSize >= 5;
+                        var labelKey = size < 5 ? $"Onboarding_Person{size}" : "Onboarding_Person5Plus";
+                        <button type="button"
+                                class="fb-choice-card @(selected ? "is-selected" : "")"
+                                @onclick="() => SelectHouseholdSize(size)">
+                            <span class="fb-choice-card__title">@L[labelKey]</span>
+                        </button>
+                    }
+                </div>
+
+                @if (model.HouseholdSize >= 5)
+                {
+                    <div class="mt-3" style="max-width: 240px;">
+                        <label for="exact-household" class="form-label">@L["Onboarding_ExactHousehold"]</label>
+                        <input id="exact-household" type="number" min="5" max="20" class="form-control" @bind="model.HouseholdSize" />
+                    </div>
+                }
+            }
+            else if (currentStep == 2)
+            {
+                <h2 class="fb-card-title mb-2">@L["Onboarding_Step2Title"]</h2>
+                <p class="text-muted mb-4">@L["Onboarding_Step2Hint"]</p>
+
+                <div class="mb-4">
+                    <label class="form-label">@L["Profile_BudgetPeriod"]</label>
+                    <div class="fb-choice-grid">
+                        @foreach (var period in Enum.GetValues<BudgetPeriod>())
+                        {
+                            <button type="button"
+                                    class="fb-choice-card @(model.BudgetPeriod == period ? "is-selected" : "")"
+                                    @onclick="() => model.BudgetPeriod = period">
+                                <span class="fb-choice-card__title">@L[$"Profile_Period{period}"]</span>
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="budget-amount" class="form-label">@L["Profile_BudgetAmount"]</label>
+                        <input id="budget-amount" type="number" step="0.01" min="0" class="form-control" @bind="model.BudgetAmount" />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="budget-currency" class="form-label">@L["Profile_Currency"]</label>
+                        <input id="budget-currency" type="text" maxlength="10" class="form-control" @bind="model.Currency" />
+                    </div>
+                </div>
+
+                <div class="fb-chip-group mt-3">
+                    @foreach (var cur in new[] { "PLN", "EUR", "USD", "UAH", "GBP" })
+                    {
+                        <button type="button"
+                                class="fb-chip @(string.Equals(model.Currency, cur, StringComparison.OrdinalIgnoreCase) ? "is-selected" : "")"
+                                @onclick="() => model.Currency = cur">
+                            @cur
+                        </button>
+                    }
+                </div>
+            }
+            else if (currentStep == 3)
+            {
+                <h2 class="fb-card-title mb-2">@L["Onboarding_Step3Title"]</h2>
+                <p class="text-muted mb-4">@L["Onboarding_Step3Hint"]</p>
+
+                <div class="fb-choice-grid fb-choice-grid--modes">
+                    @foreach (var mode in Enum.GetValues<NutritionMode>())
+                    {
+                        <button type="button"
+                                class="fb-choice-card @(model.NutritionMode == mode ? "is-selected" : "")"
+                                @onclick="() => model.NutritionMode = mode">
+                            <span class="fb-choice-card__title">@L[$"Mode_{mode}"]</span>
+                            <span class="fb-choice-card__desc">@L[$"Mode_{mode}Desc"]</span>
+                        </button>
+                    }
+                </div>
+            }
+            else if (currentStep == 4)
+            {
+                <h2 class="fb-card-title mb-2">@L["Onboarding_Step4Title"]</h2>
+                <p class="text-muted mb-3">@L["Onboarding_Step4Hint"]</p>
+
+                <div class="alert alert-warning mb-4" role="note">
+                    @L["Onboarding_Step4Safety"]
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="metric-age" class="form-label">@L["Profile_Age"]</label>
+                        <input id="metric-age" type="number" min="1" max="120" class="form-control" @bind="model.Age" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="metric-height" class="form-label">@L["Profile_HeightCm"]</label>
+                        <input id="metric-height" type="number" step="0.5" min="50" max="260" class="form-control" @bind="model.HeightCm" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="metric-weight" class="form-label">@L["Profile_WeightKg"]</label>
+                        <input id="metric-weight" type="number" step="0.1" min="20" max="400" class="form-control" @bind="model.WeightKg" />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="metric-activity" class="form-label">@L["Profile_ActivityLevel"]</label>
+                        <select id="metric-activity" class="form-select" @bind="model.ActivityLevel">
+                            @foreach (var level in Enum.GetValues<ActivityLevel>())
+                            {
+                                <option value="@level">@L[$"Activity_{level}"]</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="metric-sex" class="form-label">@L["Profile_Sex"]</label>
+                        <select id="metric-sex" class="form-select" @bind="model.BiologicalSex">
+                            @foreach (var sex in Enum.GetValues<BiologicalSex>())
+                            {
+                                <option value="@sex">@L[$"Sex_{sex}"]</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            }
+            else if (currentStep == 5)
+            {
+                <h2 class="fb-card-title mb-2">@L["Onboarding_Step5Title"]</h2>
+                <p class="text-muted mb-3">@L["Onboarding_Step5Hint"]</p>
+
+                <div class="alert alert-warning mb-4" role="note">
+                    @L["Onboarding_AllergenDisclaimer"]
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">@L["Profile_Allergens"]</label>
+                    <div class="fb-chip-group">
+                        @foreach (var allergen in Enum.GetValues<Allergen>())
+                        {
+                            var selected = model.Allergens.Contains(allergen);
+                            <button type="button"
+                                    class="fb-chip fb-chip--danger @(selected ? "is-selected" : "")"
+                                    @onclick="() => ToggleAllergen(allergen)">
+                                @if (selected)
+                                {
+                                    <FbIcon Name="check" />
+                                }
+                                <span>@L[$"Allergen_{allergen}"]</span>
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-4 mb-4">
+                    <div class="form-check">
+                        <input id="pref-vegetarian" type="checkbox" class="form-check-input" @bind="model.IsVegetarian" />
+                        <label class="form-check-label" for="pref-vegetarian">@L["Profile_Vegetarian"]</label>
+                    </div>
+                    <div class="form-check">
+                        <input id="pref-vegan" type="checkbox" class="form-check-input" @bind="model.IsVegan" />
+                        <label class="form-check-label" for="pref-vegan">@L["Profile_Vegan"]</label>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="pref-fav" class="form-label">@L["Profile_FavoriteFoods"]</label>
+                        <input id="pref-fav" type="text" maxlength="500" class="form-control" @bind="model.FavoriteFoods" />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="pref-disliked" class="form-label">@L["Profile_DislikedFoods"]</label>
+                        <input id="pref-disliked" type="text" maxlength="500" class="form-control" @bind="model.DislikedFoods" />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="pref-forbidden" class="form-label">@L["Profile_ForbiddenFoods"]</label>
+                        <input id="pref-forbidden" type="text" maxlength="500" class="form-control" @bind="model.ForbiddenFoods" />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="pref-cuisines" class="form-label">@L["Profile_FavoriteCuisines"]</label>
+                        <input id="pref-cuisines" type="text" maxlength="300" class="form-control" @bind="model.FavoriteCuisines" />
+                    </div>
+                </div>
+            }
+
+            <div class="fb-wizard-actions">
+                <div>
+                    @if (currentStep > 1)
+                    {
+                        <FbButton Variant="secondary" OnClick="PreviousStep" Disabled="@isSaving">
+                            @L["Onboarding_Back"]
+                        </FbButton>
+                    }
+                </div>
+
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    @if (currentStep == 4)
+                    {
+                        <FbButton Variant="ghost" OnClick="NextStep" Disabled="@isSaving">
+                            @L["Onboarding_Skip"]
+                        </FbButton>
+                    }
+
+                    @if (currentStep < 5)
+                    {
+                        <FbButton Variant="primary" OnClick="NextStep" Disabled="@isSaving">
+                            <span>@L["Onboarding_Next"]</span>
+                            <FbIcon Name="arrow-right" />
+                        </FbButton>
+                    }
+                    else
+                    {
+                        <FbButton Variant="primary" OnClick="FinishAsync" Disabled="@isSaving">
+                            <FbIcon Name="check" />
+                            <span>@L["Onboarding_Finish"]</span>
+                        </FbButton>
+                    }
+                </div>
+            </div>
+        </FbCard>
+    }
+</div>
+
+@code {
+    private int currentStep = 1;
+    private bool isLoading = true;
+    private bool isSaving;
+    private string? userId;
+    private UserProfileUpdateRequest model = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId))
+        {
+            isLoading = false;
+            return;
+        }
+
+        var culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        var profile = await ProfileService.GetOrCreateAsync(userId, authState.User.Identity?.Name, culture);
+
+        model = new UserProfileUpdateRequest
+        {
+            DisplayName = profile.DisplayName,
+            PreferredCulture = profile.PreferredCulture,
+            Currency = profile.Currency,
+            TimeZoneId = profile.TimeZoneId,
+            MeasurementSystem = profile.MeasurementSystem,
+            HouseholdSize = profile.HouseholdSize,
+            BudgetAmount = profile.BudgetAmount,
+            BudgetPeriod = profile.BudgetPeriod,
+            NutritionMode = profile.NutritionMode,
+            Age = profile.Age,
+            HeightCm = profile.HeightCm,
+            WeightKg = profile.WeightKg,
+            ActivityLevel = profile.ActivityLevel,
+            BiologicalSex = profile.BiologicalSex,
+            Allergens = profile.Allergens.ToList(),
+            IsVegetarian = profile.IsVegetarian,
+            IsVegan = profile.IsVegan,
+            FavoriteFoods = profile.FavoriteFoods,
+            DislikedFoods = profile.DislikedFoods,
+            ForbiddenFoods = profile.ForbiddenFoods,
+            FavoriteCuisines = profile.FavoriteCuisines
+        };
+
+        isLoading = false;
+    }
+
+    private void SelectHouseholdSize(int size) => model.HouseholdSize = size;
+
+    private void ToggleAllergen(Allergen allergen)
+    {
+        if (!model.Allergens.Remove(allergen))
+        {
+            model.Allergens.Add(allergen);
+        }
+    }
+
+    private void PreviousStep()
+    {
+        if (currentStep > 1)
+        {
+            currentStep--;
+        }
+    }
+
+    private void NextStep()
+    {
+        if (currentStep < 5)
+        {
+            currentStep++;
+        }
+    }
+
+    private async Task FinishAsync()
+    {
+        if (string.IsNullOrEmpty(userId))
+        {
+            return;
+        }
+
+        isSaving = true;
+        try
+        {
+            await ProfileService.CompleteOnboardingAsync(userId, model);
+            ToastService.Show(L["Onboarding_SavedToast"], ToastLevel.Success);
+            NavigationManager.NavigateTo("dashboard");
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+}

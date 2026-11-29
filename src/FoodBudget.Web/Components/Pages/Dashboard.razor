@@ -1,5 +1,12 @@
 @page "/dashboard"
 @attribute [Authorize]
+@rendermode InteractiveServer
+
+@using System.Globalization
+@using System.Security.Claims
+
+@inject AuthenticationStateProvider AuthStateProvider
+@inject IUserProfileService ProfileService
 @inject IStringLocalizer<SharedResource> L
 
 <PageTitle>@L["Dashboard_Title"]</PageTitle>
@@ -15,7 +22,53 @@
     </FbBadge>
 </div>
 
+@if (profile is not null && !profile.OnboardingCompleted)
+{
+    <div class="fb-banner-cta">
+        <div>
+            <strong class="d-block mb-1">@L["Dashboard_OnboardingBannerTitle"]</strong>
+            <span class="text-muted">@L["Dashboard_OnboardingBannerDesc"]</span>
+        </div>
+        <FbButton Variant="primary" Href="onboarding">
+            <span>@L["Dashboard_StartOnboardingBtn"]</span>
+            <FbIcon Name="arrow-right" />
+        </FbButton>
+    </div>
+}
+
 <div class="fb-grid-cards fb-stagger">
+    @if (profile is not null)
+    {
+        <FbCard Interactive="true">
+            <div class="fb-card-header">
+                <h2 class="fb-card-title">@L["Dashboard_ProfileSummaryTitle"]</h2>
+                <FbIcon Name="wallet" />
+            </div>
+            <div class="d-flex flex-column gap-2 mb-4" style="font-size: 0.9rem;">
+                <div class="d-flex justify-content-between gap-2">
+                    <span class="text-muted">@L["Dashboard_ModeLabel"]</span>
+                    <strong>@L[$"Mode_{profile.NutritionMode}"]</strong>
+                </div>
+                <div class="d-flex justify-content-between gap-2">
+                    <span class="text-muted">@L["Dashboard_BudgetLabel"]</span>
+                    <strong>@profile.BudgetAmount.ToString("0.##") @profile.Currency (@L[$"Profile_Period{profile.BudgetPeriod}"])</strong>
+                </div>
+                <div class="d-flex justify-content-between gap-2">
+                    <span class="text-muted">@L["Dashboard_HouseholdLabel"]</span>
+                    <strong>@profile.HouseholdSize</strong>
+                </div>
+                <div class="d-flex justify-content-between gap-2">
+                    <span class="text-muted">@L["Dashboard_AllergensLabel"]</span>
+                    <strong>@profile.Allergens.Count</strong>
+                </div>
+            </div>
+            <FbButton Variant="primary" Size="sm" Href="settings">
+                <span>@L["Dashboard_EditSettingsBtn"]</span>
+                <FbIcon Name="arrow-right" />
+            </FbButton>
+        </FbCard>
+    }
+
     <AuthorizeView>
         <Authorized>
             <FbCard Interactive="true">
@@ -23,8 +76,8 @@
                     <h2 class="fb-card-title">@L["Dashboard_AccountCardTitle"]</h2>
                     <FbIcon Name="user" />
                 </div>
-                <p class="text-muted mb-4">@string.Format(L["Dashboard_AccountCardDesc"], context.User.Identity?.Name)</p>
-                <FbButton Variant="primary" Size="sm" Href="Account/Manage">
+                <p class="text-muted mb-4">@string.Format(L["Dashboard_AccountCardDesc"], profile?.DisplayName ?? context.User.Identity?.Name)</p>
+                <FbButton Variant="secondary" Size="sm" Href="Account/Manage">
                     <span>@L["Dashboard_ManageAccountBtn"]</span>
                     <FbIcon Name="arrow-right" />
                 </FbButton>
@@ -43,12 +96,19 @@
             <ThemeToggle />
         </div>
     </FbCard>
-
-    <FbCard>
-        <div class="fb-card-header">
-            <h2 class="fb-card-title">@L["Dashboard_NextStageTitle"]</h2>
-            <FbIcon Name="sparkle" />
-        </div>
-        <p class="text-muted mb-0">@L["Dashboard_NextStageDesc"]</p>
-    </FbCard>
 </div>
+
+@code {
+    private UserProfile? profile;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(userId))
+        {
+            var culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+            profile = await ProfileService.GetOrCreateAsync(userId, authState.User.Identity?.Name, culture);
+        }
+    }
+}

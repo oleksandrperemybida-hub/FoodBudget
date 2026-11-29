@@ -1,6 +1,10 @@
+using FoodBudget.Core.Entities;
+using FoodBudget.Core.Enums;
 using FoodBudget.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace FoodBudget.Infrastructure.Data;
 
@@ -10,6 +14,8 @@ namespace FoodBudget.Infrastructure.Data;
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
     : IdentityDbContext<ApplicationUser>(options)
 {
+    public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -20,5 +26,61 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(u => u.PreferredCulture).HasMaxLength(10).HasDefaultValue("en");
             entity.Property(u => u.PreferredTheme).HasMaxLength(20).HasDefaultValue("light");
         });
+
+        var allergenConverter = new ValueConverter<List<Allergen>, string>(
+            v => SerializeAllergens(v),
+            v => ParseAllergens(v));
+
+        var allergenComparer = new ValueComparer<List<Allergen>>(
+            (c1, c2) => (c1 ?? new List<Allergen>()).SequenceEqual(c2 ?? new List<Allergen>()),
+            c => c.Aggregate(0, (a, v) => HashCode.Combine(a, v.GetHashCode())),
+            c => c.ToList());
+
+        builder.Entity<UserProfile>(entity =>
+        {
+            entity.HasKey(p => p.Id);
+            entity.HasIndex(p => p.UserId).IsUnique();
+            entity.Property(p => p.UserId).IsRequired().HasMaxLength(450);
+            entity.Property(p => p.DisplayName).HasMaxLength(100);
+            entity.Property(p => p.PreferredCulture).IsRequired().HasMaxLength(10).HasDefaultValue("en");
+            entity.Property(p => p.Currency).IsRequired().HasMaxLength(10).HasDefaultValue("PLN");
+            entity.Property(p => p.TimeZoneId).IsRequired().HasMaxLength(64).HasDefaultValue("Europe/Warsaw");
+            entity.Property(p => p.BudgetAmount).HasPrecision(18, 2);
+            entity.Property(p => p.HeightCm).HasPrecision(5, 1);
+            entity.Property(p => p.WeightKg).HasPrecision(5, 1);
+            entity.Property(p => p.FavoriteFoods).HasMaxLength(500);
+            entity.Property(p => p.DislikedFoods).HasMaxLength(500);
+            entity.Property(p => p.ForbiddenFoods).HasMaxLength(500);
+            entity.Property(p => p.FavoriteCuisines).HasMaxLength(300);
+            entity.Property(p => p.Allergens)
+                .HasConversion(allergenConverter)
+                .Metadata.SetValueComparer(allergenComparer);
+
+            entity.HasOne<ApplicationUser>()
+                .WithOne()
+                .HasForeignKey<UserProfile>(p => p.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+    }
+
+    private static string SerializeAllergens(List<Allergen>? allergens)
+        => allergens is null or { Count: 0 } ? string.Empty : string.Join(',', allergens.Distinct());
+
+    private static List<Allergen> ParseAllergens(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return [];
+        }
+
+        var result = new List<Allergen>();
+        foreach (var part in value.Split(',', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (Enum.TryParse<Allergen>(part, out var parsed) && !result.Contains(parsed))
+            {
+                result.Add(parsed);
+            }
+        }
+        return result;
     }
 }

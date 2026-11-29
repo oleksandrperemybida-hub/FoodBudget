@@ -26,6 +26,7 @@ public static class DependencyInjection
         services.AddSingleton<FileLoggingEmailSender>();
         services.AddSingleton<IEmailSender>(sp => sp.GetRequiredService<FileLoggingEmailSender>());
         services.AddSingleton<Microsoft.AspNetCore.Identity.IEmailSender<ApplicationUser>>(sp => sp.GetRequiredService<FileLoggingEmailSender>());
+        services.AddScoped<IUserProfileService, UserProfileService>();
 
         return services;
     }
