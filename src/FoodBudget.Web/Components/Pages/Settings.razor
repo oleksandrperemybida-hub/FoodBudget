@@ -61,9 +61,7 @@ else
                 </div>
                 <div class="col-md-6">
                     <label for="set-country" class="form-label">@L["Profile_Country"]</label>
-                    <select id="set-country" class="form-select" @bind="model.Country">
-                        <option value="PL">@L["Country_PL"]</option>
-                    </select>
+                    <CountrySelect Id="set-country" @bind-Value="model.Country" OnCountrySelected="OnCountryChanged" />
                 </div>
                 <div class="col-md-6">
                     <label for="set-tz" class="form-label">@L["Profile_TimeZone"]</label>
@@ -100,7 +98,7 @@ else
                 </div>
                 <div class="col-md-6">
                     <label for="set-currency" class="form-label">@L["Profile_Currency"]</label>
-                    <input id="set-currency" type="text" maxlength="10" class="form-control" @bind="model.Currency" />
+                    <CurrencySelect Id="set-currency" @bind-Value="model.Currency" />
                 </div>
                 <div class="col-12">
                     <label for="set-calibration" class="form-label">@L["Settings_CalibrationFactor"]</label>
@@ -286,7 +284,7 @@ else
         }
 
         var currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        var profile = await ProfileService.GetOrCreateAsync(userId, authState.User.Identity?.Name, currentCulture);
+        var profile = await ProfileService.GetOrCreateAsync(userId, defaultDisplayName: null, defaultCulture: currentCulture);
         initialCulture = profile.PreferredCulture;
 
         model = new UserProfileUpdateRequest
@@ -323,6 +321,11 @@ else
         };
 
         isLoading = false;
+    }
+
+    private void OnCountryChanged(string countryCode)
+    {
+        model.Currency = CountryCurrencyCatalog.GetDefaultCurrency(countryCode);
     }
 
     private void ToggleAllergen(Allergen allergen)

@@ -35,10 +35,17 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
             return existing;
         }
 
+        var resolvedDisplayName = string.IsNullOrWhiteSpace(defaultDisplayName)
+            ? await dbContext.Users
+                .Where(u => u.Id == userId)
+                .Select(u => u.DisplayName)
+                .FirstOrDefaultAsync(cancellationToken)
+            : defaultDisplayName.Trim();
+
         var profile = new UserProfile
         {
             UserId = userId,
-            DisplayName = string.IsNullOrWhiteSpace(defaultDisplayName) ? null : defaultDisplayName.Trim(),
+            DisplayName = string.IsNullOrWhiteSpace(resolvedDisplayName) ? null : resolvedDisplayName.Trim(),
             PreferredCulture = NormalizeCulture(defaultCulture),
             CreatedAtUtc = DateTime.UtcNow,
             UpdatedAtUtc = DateTime.UtcNow

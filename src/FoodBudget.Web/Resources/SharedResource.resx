@@ -476,4 +476,20 @@
   <data name="Stats_Subtitle" xml:space="preserve"><value>Overview of planned calories, macros, budget, and pantry freshness.</value></data>
   <data name="Stats_DailyNutrition" xml:space="preserve"><value>Daily Nutrition Breakdown</value></data>
   <data name="Stats_PantryBreakdown" xml:space="preserve"><value>Pantry Freshness</value></data>
+  <data name="Dashboard_GreetingNeutral" xml:space="preserve"><value>Welcome!</value></data>
+  <data name="Country_UA" xml:space="preserve"><value>Ukraine (UA)</value></data>
+  <data name="Country_DE" xml:space="preserve"><value>Germany (DE)</value></data>
+  <data name="Country_CZ" xml:space="preserve"><value>Czechia (CZ)</value></data>
+  <data name="Country_SK" xml:space="preserve"><value>Slovakia (SK)</value></data>
+  <data name="Country_LT" xml:space="preserve"><value>Lithuania (LT)</value></data>
+  <data name="Country_LV" xml:space="preserve"><value>Latvia (LV)</value></data>
+  <data name="Country_EE" xml:space="preserve"><value>Estonia (EE)</value></data>
+  <data name="Country_GB" xml:space="preserve"><value>United Kingdom (GB)</value></data>
+  <data name="Country_US" xml:space="preserve"><value>United States (US)</value></data>
+  <data name="Currency_PLN" xml:space="preserve"><value>Polish Zloty</value></data>
+  <data name="Currency_UAH" xml:space="preserve"><value>Ukrainian Hryvnia</value></data>
+  <data name="Currency_EUR" xml:space="preserve"><value>Euro</value></data>
+  <data name="Currency_CZK" xml:space="preserve"><value>Czech Koruna</value></data>
+  <data name="Currency_GBP" xml:space="preserve"><value>British Pound</value></data>
+  <data name="Currency_USD" xml:space="preserve"><value>US Dollar</value></data>
 </root>

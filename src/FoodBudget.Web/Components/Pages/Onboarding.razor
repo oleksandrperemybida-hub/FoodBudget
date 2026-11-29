@@ -79,6 +79,11 @@
                         <input id="exact-household" type="number" min="5" max="20" class="form-control" @bind="model.HouseholdSize" />
                     </div>
                 }
+
+                <div class="mt-4" style="max-width: 320px;">
+                    <label for="onb-name" class="form-label">@L["Profile_DisplayName"]</label>
+                    <input id="onb-name" type="text" maxlength="100" class="form-control" @bind="model.DisplayName" />
+                </div>
             }
             else if (currentStep == 2)
             {
@@ -102,9 +107,7 @@
                 <div class="row g-3">
                     <div class="col-md-4">
                         <label for="budget-country" class="form-label">@L["Profile_Country"]</label>
-                        <select id="budget-country" class="form-select" @bind="model.Country">
-                            <option value="PL">@L["Country_PL"]</option>
-                        </select>
+                        <CountrySelect Id="budget-country" @bind-Value="model.Country" OnCountrySelected="OnCountryChanged" />
                     </div>
                     <div class="col-md-4">
                         <label for="budget-amount" class="form-label">@L["Profile_BudgetAmount"]</label>
@@ -112,7 +115,7 @@
                     </div>
                     <div class="col-md-4">
                         <label for="budget-currency" class="form-label">@L["Profile_Currency"]</label>
-                        <input id="budget-currency" type="text" maxlength="10" class="form-control" @bind="model.Currency" />
+                        <CurrencySelect Id="budget-currency" @bind-Value="model.Currency" />
                     </div>
                 </div>
 
@@ -120,17 +123,6 @@
                     <label for="weekly-spend" class="form-label">@L["Onboarding_WeeklySpendLabel"]</label>
                     <input id="weekly-spend" type="number" step="1" min="0" class="form-control" style="max-width: 260px;" @bind="model.WeeklyFoodSpendEstimate" />
                     <div class="form-text text-muted">@L["Onboarding_WeeklySpendHint"]</div>
-                </div>
-
-                <div class="fb-chip-group mt-3">
-                    @foreach (var cur in new[] { "PLN", "EUR", "USD", "UAH", "GBP" })
-                    {
-                        <button type="button"
-                                class="fb-chip @(string.Equals(model.Currency, cur, StringComparison.OrdinalIgnoreCase) ? "is-selected" : "")"
-                                @onclick="() => model.Currency = cur">
-                            @cur
-                        </button>
-                    }
                 </div>
             }
             else if (currentStep == 3)
@@ -307,7 +299,7 @@
         }
 
         var culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-        var profile = await ProfileService.GetOrCreateAsync(userId, authState.User.Identity?.Name, culture);
+        var profile = await ProfileService.GetOrCreateAsync(userId, defaultDisplayName: null, defaultCulture: culture);
 
         model = new UserProfileUpdateRequest
         {
@@ -341,6 +333,11 @@
     }
 
     private void SelectHouseholdSize(int size) => model.HouseholdSize = size;
+
+    private void OnCountryChanged(string countryCode)
+    {
+        model.Currency = CountryCurrencyCatalog.GetDefaultCurrency(countryCode);
+    }
 
     private void ToggleAllergen(Allergen allergen)
     {

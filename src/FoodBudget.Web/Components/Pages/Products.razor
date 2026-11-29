@@ -137,7 +137,7 @@
         </div>
         <div class="col-6">
             <label class="form-label">@L["Profile_Currency"]</label>
-            <input type="text" maxlength="10" class="form-control" @bind="newProduct.Currency" />
+            <CurrencySelect Value="@(newProduct.Currency ?? "PLN")" ValueChanged="v => newProduct.Currency = v" />
         </div>
     </div>
     <div class="row g-2 mb-3">

@@ -476,4 +476,20 @@
   <data name="Stats_Subtitle" xml:space="preserve"><value>Обзор запланированных калорий, БЖУ, бюджета и свежести запасов.</value></data>
   <data name="Stats_DailyNutrition" xml:space="preserve"><value>КБЖУ по дням</value></data>
   <data name="Stats_PantryBreakdown" xml:space="preserve"><value>Состояние кладовой</value></data>
+  <data name="Dashboard_GreetingNeutral" xml:space="preserve"><value>Добро пожаловать!</value></data>
+  <data name="Country_UA" xml:space="preserve"><value>Украина (UA)</value></data>
+  <data name="Country_DE" xml:space="preserve"><value>Германия (DE)</value></data>
+  <data name="Country_CZ" xml:space="preserve"><value>Чехия (CZ)</value></data>
+  <data name="Country_SK" xml:space="preserve"><value>Словакия (SK)</value></data>
+  <data name="Country_LT" xml:space="preserve"><value>Литва (LT)</value></data>
+  <data name="Country_LV" xml:space="preserve"><value>Латвия (LV)</value></data>
+  <data name="Country_EE" xml:space="preserve"><value>Эстония (EE)</value></data>
+  <data name="Country_GB" xml:space="preserve"><value>Великобритания (GB)</value></data>
+  <data name="Country_US" xml:space="preserve"><value>США (US)</value></data>
+  <data name="Currency_PLN" xml:space="preserve"><value>Польский злотый</value></data>
+  <data name="Currency_UAH" xml:space="preserve"><value>Украинская гривна</value></data>
+  <data name="Currency_EUR" xml:space="preserve"><value>Евро</value></data>
+  <data name="Currency_CZK" xml:space="preserve"><value>Чешская крона</value></data>
+  <data name="Currency_GBP" xml:space="preserve"><value>Фунт стерлингов</value></data>
+  <data name="Currency_USD" xml:space="preserve"><value>Доллар США</value></data>
 </root>

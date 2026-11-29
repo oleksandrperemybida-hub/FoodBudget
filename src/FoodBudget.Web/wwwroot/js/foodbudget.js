@@ -32,7 +32,19 @@ window.foodBudget = (() => {
     } catch {
       // Ignore storage failures
     }
+    try {
+      fetch('/Theme/Set?theme=' + encodeURIComponent(normalized), {
+        method: 'POST',
+        credentials: 'same-origin'
+      }).catch(() => {});
+    } catch {
+      // Ignore network failures
+    }
     return normalized;
+  }
+
+  function syncTheme() {
+    applyTheme(getTheme());
   }
 
   function toggleTheme() {
@@ -130,10 +142,33 @@ window.foodBudget = (() => {
 
   applyTheme(getTheme());
 
+  function registerNavigationHooks() {
+    if (window.Blazor && typeof window.Blazor.addEventListener === 'function') {
+      window.Blazor.addEventListener('enhancedload', syncTheme);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      syncTheme();
+      registerNavigationHooks();
+    });
+  } else {
+    registerNavigationHooks();
+  }
+
+  window.addEventListener('pageshow', syncTheme);
+  window.addEventListener('storage', (e) => {
+    if (e.key === THEME_KEY) {
+      syncTheme();
+    }
+  });
+
   return {
     getTheme,
     setTheme,
     toggleTheme,
+    syncTheme,
     observeReveals,
     animateCounters,
     initLanding,

@@ -429,19 +429,22 @@ a:hover {
 /* Toast */
 .fb-toast-stack {
   position: fixed;
+  left: var(--fb-space-4);
   right: var(--fb-space-4);
   bottom: calc(var(--fb-space-4) + 64px);
   z-index: var(--fb-z-toast);
   display: flex;
   flex-direction: column;
   gap: var(--fb-space-2);
-  max-width: min(380px, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
 }
 
 @media (min-width: 900px) {
   .fb-toast-stack {
+    left: auto;
     bottom: var(--fb-space-6);
     right: var(--fb-space-6);
+    max-width: min(400px, calc(100vw - 3rem));
   }
 }
 
@@ -458,6 +461,20 @@ a:hover {
   color: var(--fb-text);
   font-size: 0.875rem;
   animation: fbSlideUp var(--fb-duration-base) var(--fb-ease-out);
+}
+
+.fb-toast__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.fb-toast--danger {
+  border-color: var(--fb-danger);
+}
+
+.fb-toast--success {
+  border-color: var(--fb-success);
 }
 
 /* Skeleton */

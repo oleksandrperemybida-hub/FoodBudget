@@ -140,4 +140,17 @@ public class UserProfileServiceTests
         Assert.Equal(120m, reloadedB.BudgetAmount);
         Assert.Equal([Allergen.Soy], reloadedB.Allergens);
     }
+
+    [Fact]
+    public void CountryCurrencyCatalog_HasDefaultCountriesAndCurrencies()
+    {
+        Assert.Equal(10, CountryCurrencyCatalog.Countries.Count);
+        Assert.Equal(6, CountryCurrencyCatalog.Currencies.Count);
+        Assert.Equal("PLN", CountryCurrencyCatalog.GetDefaultCurrency("PL"));
+        Assert.Equal("UAH", CountryCurrencyCatalog.GetDefaultCurrency("UA"));
+        Assert.Equal("EUR", CountryCurrencyCatalog.GetDefaultCurrency("DE"));
+        Assert.Equal("CZK", CountryCurrencyCatalog.GetDefaultCurrency("CZ"));
+        Assert.Equal("GBP", CountryCurrencyCatalog.GetDefaultCurrency("GB"));
+        Assert.Equal("USD", CountryCurrencyCatalog.GetDefaultCurrency("US"));
+    }
 }

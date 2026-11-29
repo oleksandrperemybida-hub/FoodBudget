@@ -1,0 +1,23 @@
+@inject IStringLocalizer<SharedResource> L
+
+<select id="@Id" class="form-select @CssClass" value="@Value" @onchange="HandleChange">
+    @foreach (var country in CountryCurrencyCatalog.Countries)
+    {
+        <option value="@country.Code">@L[country.NameKey]</option>
+    }
+</select>
+
+@code {
+    [Parameter] public string? Id { get; set; }
+    [Parameter] public string? CssClass { get; set; }
+    [Parameter] public string Value { get; set; } = "PL";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public EventCallback<string> OnCountrySelected { get; set; }
+
+    private async Task HandleChange(ChangeEventArgs e)
+    {
+        var code = e.Value?.ToString() ?? "PL";
+        await ValueChanged.InvokeAsync(code);
+        await OnCountrySelected.InvokeAsync(code);
+    }
+}

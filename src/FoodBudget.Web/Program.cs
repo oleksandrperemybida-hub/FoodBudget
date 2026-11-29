@@ -131,6 +131,22 @@ app.MapGet("/Culture/Set", async (
     return Results.LocalRedirect(safeRedirect);
 });
 
+app.MapPost("/Theme/Set", async (
+    string? theme,
+    HttpContext httpContext,
+    UserManager<ApplicationUser> userManager) =>
+{
+    var normalized = string.Equals(theme, "dark", StringComparison.OrdinalIgnoreCase) ? "dark" : "light";
+    var user = await userManager.GetUserAsync(httpContext.User);
+    if (user is not null && !string.Equals(user.PreferredTheme, normalized, StringComparison.Ordinal))
+    {
+        user.PreferredTheme = normalized;
+        await userManager.UpdateAsync(user);
+    }
+
+    return Results.Ok(new { theme = normalized });
+}).DisableAntiforgery();
+
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
