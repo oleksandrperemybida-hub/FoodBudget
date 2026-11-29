@@ -159,6 +159,14 @@ FoodBudget.sln
 
 ---
 
+### Решение: Production Docker, ForwardedHeaders и бэкапы SQLite (2026-11-29, Этап 13)
+
+- **Контейнеризация:** добавлен multi-stage `Dockerfile` (non-root `app`, порт `8080`, том `/app/data` для SQLite) и `.dockerignore`.
+- **Reverse Proxy и Health Check:** в `Program.cs` добавлены `UseForwardedHeaders` (`XForwardedFor | XForwardedProto`) для корректного HTTPS/HSTS за Caddy/Nginx и анонимный эндпоинт `GET /health`.
+- **Резервное копирование:** добавлены скрипты `scripts/backup-sqlite.sh` и `scripts/backup-sqlite.ps1` и руководство `docs/DEPLOYMENT.md`.
+
+---
+
 ## Будущие решения
 
 (Пусто - будет заполняться по мере принятия решений)
