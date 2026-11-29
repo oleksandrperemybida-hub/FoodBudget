@@ -442,4 +442,18 @@
   <data name="MealSlot_Lunch" xml:space="preserve"><value>Обед</value></data>
   <data name="MealSlot_Dinner" xml:space="preserve"><value>Ужин</value></data>
   <data name="MealSlot_Snack" xml:space="preserve"><value>Перекус</value></data>
+  <data name="Nav_ShoppingList" xml:space="preserve"><value>Покупки</value></data>
+  <data name="Shopping_Title" xml:space="preserve"><value>Список покупок — FoodBudget</value></data>
+  <data name="Shopping_Heading" xml:space="preserve"><value>Список покупок</value></data>
+  <data name="Shopping_Subtitle" xml:space="preserve"><value>Сформирован по вашему меню с вычетом продуктов, которые уже есть дома.</value></data>
+  <data name="Shopping_GenerateBtn" xml:space="preserve"><value>Собрать из меню</value></data>
+  <data name="Shopping_TransferPantryBtn" xml:space="preserve"><value>Перенести купленное в кладовую</value></data>
+  <data name="Shopping_ExportCsv" xml:space="preserve"><value>Экспорт CSV</value></data>
+  <data name="Shopping_Print" xml:space="preserve"><value>Печать</value></data>
+  <data name="Shopping_Empty" xml:space="preserve"><value>Список покупок пуст. Сначала сформируйте меню, затем соберите список.</value></data>
+  <data name="Shopping_Required" xml:space="preserve"><value>Нужно</value></data>
+  <data name="Shopping_InPantry" xml:space="preserve"><value>Есть дома</value></data>
+  <data name="Shopping_ToBuy" xml:space="preserve"><value>Докупить</value></data>
+  <data name="Shopping_TransferredToast" xml:space="preserve"><value>Перенесено покупок в кладовую: {0}.</value></data>
+  <data name="Shopping_GeneratedToast" xml:space="preserve"><value>Список покупок обновлён по меню!</value></data>
 </root>

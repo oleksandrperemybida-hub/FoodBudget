@@ -23,6 +23,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<PantryTransaction> PantryTransactions => Set<PantryTransaction>();
     public DbSet<MealPlan> MealPlans => Set<MealPlan>();
     public DbSet<MealPlanEntry> MealPlanEntries => Set<MealPlanEntry>();
+    public DbSet<ShoppingListItem> ShoppingListItems => Set<ShoppingListItem>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -209,6 +210,23 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
                 .WithMany(p => p.Entries)
                 .HasForeignKey(e => e.MealPlanId)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<ShoppingListItem>(entity =>
+        {
+            entity.HasKey(s => s.Id);
+            entity.Property(s => s.Id).ValueGeneratedNever();
+            entity.HasIndex(s => s.UserId);
+            entity.Property(s => s.UserId).IsRequired().HasMaxLength(450);
+            entity.Property(s => s.NameEn).IsRequired().HasMaxLength(160);
+            entity.Property(s => s.NameRu).IsRequired().HasMaxLength(160);
+            entity.Property(s => s.RequiredGrams).HasPrecision(10, 2);
+            entity.Property(s => s.InPantryGrams).HasPrecision(10, 2);
+            entity.Property(s => s.ToBuyGrams).HasPrecision(10, 2);
+            entity.Property(s => s.Unit).IsRequired().HasMaxLength(20);
+            entity.Property(s => s.EstimatedCost).HasPrecision(18, 2);
+            entity.Property(s => s.PaidAmount).HasPrecision(18, 2);
+            entity.Property(s => s.Currency).HasMaxLength(10);
         });
     }
 

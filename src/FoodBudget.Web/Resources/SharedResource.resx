@@ -442,4 +442,18 @@
   <data name="MealSlot_Lunch" xml:space="preserve"><value>Lunch</value></data>
   <data name="MealSlot_Dinner" xml:space="preserve"><value>Dinner</value></data>
   <data name="MealSlot_Snack" xml:space="preserve"><value>Snack</value></data>
+  <data name="Nav_ShoppingList" xml:space="preserve"><value>Shopping</value></data>
+  <data name="Shopping_Title" xml:space="preserve"><value>Shopping List — FoodBudget</value></data>
+  <data name="Shopping_Heading" xml:space="preserve"><value>Shopping List</value></data>
+  <data name="Shopping_Subtitle" xml:space="preserve"><value>Aggregated from your meal plan with home pantry stock subtracted.</value></data>
+  <data name="Shopping_GenerateBtn" xml:space="preserve"><value>Generate from menu</value></data>
+  <data name="Shopping_TransferPantryBtn" xml:space="preserve"><value>Transfer purchased to Pantry</value></data>
+  <data name="Shopping_ExportCsv" xml:space="preserve"><value>Export CSV</value></data>
+  <data name="Shopping_Print" xml:space="preserve"><value>Print</value></data>
+  <data name="Shopping_Empty" xml:space="preserve"><value>Your shopping list is empty. Generate a meal plan first, then build the list.</value></data>
+  <data name="Shopping_Required" xml:space="preserve"><value>Need</value></data>
+  <data name="Shopping_InPantry" xml:space="preserve"><value>At home</value></data>
+  <data name="Shopping_ToBuy" xml:space="preserve"><value>To buy</value></data>
+  <data name="Shopping_TransferredToast" xml:space="preserve"><value>Transferred {0} purchased items to My Pantry.</value></data>
+  <data name="Shopping_GeneratedToast" xml:space="preserve"><value>Shopping list updated from meal plan!</value></data>
 </root>
