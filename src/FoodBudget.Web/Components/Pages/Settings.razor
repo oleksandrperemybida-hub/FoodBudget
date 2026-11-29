@@ -7,6 +7,7 @@
 
 @inject AuthenticationStateProvider AuthStateProvider
 @inject IUserProfileService ProfileService
+@inject ICatalogService CatalogService
 @inject ToastService ToastService
 @inject NavigationManager NavigationManager
 @inject IStringLocalizer<SharedResource> L
@@ -185,54 +186,20 @@ else
         <FbCard>
             <h2 class="fb-card-title mb-3">@L["Settings_PreferencesSection"]</h2>
 
-            <div class="mb-3">
-                <label class="form-label">@L["Profile_Allergens"]</label>
-                <div class="fb-chip-group">
-                    @foreach (var allergen in Enum.GetValues<Allergen>())
-                    {
-                        var selected = model.Allergens.Contains(allergen);
-                        <button type="button"
-                                class="fb-chip fb-chip--danger @(selected ? "is-selected" : "")"
-                                @onclick="() => ToggleAllergen(allergen)">
-                            @if (selected)
-                            {
-                                <FbIcon Name="check" />
-                            }
-                            <span>@L[$"Allergen_{allergen}"]</span>
-                        </button>
-                    }
-                </div>
-            </div>
+            <ProductTagInput Label="@L["Prefs_DoNotUse"]"
+                             Placeholder="@L["Prefs_DoNotUsePlaceholder"]"
+                             WarningText="@L["Prefs_DoNotUseWarning"]"
+                             ChipTone="danger"
+                             Culture="@initialCulture"
+                             Suggestions="@catalogProducts"
+                             @bind-Values="model.ExcludedProducts" />
 
-            <div class="d-flex flex-wrap gap-4 mb-3">
-                <div class="form-check">
-                    <input id="set-veg" type="checkbox" class="form-check-input" @bind="model.IsVegetarian" />
-                    <label class="form-check-label" for="set-veg">@L["Profile_Vegetarian"]</label>
-                </div>
-                <div class="form-check">
-                    <input id="set-vegan" type="checkbox" class="form-check-input" @bind="model.IsVegan" />
-                    <label class="form-check-label" for="set-vegan">@L["Profile_Vegan"]</label>
-                </div>
-            </div>
-
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <label for="set-fav" class="form-label">@L["Profile_FavoriteFoods"]</label>
-                    <input id="set-fav" type="text" maxlength="500" class="form-control" @bind="model.FavoriteFoods" />
-                </div>
-                <div class="col-md-6">
-                    <label for="set-disliked" class="form-label">@L["Profile_DislikedFoods"]</label>
-                    <input id="set-disliked" type="text" maxlength="500" class="form-control" @bind="model.DislikedFoods" />
-                </div>
-                <div class="col-md-6">
-                    <label for="set-forbidden" class="form-label">@L["Profile_ForbiddenFoods"]</label>
-                    <input id="set-forbidden" type="text" maxlength="500" class="form-control" @bind="model.ForbiddenFoods" />
-                </div>
-                <div class="col-md-6">
-                    <label for="set-cuisines" class="form-label">@L["Profile_FavoriteCuisines"]</label>
-                    <input id="set-cuisines" type="text" maxlength="300" class="form-control" @bind="model.FavoriteCuisines" />
-                </div>
-            </div>
+            <ProductTagInput Label="@L["Prefs_Favorites"]"
+                             Placeholder="@L["Prefs_FavoritesPlaceholder"]"
+                             ChipTone="primary"
+                             Culture="@initialCulture"
+                             Suggestions="@catalogProducts"
+                             @bind-Values="model.FavoriteProducts" />
         </FbCard>
     </div>
 
@@ -271,6 +238,7 @@ else
     private string? statusMessage;
     private string? userId;
     private string initialCulture = "en";
+    private IReadOnlyList<Product> catalogProducts = [];
     private UserProfileUpdateRequest model = new();
 
     protected override async Task OnInitializedAsync()
@@ -284,6 +252,7 @@ else
         }
 
         var currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        catalogProducts = await CatalogService.GetProductsAsync(userId);
         var profile = await ProfileService.GetOrCreateAsync(userId, defaultDisplayName: null, defaultCulture: currentCulture);
         initialCulture = profile.PreferredCulture;
 
@@ -311,13 +280,8 @@ else
             ManualFatG = profile.ManualFatG,
             ManualCarbsG = profile.ManualCarbsG,
             ManualFiberG = profile.ManualFiberG,
-            Allergens = profile.Allergens.ToList(),
-            IsVegetarian = profile.IsVegetarian,
-            IsVegan = profile.IsVegan,
-            FavoriteFoods = profile.FavoriteFoods,
-            DislikedFoods = profile.DislikedFoods,
-            ForbiddenFoods = profile.ForbiddenFoods,
-            FavoriteCuisines = profile.FavoriteCuisines
+            ExcludedProducts = profile.ExcludedProducts.ToList(),
+            FavoriteProducts = profile.FavoriteProducts.ToList()
         };
 
         isLoading = false;
@@ -326,14 +290,6 @@ else
     private void OnCountryChanged(string countryCode)
     {
         model.Currency = CountryCurrencyCatalog.GetDefaultCurrency(countryCode);
-    }
-
-    private void ToggleAllergen(Allergen allergen)
-    {
-        if (!model.Allergens.Remove(allergen))
-        {
-            model.Allergens.Add(allergen);
-        }
     }
 
     private async Task SaveAsync()

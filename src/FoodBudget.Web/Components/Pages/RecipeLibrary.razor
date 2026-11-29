@@ -58,8 +58,8 @@
         </div>
         <div class="col-md-2">
             <div class="form-check">
-                <input id="rec-allergens" type="checkbox" class="form-check-input" @bind="excludeUserAllergens" @bind:after="LoadRecipesAsync" />
-                <label class="form-check-label" for="rec-allergens">@L["Recipes_RespectAllergens"]</label>
+                <input id="rec-excluded" type="checkbox" class="form-check-input" @bind="excludeUserProducts" @bind:after="LoadRecipesAsync" />
+                <label class="form-check-label" for="rec-excluded">@L["Prefs_DoNotUse"]</label>
             </div>
         </div>
     </div>
@@ -110,19 +110,20 @@ else
                     <span>
                         @L["Recipes_EstCost"]:
                         <strong>
-                            @if (cost.CostPerServing.HasValue)
+                            @if (cost.HasUnknownPrices && cost.CostPerServing.HasValue)
+                            {
+                                @string.Format(L["Recipes_FromPriceFormat"], cost.CostPerServing.Value, cost.Currency, cost.KnownPriceIngredientsCount, cost.TotalIngredientsCount)
+                            }
+                            else if (cost.CostPerServing.HasValue)
                             {
                                 @($"{(cost.IsApproximate ? L["Recipes_ApproxPrefix"].Value + " " : "")}{cost.CostPerServing:0.00} {cost.Currency}")
                             }
                             else
                             {
-                                @L["Recipes_PriceUnknown"]
+                                @L["Recipes_InsufficientPriceData"]
                             }
                         </strong>
                     </span>
-                </div>
-                <div class="text-muted small mb-3">
-                    @string.Format(L["Recipes_PricesKnownFormat"], cost.KnownPriceIngredientsCount, cost.TotalIngredientsCount)
                 </div>
 
                 <div class="d-flex align-items-center justify-content-between gap-2">
@@ -229,7 +230,7 @@ else
     private string? search;
     private string? selectedCategory;
     private string? selectedType;
-    private bool excludeUserAllergens = true;
+    private bool excludeUserProducts = true;
 
     private IReadOnlyList<Recipe> recipes = [];
     private IReadOnlyList<Product> allProducts = [];
@@ -265,16 +266,14 @@ else
         isLoading = true;
         RecipeCategory? cat = Enum.TryParse<RecipeCategory>(selectedCategory, out var c) ? c : null;
         RecipeType? type = Enum.TryParse<RecipeType>(selectedType, out var t) ? t : null;
-        var excluded = excludeUserAllergens && profile is not null ? profile.Allergens : null;
+        var excluded = excludeUserProducts && profile is not null ? profile.ExcludedProducts : null;
 
         recipes = await CatalogService.GetRecipesAsync(
             userId,
             search,
             cat,
             type,
-            excluded,
-            vegetarianOnly: profile?.IsVegetarian ?? false,
-            veganOnly: profile?.IsVegan ?? false);
+            excluded);
         isLoading = false;
     }
 

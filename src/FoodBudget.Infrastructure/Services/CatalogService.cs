@@ -1,6 +1,7 @@
 using FoodBudget.Core.Entities;
 using FoodBudget.Core.Enums;
 using FoodBudget.Core.Interfaces;
+using FoodBudget.Core.Services;
 using FoodBudget.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -98,9 +99,7 @@ public class CatalogService(ApplicationDbContext dbContext) : ICatalogService
         string? search = null,
         RecipeCategory? category = null,
         RecipeType? type = null,
-        IReadOnlyCollection<Allergen>? excludedAllergens = null,
-        bool vegetarianOnly = false,
-        bool veganOnly = false,
+        IReadOnlyCollection<string>? excludedTerms = null,
         CancellationToken cancellationToken = default)
     {
         var query = dbContext.Recipes
@@ -119,25 +118,14 @@ public class CatalogService(ApplicationDbContext dbContext) : ICatalogService
             query = query.Where(r => r.RecipeType == type.Value);
         }
 
-        if (veganOnly)
-        {
-            query = query.Where(r => r.IsVegan);
-        }
-        else if (vegetarianOnly)
-        {
-            query = query.Where(r => r.IsVegetarian || r.IsVegan);
-        }
-
         var list = await query
             .OrderBy(r => r.NameEn)
             .ToListAsync(cancellationToken);
 
-        if (excludedAllergens is { Count: > 0 })
+        if (excludedTerms is { Count: > 0 })
         {
-            var excludedSet = excludedAllergens.ToHashSet();
-            list = list.Where(r =>
-                !r.Allergens.Any(a => excludedSet.Contains(a))
-                && !r.Ingredients.Any(i => i.Product is not null && i.Product.Allergens.Any(a => excludedSet.Contains(a))))
+            list = list
+                .Where(r => !IngredientMatcher.RecipeMatchesAnyTerm(r, excludedTerms))
                 .ToList();
         }
 

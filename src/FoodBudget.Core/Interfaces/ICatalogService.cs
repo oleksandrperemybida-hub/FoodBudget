@@ -71,9 +71,7 @@ public interface ICatalogService
         string? search = null,
         RecipeCategory? category = null,
         RecipeType? type = null,
-        IReadOnlyCollection<Allergen>? excludedAllergens = null,
-        bool vegetarianOnly = false,
-        bool veganOnly = false,
+        IReadOnlyCollection<string>? excludedTerms = null,
         CancellationToken cancellationToken = default);
 
     Task<Recipe?> GetRecipeByIdAsync(

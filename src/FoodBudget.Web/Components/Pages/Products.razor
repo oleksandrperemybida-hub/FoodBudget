@@ -78,8 +78,17 @@
                 <div class="text-muted small mb-2">@product.Brand</div>
             }
             <div class="small text-muted mb-2">
-                @L["Products_Per100g"]: <strong>@product.CaloriesPer100g @L["Nutrition_KcalUnit"]</strong>
-                (P @product.ProteinPer100g / F @product.FatPer100g / C @product.CarbsPer100g)
+                @if (!product.IsLabelData && product.CaloriesPer100g <= 0m && product.ProductType is ProductType.SemiFinished or ProductType.PreparedMeal)
+                {
+                    <FbBadge Tone="warning">@L["Products_NutritionPerPackage"]</FbBadge>
+                }
+                else
+                {
+                    <span>
+                        @L["Products_Per100g"]: <strong>@product.CaloriesPer100g @L["Nutrition_KcalUnit"]</strong>
+                        (P @product.ProteinPer100g / F @product.FatPer100g / C @product.CarbsPer100g)
+                    </span>
+                }
             </div>
             <div class="small mb-3">
                 @product.PackageSize.ToString("0.##") @product.Unit —

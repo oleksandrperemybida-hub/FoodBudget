@@ -492,4 +492,16 @@
   <data name="Currency_CZK" xml:space="preserve"><value>Чешская крона</value></data>
   <data name="Currency_GBP" xml:space="preserve"><value>Фунт стерлингов</value></data>
   <data name="Currency_USD" xml:space="preserve"><value>Доллар США</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Добавить</value></data>
+  <data name="Prefs_DoNotUse" xml:space="preserve"><value>Не использовать (исключённые продукты)</value></data>
+  <data name="Prefs_DoNotUsePlaceholder" xml:space="preserve"><value>Введите продукт (напр. виноград, молоко, орехи)...</value></data>
+  <data name="Prefs_DoNotUseWarning" xml:space="preserve"><value>Приложение проверяет только названия ингредиентов — состав на упаковке всегда проверяйте самостоятельно.</value></data>
+  <data name="Prefs_Favorites" xml:space="preserve"><value>Любимые продукты</value></data>
+  <data name="Prefs_FavoritesPlaceholder" xml:space="preserve"><value>Введите любимый продукт (напр. лосось, овсянка)...</value></data>
+  <data name="Prefs_StepTitle" xml:space="preserve"><value>Предпочтения в еде</value></data>
+  <data name="Prefs_StepHint" xml:space="preserve"><value>Рецепты с исключёнными продуктами никогда не попадают в меню. Любимые продукты повышают приоритет.</value></data>
+  <data name="Recipes_FromPriceFormat" xml:space="preserve"><value>от {0:0.00} {1} (цены известны для {2} из {3} продуктов)</value></data>
+  <data name="Recipes_InsufficientPriceData" xml:space="preserve"><value>Недостаточно данных</value></data>
+  <data name="Products_NutritionPerPackage" xml:space="preserve"><value>Калорийность по упаковке</value></data>
+  <data name="Dashboard_ExcludedLabel" xml:space="preserve"><value>Исключено продуктов</value></data>
 </root>

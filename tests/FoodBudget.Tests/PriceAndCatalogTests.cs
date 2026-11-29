@@ -93,11 +93,12 @@ public class PriceAndCatalogTests
             Assert.NotEmpty(r.Ingredients);
         });
 
-        var peanutFree = await catalog.GetRecipesAsync(
+        var grapeFree = await catalog.GetRecipesAsync(
             userId: null,
-            excludedAllergens: [Allergen.Peanuts]);
+            excludedTerms: ["виноград"]);
 
-        Assert.DoesNotContain(peanutFree, r => r.Allergens.Contains(Allergen.Peanuts));
+        Assert.True(grapeFree.Count < allRecipes.Count, "Expected at least one seeded recipe with grapes to be excluded.");
+        Assert.DoesNotContain(grapeFree, r => IngredientMatcher.RecipeMatchesAnyTerm(r, ["виноград"]));
     }
 
     [Fact]

@@ -129,13 +129,8 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
         profile.ManualFatG = ClampPositive(request.ManualFatG, 1000m);
         profile.ManualCarbsG = ClampPositive(request.ManualCarbsG, 2000m);
         profile.ManualFiberG = ClampPositive(request.ManualFiberG, 300m);
-        profile.Allergens = request.Allergens.Distinct().ToList();
-        profile.IsVegan = request.IsVegan;
-        profile.IsVegetarian = request.IsVegetarian || request.IsVegan;
-        profile.FavoriteFoods = TrimOrNull(request.FavoriteFoods, 500);
-        profile.DislikedFoods = TrimOrNull(request.DislikedFoods, 500);
-        profile.ForbiddenFoods = TrimOrNull(request.ForbiddenFoods, 500);
-        profile.FavoriteCuisines = TrimOrNull(request.FavoriteCuisines, 300);
+        profile.ExcludedProducts = NormalizeTerms(request.ExcludedProducts);
+        profile.FavoriteProducts = NormalizeTerms(request.FavoriteProducts);
 
         if (markOnboardingCompleted)
         {
@@ -155,6 +150,15 @@ public class UserProfileService(ApplicationDbContext dbContext) : IUserProfileSe
         await dbContext.SaveChangesAsync(cancellationToken);
         return profile;
     }
+
+    private static List<string> NormalizeTerms(IEnumerable<string>? terms)
+        => terms is null
+            ? []
+            : terms.Where(t => !string.IsNullOrWhiteSpace(t))
+                   .Select(t => t.Trim())
+                   .Distinct(StringComparer.OrdinalIgnoreCase)
+                   .Take(100)
+                   .ToList();
 
     private static decimal? ClampPositive(decimal? value, decimal max)
         => value is > 0m ? decimal.Round(Math.Min(value.Value, max), 1) : null;
