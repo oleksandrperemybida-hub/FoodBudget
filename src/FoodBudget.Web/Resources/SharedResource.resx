@@ -259,9 +259,10 @@
   <data name="Dashboard_EditSettingsBtn" xml:space="preserve"><value>Edit settings</value></data>
   <data name="Dashboard_HouseholdLabel" xml:space="preserve"><value>Household</value></data>
   <data name="Dashboard_BudgetLabel" xml:space="preserve"><value>Budget</value></data>
+  <data name="Dashboard_BudgetHouseholdFormat" xml:space="preserve"><value>{0} {1} {2}, for household of {3}</value></data>
   <data name="Dashboard_ModeLabel" xml:space="preserve"><value>Mode</value></data>
   <data name="Dashboard_AllergensLabel" xml:space="preserve"><value>Allergens excluded</value></data>
-  <data name="Nutrition_TargetsTitle" xml:space="preserve"><value>Daily Nutrition Targets</value></data>
+  <data name="Nutrition_TargetsTitle" xml:space="preserve"><value>Daily Nutrition Targets (per person)</value></data>
   <data name="Nutrition_ApproximateBadge" xml:space="preserve"><value>Approximate</value></data>
   <data name="Nutrition_ManualBadge" xml:space="preserve"><value>Manual</value></data>
   <data name="Nutrition_CaloriesLabel" xml:space="preserve"><value>Calories</value></data>

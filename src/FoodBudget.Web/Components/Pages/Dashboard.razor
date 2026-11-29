@@ -55,7 +55,7 @@
                 </div>
                 <div class="d-flex justify-content-between gap-2">
                     <span class="text-muted">@L["Dashboard_BudgetLabel"]</span>
-                    <strong>@profile.BudgetAmount.ToString("0.##") @profile.Currency (@L[$"Profile_Period{profile.BudgetPeriod}"])</strong>
+                    <strong class="text-end">@string.Format(L["Dashboard_BudgetHouseholdFormat"], profile.BudgetAmount.ToString("0.##"), profile.Currency, L[$"Profile_Period{profile.BudgetPeriod}"].Value.ToLowerInvariant(), profile.HouseholdSize)</strong>
                 </div>
                 <div class="d-flex justify-content-between gap-2">
                     <span class="text-muted">@L["Dashboard_HouseholdLabel"]</span>

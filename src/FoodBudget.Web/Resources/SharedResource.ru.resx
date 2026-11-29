@@ -259,9 +259,10 @@
   <data name="Dashboard_EditSettingsBtn" xml:space="preserve"><value>Изменить настройки</value></data>
   <data name="Dashboard_HouseholdLabel" xml:space="preserve"><value>Семья</value></data>
   <data name="Dashboard_BudgetLabel" xml:space="preserve"><value>Бюджет</value></data>
+  <data name="Dashboard_BudgetHouseholdFormat" xml:space="preserve"><value>{0} {1} {2}, на семью из {3} чел.</value></data>
   <data name="Dashboard_ModeLabel" xml:space="preserve"><value>Режим</value></data>
   <data name="Dashboard_AllergensLabel" xml:space="preserve"><value>Исключено аллергенов</value></data>
-  <data name="Nutrition_TargetsTitle" xml:space="preserve"><value>Дневные ориентиры КБЖУ</value></data>
+  <data name="Nutrition_TargetsTitle" xml:space="preserve"><value>Дневные ориентиры КБЖУ (на 1 человека)</value></data>
   <data name="Nutrition_ApproximateBadge" xml:space="preserve"><value>Приблизительно</value></data>
   <data name="Nutrition_ManualBadge" xml:space="preserve"><value>Вручную</value></data>
   <data name="Nutrition_CaloriesLabel" xml:space="preserve"><value>Калории</value></data>
