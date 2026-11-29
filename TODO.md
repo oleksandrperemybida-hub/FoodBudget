@@ -39,10 +39,10 @@
 - [x] Шаги онбоардинга: количество человек, бюджет, режим питания
 - [x] Настройки профиля (язык, валюта, часовой пояс)
 
-### Этап 6: Режимы питания, калории и БЖУ
-- [ ] Реализовать режимы: WEIGHT_LOSS, MAINTENANCE, MUSCLE_GAIN, FLEXIBLE
-- [ ] CalorieCalculationService (формула Mifflin-St Jeor)
-- [ ] MacroCalculationService
+### Этап 6: Режимы питания, калории и БЖУ ✅
+- [x] Реализовать режимы: WEIGHT_LOSS, MAINTENANCE, MUSCLE_GAIN, FLEXIBLE
+- [x] CalorieCalculationService (формула Mifflin-St Jeor)
+- [x] MacroCalculationService
 
 ### Этап 7: База продуктов и рецептов (≥30)
 - [ ] Модели Product, Recipe
@@ -83,5 +83,5 @@
 ---
 
 ## Текущая задача
-**Этап 6** — Режимы питания, расчёт калорий (Mifflin-St Jeor) и БЖУ.
+**Этап 7** — База продуктов и рецептов (≥30 оригинальных рецептов RU+EN).
 Известные проблемы: нет.

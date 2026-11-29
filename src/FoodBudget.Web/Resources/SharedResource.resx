@@ -259,6 +259,27 @@
   <data name="Dashboard_EditSettingsBtn" xml:space="preserve"><value>Edit settings</value></data>
   <data name="Dashboard_HouseholdLabel" xml:space="preserve"><value>Household</value></data>
   <data name="Dashboard_BudgetLabel" xml:space="preserve"><value>Budget</value></data>
+  <data name="Dashboard_BudgetHouseholdFormat" xml:space="preserve"><value>{0} {1} {2}, for household of {3}</value></data>
   <data name="Dashboard_ModeLabel" xml:space="preserve"><value>Mode</value></data>
   <data name="Dashboard_AllergensLabel" xml:space="preserve"><value>Allergens excluded</value></data>
+  <data name="Nutrition_TargetsTitle" xml:space="preserve"><value>Daily Nutrition Targets (per person)</value></data>
+  <data name="Nutrition_ApproximateBadge" xml:space="preserve"><value>Approximate</value></data>
+  <data name="Nutrition_ManualBadge" xml:space="preserve"><value>Manual</value></data>
+  <data name="Nutrition_CaloriesLabel" xml:space="preserve"><value>Calories</value></data>
+  <data name="Nutrition_ProteinLabel" xml:space="preserve"><value>Protein</value></data>
+  <data name="Nutrition_FatLabel" xml:space="preserve"><value>Fat</value></data>
+  <data name="Nutrition_CarbsLabel" xml:space="preserve"><value>Carbs</value></data>
+  <data name="Nutrition_FiberLabel" xml:space="preserve"><value>Fiber</value></data>
+  <data name="Nutrition_KcalUnit" xml:space="preserve"><value>kcal</value></data>
+  <data name="Nutrition_GramUnit" xml:space="preserve"><value>g</value></data>
+  <data name="Nutrition_FlexibleNotice" xml:space="preserve"><value>Flexible Mode active — no calorie limits or macro pressure. Enjoy your favorite foods within budget.</value></data>
+  <data name="Nutrition_MissingMetricsNotice" xml:space="preserve"><value>Add age, height, and weight in Settings to see approximate Mifflin-St Jeor estimates, or set targets manually.</value></data>
+  <data name="Nutrition_MinorSafetyNotice" xml:space="preserve"><value>For users under 18, calorie deficits are disabled for safety.</value></data>
+  <data name="Nutrition_ManualSection" xml:space="preserve"><value>Manual Calorie &amp; Macro Overrides (optional)</value></data>
+  <data name="Nutrition_ManualHint" xml:space="preserve"><value>Leave blank to use approximate Mifflin-St Jeor estimates (or no targets in Flexible mode).</value></data>
+  <data name="Nutrition_ManualCalories" xml:space="preserve"><value>Target calories (kcal)</value></data>
+  <data name="Nutrition_ManualProtein" xml:space="preserve"><value>Protein (g)</value></data>
+  <data name="Nutrition_ManualFat" xml:space="preserve"><value>Fat (g)</value></data>
+  <data name="Nutrition_ManualCarbs" xml:space="preserve"><value>Carbs (g)</value></data>
+  <data name="Nutrition_ManualFiber" xml:space="preserve"><value>Fiber (g)</value></data>
 </root>

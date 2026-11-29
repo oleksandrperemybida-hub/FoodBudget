@@ -27,6 +27,12 @@ public class UserProfile
     public ActivityLevel ActivityLevel { get; set; } = ActivityLevel.Moderate;
     public BiologicalSex BiologicalSex { get; set; } = BiologicalSex.Unspecified;
 
+    public decimal? ManualCalorieTarget { get; set; }
+    public decimal? ManualProteinG { get; set; }
+    public decimal? ManualFatG { get; set; }
+    public decimal? ManualCarbsG { get; set; }
+    public decimal? ManualFiberG { get; set; }
+
     public List<Allergen> Allergens { get; set; } = [];
     public bool IsVegetarian { get; set; }
     public bool IsVegan { get; set; }

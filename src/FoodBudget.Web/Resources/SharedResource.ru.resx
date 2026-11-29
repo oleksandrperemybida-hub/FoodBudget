@@ -259,6 +259,27 @@
   <data name="Dashboard_EditSettingsBtn" xml:space="preserve"><value>Изменить настройки</value></data>
   <data name="Dashboard_HouseholdLabel" xml:space="preserve"><value>Семья</value></data>
   <data name="Dashboard_BudgetLabel" xml:space="preserve"><value>Бюджет</value></data>
+  <data name="Dashboard_BudgetHouseholdFormat" xml:space="preserve"><value>{0} {1} {2}, на семью из {3} чел.</value></data>
   <data name="Dashboard_ModeLabel" xml:space="preserve"><value>Режим</value></data>
   <data name="Dashboard_AllergensLabel" xml:space="preserve"><value>Исключено аллергенов</value></data>
+  <data name="Nutrition_TargetsTitle" xml:space="preserve"><value>Дневные ориентиры КБЖУ (на 1 человека)</value></data>
+  <data name="Nutrition_ApproximateBadge" xml:space="preserve"><value>Приблизительно</value></data>
+  <data name="Nutrition_ManualBadge" xml:space="preserve"><value>Вручную</value></data>
+  <data name="Nutrition_CaloriesLabel" xml:space="preserve"><value>Калории</value></data>
+  <data name="Nutrition_ProteinLabel" xml:space="preserve"><value>Белки</value></data>
+  <data name="Nutrition_FatLabel" xml:space="preserve"><value>Жиры</value></data>
+  <data name="Nutrition_CarbsLabel" xml:space="preserve"><value>Углеводы</value></data>
+  <data name="Nutrition_FiberLabel" xml:space="preserve"><value>Клетчатка</value></data>
+  <data name="Nutrition_KcalUnit" xml:space="preserve"><value>ккал</value></data>
+  <data name="Nutrition_GramUnit" xml:space="preserve"><value>г</value></data>
+  <data name="Nutrition_FlexibleNotice" xml:space="preserve"><value>Включён свободный режим — без ограничений по калориям и давления БЖУ. Питайтесь вкусно и в рамках бюджета.</value></data>
+  <data name="Nutrition_MissingMetricsNotice" xml:space="preserve"><value>Укажите возраст, рост и вес в настройках для приблизительного расчёта Mifflin-St Jeor или задайте цели вручную.</value></data>
+  <data name="Nutrition_MinorSafetyNotice" xml:space="preserve"><value>Для пользователей младше 18 лет дефицит калорий отключён из соображений безопасности.</value></data>
+  <data name="Nutrition_ManualSection" xml:space="preserve"><value>Ручная настройка КБЖУ (необязательно)</value></data>
+  <data name="Nutrition_ManualHint" xml:space="preserve"><value>Оставьте пустым для приблизительного расчёта Mifflin-St Jeor (или работы без целей в свободном режиме).</value></data>
+  <data name="Nutrition_ManualCalories" xml:space="preserve"><value>Цель калорий (ккал)</value></data>
+  <data name="Nutrition_ManualProtein" xml:space="preserve"><value>Белки (г)</value></data>
+  <data name="Nutrition_ManualFat" xml:space="preserve"><value>Жиры (г)</value></data>
+  <data name="Nutrition_ManualCarbs" xml:space="preserve"><value>Углеводы (г)</value></data>
+  <data name="Nutrition_ManualFiber" xml:space="preserve"><value>Клетчатка (г)</value></data>
 </root>

@@ -48,6 +48,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             entity.Property(p => p.BudgetAmount).HasPrecision(18, 2);
             entity.Property(p => p.HeightCm).HasPrecision(5, 1);
             entity.Property(p => p.WeightKg).HasPrecision(5, 1);
+            entity.Property(p => p.ManualCalorieTarget).HasPrecision(7, 1);
+            entity.Property(p => p.ManualProteinG).HasPrecision(6, 1);
+            entity.Property(p => p.ManualFatG).HasPrecision(6, 1);
+            entity.Property(p => p.ManualCarbsG).HasPrecision(6, 1);
+            entity.Property(p => p.ManualFiberG).HasPrecision(6, 1);
             entity.Property(p => p.FavoriteFoods).HasMaxLength(500);
             entity.Property(p => p.DislikedFoods).HasMaxLength(500);
             entity.Property(p => p.ForbiddenFoods).HasMaxLength(500);
