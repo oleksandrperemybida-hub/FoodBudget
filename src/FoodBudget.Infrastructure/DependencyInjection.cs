@@ -32,6 +32,7 @@ public static class DependencyInjection
         services.AddScoped<IPantryService, PantryService>();
         services.AddScoped<IMealPlanningService, MealPlanningService>();
         services.AddScoped<IShoppingListService, ShoppingListService>();
+        services.AddScoped<IUserDataCleanupService, UserDataCleanupService>();
         services.AddSingleton<IAiProvider, NotImplementedAiProvider>();
         services.AddSingleton<ICalorieCalculationService, FoodBudget.Core.Services.CalorieCalculationService>();
         services.AddSingleton<IMacroCalculationService, FoodBudget.Core.Services.MacroCalculationService>();

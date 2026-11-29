@@ -152,6 +152,13 @@ FoodBudget.sln
 
 ---
 
+### Решение: Аудит безопасности и полное удаление данных пользователя (2026-11-29, Этап 12)
+
+- **Аудит страниц и XSS:** подтверждено отсутствие `MarkupString` во всех `.razor`-файлах и наличие `[Authorize]` на всех защищённых маршрутах; удалены неиспользуемые шаблонные страницы `Counter.razor` и `Weather.razor`.
+- **Полное удаление персональных данных:** добавлен `IUserDataCleanupService` (`UserDataCleanupService`), вызываемый перед `UserManager.DeleteAsync(user)` в `DeletePersonalData.razor`, чтобы при удалении аккаунта удалялись также `ShoppingListItems`, `MealPlans`, `PantryTransactions`, `PantryItems`, пользовательские `Recipes`/`Products` и `UserProfile`.
+
+---
+
 ## Будущие решения
 
 (Пусто - будет заполняться по мере принятия решений)

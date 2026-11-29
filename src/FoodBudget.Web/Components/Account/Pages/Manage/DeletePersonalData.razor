@@ -2,10 +2,12 @@
 
 @using System.ComponentModel.DataAnnotations
 @using Microsoft.AspNetCore.Identity
+@using FoodBudget.Core.Interfaces
 @using FoodBudget.Infrastructure.Identity
 
 @inject UserManager<ApplicationUser> UserManager
 @inject SignInManager<ApplicationUser> SignInManager
+@inject IUserDataCleanupService UserDataCleanupService
 @inject IdentityRedirectManager RedirectManager
 @inject ILogger<DeletePersonalData> Logger
 @inject IStringLocalizer<SharedResource> L
@@ -74,6 +76,9 @@
             return;
         }
 
+        var userId = await UserManager.GetUserIdAsync(user);
+        await UserDataCleanupService.DeleteAllUserDataAsync(userId);
+
         var result = await UserManager.DeleteAsync(user);
         if (!result.Succeeded)
         {
@@ -82,7 +87,6 @@
 
         await SignInManager.SignOutAsync();
 
-        var userId = await UserManager.GetUserIdAsync(user);
         Logger.LogInformation("User with ID '{UserId}' deleted themselves.", userId);
 
         RedirectManager.RedirectTo("");
