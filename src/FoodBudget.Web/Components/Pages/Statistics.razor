@@ -1,0 +1,98 @@
+@page "/statistics"
+@attribute [Authorize]
+@rendermode InteractiveServer
+
+@using System.Globalization
+@using System.Security.Claims
+
+@inject AuthenticationStateProvider AuthStateProvider
+@inject IUserProfileService ProfileService
+@inject IMealPlanningService MealPlanningService
+@inject IPantryService PantryService
+@inject IShelfLifeService ShelfLifeService
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["Stats_Title"]</PageTitle>
+
+<div class="fb-page-header">
+    <div>
+        <h1 class="fb-page-title">@L["Stats_Heading"]</h1>
+        <p class="fb-page-subtitle">@L["Stats_Subtitle"]</p>
+    </div>
+</div>
+
+<div class="fb-settings-grid">
+    <FbCard>
+        <h2 class="fb-card-title mb-3">@L["Stats_DailyNutrition"]</h2>
+        @if (plan is null || plan.Entries.Count == 0)
+        {
+            <p class="text-muted mb-0">@L["Planner_Empty"]</p>
+        }
+        else
+        {
+            var maxKcal = plan.Entries.GroupBy(e => e.Date).Max(g => g.Sum(x => x.CaloriesPerServing));
+            if (maxKcal <= 0m) maxKcal = 2000m;
+
+            <div class="d-flex flex-column gap-3">
+                @foreach (var day in plan.Entries.GroupBy(e => e.Date).OrderBy(g => g.Key))
+                {
+                    var kcal = day.Sum(x => x.CaloriesPerServing);
+                    var p = day.Sum(x => x.ProteinPerServing);
+                    var f = day.Sum(x => x.FatPerServing);
+                    var c = day.Sum(x => x.CarbsPerServing);
+                    var ratio = Math.Min(1.0, (double)(kcal / maxKcal));
+
+                    <div>
+                        <div class="d-flex justify-content-between small mb-1">
+                            <strong>@day.Key.ToString("ddd, MM-dd")</strong>
+                            <span>@kcal @L["Nutrition_KcalUnit"] (P @p / F @f / C @c)</span>
+                        </div>
+                        <div class="fb-progress-bar">
+                            <div class="fb-progress-bar__fill" style="@($"transform: scaleX({ratio.ToString("0.##", CultureInfo.InvariantCulture)});")"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </FbCard>
+
+    <FbCard>
+        <h2 class="fb-card-title mb-3">@L["Stats_PantryBreakdown"]</h2>
+        @if (pantryItems.Count == 0)
+        {
+            <p class="text-muted mb-0">@L["Pantry_Empty"]</p>
+        }
+        else
+        {
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+            var groups = pantryItems
+                .GroupBy(i => ShelfLifeService.Evaluate(i, today).Status)
+                .OrderByDescending(g => g.Key);
+
+            <div class="d-flex flex-column gap-2">
+                @foreach (var g in groups)
+                {
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span>@L[$"ExpStatus_{g.Key}"]</span>
+                        <FbBadge Tone="neutral">@g.Count()</FbBadge>
+                    </div>
+                }
+            </div>
+        }
+    </FbCard>
+</div>
+
+@code {
+    private MealPlan? plan;
+    private IReadOnlyList<PantryItem> pantryItems = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrEmpty(userId)) return;
+
+        plan = await MealPlanningService.GetLatestPlanAsync(userId);
+        pantryItems = await PantryService.GetItemsAsync(userId);
+    }
+}

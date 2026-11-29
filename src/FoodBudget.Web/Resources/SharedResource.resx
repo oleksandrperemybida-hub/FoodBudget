@@ -456,4 +456,24 @@
   <data name="Shopping_ToBuy" xml:space="preserve"><value>To buy</value></data>
   <data name="Shopping_TransferredToast" xml:space="preserve"><value>Transferred {0} purchased items to My Pantry.</value></data>
   <data name="Shopping_GeneratedToast" xml:space="preserve"><value>Shopping list updated from meal plan!</value></data>
+  <data name="Nav_Statistics" xml:space="preserve"><value>Statistics</value></data>
+  <data name="Dashboard_Greeting" xml:space="preserve"><value>Hello, {0}!</value></data>
+  <data name="Dashboard_BudgetSpent" xml:space="preserve"><value>Spent / planned</value></data>
+  <data name="Dashboard_BudgetRemaining" xml:space="preserve"><value>Remaining</value></data>
+  <data name="Dashboard_TodayMenu" xml:space="preserve"><value>Today's Menu</value></data>
+  <data name="Dashboard_NoMenuToday" xml:space="preserve"><value>No meals planned for today.</value></data>
+  <data name="Dashboard_OpenPlanner" xml:space="preserve"><value>Open Meal Planner</value></data>
+  <data name="Dashboard_ExpiringItems" xml:space="preserve"><value>Expiring Soon (FEFO)</value></data>
+  <data name="Dashboard_NoExpiring" xml:space="preserve"><value>No items expiring in the next 3 days.</value></data>
+  <data name="Dashboard_PantrySummary" xml:space="preserve"><value>Home Pantry</value></data>
+  <data name="Dashboard_ShoppingSummary" xml:space="preserve"><value>Shopping List</value></data>
+  <data name="Dashboard_ItemsToBuy" xml:space="preserve"><value>{0} items to buy</value></data>
+  <data name="Dashboard_ItemsInPantry" xml:space="preserve"><value>{0} items at home</value></data>
+  <data name="Dashboard_TodayMacros" xml:space="preserve"><value>Today's Nutrition (per person)</value></data>
+  <data name="Dashboard_RemainingKcal" xml:space="preserve"><value>{0} kcal left</value></data>
+  <data name="Stats_Title" xml:space="preserve"><value>Statistics — FoodBudget</value></data>
+  <data name="Stats_Heading" xml:space="preserve"><value>Nutrition &amp; Budget Statistics</value></data>
+  <data name="Stats_Subtitle" xml:space="preserve"><value>Overview of planned calories, macros, budget, and pantry freshness.</value></data>
+  <data name="Stats_DailyNutrition" xml:space="preserve"><value>Daily Nutrition Breakdown</value></data>
+  <data name="Stats_PantryBreakdown" xml:space="preserve"><value>Pantry Freshness</value></data>
 </root>

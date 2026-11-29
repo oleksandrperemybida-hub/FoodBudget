@@ -9,21 +9,27 @@
 @inject IUserProfileService ProfileService
 @inject ICalorieCalculationService CalorieService
 @inject IMacroCalculationService MacroService
+@inject IMealPlanningService MealPlanningService
+@inject IPantryService PantryService
+@inject IShelfLifeService ShelfLifeService
+@inject IShoppingListService ShoppingListService
 @inject IStringLocalizer<SharedResource> L
 
 <PageTitle>@L["Dashboard_Title"]</PageTitle>
-
 <FbToastHost />
 
 <div class="fb-page-header">
     <div>
-        <h1 class="fb-page-title">@L["Dashboard_Heading"]</h1>
+        <h1 class="fb-page-title">@string.Format(L["Dashboard_Greeting"], displayName)</h1>
         <p class="fb-page-subtitle">@L["Dashboard_Welcome"]</p>
     </div>
-    <FbBadge Tone="success">
-        <FbIcon Name="shield" />
-        <span>@L["Dashboard_StatusActive"]</span>
-    </FbBadge>
+    @if (profile is not null)
+    {
+        <FbBadge Tone="primary">
+            <FbIcon Name="sparkle" />
+            <span>@L[$"Mode_{profile.NutritionMode}"]</span>
+        </FbBadge>
+    }
 </div>
 
 @if (profile is not null && !profile.OnboardingCompleted)
@@ -43,38 +49,45 @@
 <div class="fb-grid-cards fb-stagger">
     @if (profile is not null)
     {
+        var spentOrPlanned = shoppingItems.Where(i => i.PaidAmount.HasValue).Sum(i => i.PaidAmount!.Value);
+        if (spentOrPlanned <= 0m)
+        {
+            spentOrPlanned = latestPlan?.Entries.Where(e => e.EstimatedCost.HasValue).Sum(e => e.EstimatedCost!.Value) ?? 0m;
+        }
+        var remainingBudget = Math.Max(0m, profile.BudgetAmount - spentOrPlanned);
+        var budgetPct = profile.BudgetAmount > 0m ? Math.Min(1.0, (double)(spentOrPlanned / profile.BudgetAmount)) : 0.0;
+
         <FbCard Interactive="true">
             <div class="fb-card-header">
                 <h2 class="fb-card-title">@L["Dashboard_ProfileSummaryTitle"]</h2>
                 <FbIcon Name="wallet" />
             </div>
-            <div class="d-flex flex-column gap-2 mb-4" style="font-size: 0.9rem;">
-                <div class="d-flex justify-content-between gap-2">
-                    <span class="text-muted">@L["Dashboard_ModeLabel"]</span>
-                    <strong>@L[$"Mode_{profile.NutritionMode}"]</strong>
-                </div>
+            <div class="d-flex flex-column gap-2 mb-3" style="font-size: 0.9rem;">
                 <div class="d-flex justify-content-between gap-2">
                     <span class="text-muted">@L["Dashboard_BudgetLabel"]</span>
                     <strong class="text-end">@string.Format(L["Dashboard_BudgetHouseholdFormat"], profile.BudgetAmount.ToString("0.##"), profile.Currency, L[$"Profile_Period{profile.BudgetPeriod}"].Value.ToLowerInvariant(), profile.HouseholdSize)</strong>
                 </div>
                 <div class="d-flex justify-content-between gap-2">
-                    <span class="text-muted">@L["Dashboard_HouseholdLabel"]</span>
-                    <strong>@profile.HouseholdSize</strong>
+                    <span class="text-muted">@L["Dashboard_BudgetSpent"]</span>
+                    <strong>@spentOrPlanned.ToString("0.00") @profile.Currency</strong>
                 </div>
                 <div class="d-flex justify-content-between gap-2">
-                    <span class="text-muted">@L["Dashboard_AllergensLabel"]</span>
-                    <strong>@profile.Allergens.Count</strong>
+                    <span class="text-muted">@L["Dashboard_BudgetRemaining"]</span>
+                    <strong>@remainingBudget.ToString("0.00") @profile.Currency</strong>
                 </div>
             </div>
-            <FbButton Variant="primary" Size="sm" Href="settings">
-                <span>@L["Dashboard_EditSettingsBtn"]</span>
-                <FbIcon Name="arrow-right" />
-            </FbButton>
+            <div class="fb-progress-bar mb-3">
+                <div class="fb-progress-bar__fill" style="@($"transform: scaleX({budgetPct.ToString("0.##", CultureInfo.InvariantCulture)});")"></div>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <FbButton Variant="primary" Size="sm" Href="settings">@L["Dashboard_EditSettingsBtn"]</FbButton>
+                <FbButton Variant="ghost" Size="sm" Href="statistics">@L["Nav_Statistics"]</FbButton>
+            </div>
         </FbCard>
 
         <FbCard Interactive="true">
             <div class="fb-card-header">
-                <h2 class="fb-card-title">@L["Nutrition_TargetsTitle"]</h2>
+                <h2 class="fb-card-title">@L["Dashboard_TodayMacros"]</h2>
                 @if (calorieTarget is not null && calorieTarget.HasCalorieTarget)
                 {
                     <FbBadge Tone="@(calorieTarget.IsManualOverride ? "info" : "primary")">
@@ -87,34 +100,38 @@
             {
                 <div class="alert alert-warning mb-0" role="note">@L["Nutrition_MinorSafetyNotice"]</div>
             }
-            else if (macroTarget is not null && macroTarget.HasMacroTargets)
+            else if (macroTarget is not null && macroTarget.HasMacroTargets && macroTarget.TargetCalories.HasValue)
             {
-                <div class="d-flex flex-column gap-2" style="font-size: 0.9rem;">
-                    <div class="d-flex justify-content-between gap-2">
-                        <span class="text-muted">@L["Nutrition_CaloriesLabel"]</span>
-                        <strong>@macroTarget.TargetCalories @L["Nutrition_KcalUnit"]</strong>
+                var targetKcal = (double)macroTarget.TargetCalories.Value;
+                var plannedKcal = (double)todayNutrition.Calories;
+                var pct = targetKcal > 0 ? Math.Min(100, (int)Math.Round(plannedKcal / targetKcal * 100)) : 0;
+                var remainingKcal = Math.Max(0m, macroTarget.TargetCalories.Value - todayNutrition.Calories);
+
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <FbProgressRing Value="@plannedKcal" Max="@targetKcal" Size="76" StrokeWidth="7" Color="var(--fb-primary)">
+                        <span style="font-size:0.75rem;font-weight:700;">@pct%</span>
+                    </FbProgressRing>
+                    <div class="small">
+                        <div class="fw-bold">@todayNutrition.Calories / @macroTarget.TargetCalories @L["Nutrition_KcalUnit"]</div>
+                        <div class="text-muted">@string.Format(L["Dashboard_RemainingKcal"], remainingKcal)</div>
                     </div>
-                    <div class="d-flex justify-content-between gap-2">
-                        <span class="text-muted">@L["Nutrition_ProteinLabel"]</span>
-                        <strong>@macroTarget.ProteinG @L["Nutrition_GramUnit"]</strong>
-                    </div>
-                    <div class="d-flex justify-content-between gap-2">
-                        <span class="text-muted">@L["Nutrition_FatLabel"]</span>
-                        <strong>@macroTarget.FatG @L["Nutrition_GramUnit"]</strong>
-                    </div>
-                    <div class="d-flex justify-content-between gap-2">
-                        <span class="text-muted">@L["Nutrition_CarbsLabel"]</span>
-                        <strong>@macroTarget.CarbsG @L["Nutrition_GramUnit"]</strong>
-                    </div>
-                    <div class="d-flex justify-content-between gap-2">
-                        <span class="text-muted">@L["Nutrition_FiberLabel"]</span>
-                        <strong>@macroTarget.FiberG @L["Nutrition_GramUnit"]</strong>
-                    </div>
+                </div>
+                <div class="d-flex justify-content-between small text-muted">
+                    <span>@L["Nutrition_ProteinLabel"]: <strong>@todayNutrition.ProteinG / @macroTarget.ProteinG@L["Nutrition_GramUnit"]</strong></span>
+                    <span>@L["Nutrition_FatLabel"]: <strong>@todayNutrition.FatG / @macroTarget.FatG@L["Nutrition_GramUnit"]</strong></span>
+                    <span>@L["Nutrition_CarbsLabel"]: <strong>@todayNutrition.CarbsG / @macroTarget.CarbsG@L["Nutrition_GramUnit"]</strong></span>
                 </div>
             }
             else if (profile.NutritionMode == NutritionMode.Flexible)
             {
-                <p class="text-muted mb-0">@L["Nutrition_FlexibleNotice"]</p>
+                <p class="text-muted small mb-2">@L["Nutrition_FlexibleNotice"]</p>
+                @if (todayMeals.Count > 0)
+                {
+                    <div class="small">
+                        <strong>@todayNutrition.Calories @L["Nutrition_KcalUnit"]</strong>
+                        (P @todayNutrition.ProteinG / F @todayNutrition.FatG / C @todayNutrition.CarbsG)
+                    </div>
+                }
             }
             else
             {
@@ -123,28 +140,82 @@
         </FbCard>
     }
 
-    <AuthorizeView>
-        <Authorized>
-            <FbCard Interactive="true">
-                <div class="fb-card-header">
-                    <h2 class="fb-card-title">@L["Dashboard_AccountCardTitle"]</h2>
-                    <FbIcon Name="user" />
-                </div>
-                <p class="text-muted mb-4">@string.Format(L["Dashboard_AccountCardDesc"], profile?.DisplayName ?? context.User.Identity?.Name)</p>
-                <FbButton Variant="secondary" Size="sm" Href="Account/Manage">
-                    <span>@L["Dashboard_ManageAccountBtn"]</span>
-                    <FbIcon Name="arrow-right" />
-                </FbButton>
-            </FbCard>
-        </Authorized>
-    </AuthorizeView>
+    <FbCard Interactive="true">
+        <div class="fb-card-header">
+            <h2 class="fb-card-title">@L["Dashboard_TodayMenu"]</h2>
+            <FbIcon Name="calendar" />
+        </div>
+        @if (todayMeals.Count == 0)
+        {
+            <p class="text-muted small mb-3">@L["Dashboard_NoMenuToday"]</p>
+        }
+        else
+        {
+            <ul class="list-unstyled small mb-3 d-flex flex-column gap-2">
+                @foreach (var meal in todayMeals)
+                {
+                    <li class="d-flex justify-content-between gap-2">
+                        <span class="text-muted">@L[$"MealSlot_{meal.MealSlot}"]</span>
+                        <strong class="text-end">@meal.GetLocalizedTitle(culture)</strong>
+                    </li>
+                }
+            </ul>
+        }
+        <FbButton Variant="secondary" Size="sm" Href="meal-planner">
+            <span>@L["Dashboard_OpenPlanner"]</span>
+            <FbIcon Name="arrow-right" />
+        </FbButton>
+    </FbCard>
+
+    <FbCard Interactive="true">
+        <div class="fb-card-header">
+            <h2 class="fb-card-title">@L["Dashboard_ExpiringItems"]</h2>
+            <FbIcon Name="expiry" />
+        </div>
+        @if (expiringSoonItems.Count == 0)
+        {
+            <p class="text-muted small mb-3">@L["Dashboard_NoExpiring"]</p>
+        }
+        else
+        {
+            <ul class="list-unstyled small mb-3 d-flex flex-column gap-2">
+                @foreach (var exp in expiringSoonItems.Take(4))
+                {
+                    var eval = ShelfLifeService.Evaluate(exp, today);
+                    <li class="d-flex justify-content-between gap-2">
+                        <strong>@exp.Name</strong>
+                        <FbBadge Tone="@(eval.IsSafeToRecommend ? "warning" : "danger")">@L[$"ExpStatus_{eval.Status}"]</FbBadge>
+                    </li>
+                }
+            </ul>
+        }
+        <FbButton Variant="secondary" Size="sm" Href="expiration">
+            <span>@L["Nav_Expiration"]</span>
+            <FbIcon Name="arrow-right" />
+        </FbButton>
+    </FbCard>
+
+    <FbCard Interactive="true">
+        <div class="fb-card-header">
+            <h2 class="fb-card-title">@L["Dashboard_PantrySummary"] &amp; @L["Dashboard_ShoppingSummary"]</h2>
+            <FbIcon Name="pantry" />
+        </div>
+        <div class="d-flex flex-column gap-2 small mb-3">
+            <div>@string.Format(L["Dashboard_ItemsInPantry"], pantryItems.Count)</div>
+            <div>@string.Format(L["Dashboard_ItemsToBuy"], shoppingItems.Count(i => !i.IsPurchased && i.ToBuyGrams > 0m))</div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <FbButton Variant="secondary" Size="sm" Href="pantry">@L["Nav_Pantry"]</FbButton>
+            <FbButton Variant="secondary" Size="sm" Href="shopping-list">@L["Nav_ShoppingList"]</FbButton>
+        </div>
+    </FbCard>
 
     <FbCard Interactive="true">
         <div class="fb-card-header">
             <h2 class="fb-card-title">@L["Dashboard_WorkspaceCardTitle"]</h2>
             <FbIcon Name="settings" />
         </div>
-        <p class="text-muted mb-4">@L["Dashboard_WorkspaceCardDesc"]</p>
+        <p class="text-muted small mb-3">@L["Dashboard_WorkspaceCardDesc"]</p>
         <div class="d-flex align-items-center gap-2 flex-wrap">
             <LanguageSwitcher />
             <ThemeToggle />
@@ -153,20 +224,59 @@
 </div>
 
 @code {
+    private readonly DateOnly today = DateOnly.FromDateTime(DateTime.UtcNow);
+    private string culture = "en";
+    private string displayName = string.Empty;
     private UserProfile? profile;
     private CalorieTargetResult? calorieTarget;
     private MacroTargetResult? macroTarget;
+    private MealPlan? latestPlan;
+    private IReadOnlyList<MealPlanEntry> todayMeals = [];
+    private NutritionValues todayNutrition = NutritionValues.Zero;
+    private IReadOnlyList<PantryItem> pantryItems = [];
+    private IReadOnlyList<PantryItem> expiringSoonItems = [];
+    private IReadOnlyList<ShoppingListItem> shoppingItems = [];
 
     protected override async Task OnInitializedAsync()
     {
+        culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
         var authState = await AuthStateProvider.GetAuthenticationStateAsync();
         var userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (!string.IsNullOrEmpty(userId))
+        displayName = authState.User.Identity?.Name ?? "User";
+
+        if (string.IsNullOrEmpty(userId)) return;
+
+        profile = await ProfileService.GetOrCreateAsync(userId, displayName, culture);
+        if (!string.IsNullOrWhiteSpace(profile.DisplayName))
         {
-            var culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-            profile = await ProfileService.GetOrCreateAsync(userId, authState.User.Identity?.Name, culture);
-            calorieTarget = CalorieService.CalculateDailyTarget(profile);
-            macroTarget = MacroService.CalculateDailyMacroTargets(profile, calorieTarget);
+            displayName = profile.DisplayName;
         }
+
+        calorieTarget = CalorieService.CalculateDailyTarget(profile);
+        macroTarget = MacroService.CalculateDailyMacroTargets(profile, calorieTarget);
+
+        latestPlan = await MealPlanningService.GetLatestPlanAsync(userId);
+        if (latestPlan is not null)
+        {
+            todayMeals = latestPlan.Entries.Where(e => e.Date == today).OrderBy(e => e.MealSlot).ToList();
+            if (todayMeals.Count == 0)
+            {
+                var firstDate = latestPlan.Entries.OrderBy(e => e.Date).FirstOrDefault()?.Date;
+                if (firstDate.HasValue)
+                {
+                    todayMeals = latestPlan.Entries.Where(e => e.Date == firstDate.Value).OrderBy(e => e.MealSlot).ToList();
+                }
+            }
+
+            todayNutrition = MacroService.SumDailyNutrition(todayMeals.Select(m =>
+                new NutritionValues(m.CaloriesPerServing, m.ProteinPerServing, m.FatPerServing, m.CarbsPerServing)));
+        }
+
+        pantryItems = await PantryService.GetItemsAsync(userId);
+        expiringSoonItems = ShelfLifeService.OrderByFefo(pantryItems, today)
+            .Where(i => ShelfLifeService.Evaluate(i, today).Status is ExpirationStatus.Expired or ExpirationStatus.ExpiringToday or ExpirationStatus.ExpiringSoon)
+            .ToList();
+
+        shoppingItems = await ShoppingListService.GetItemsAsync(userId);
     }
 }
