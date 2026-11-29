@@ -11,6 +11,7 @@ A web application that helps users plan meals, manage food inventory, and optimi
 - **Shopping Lists**: Auto-generated lists with prices and quantities
 - **Nutrition Tracking**: Calories and macros (protein, fat, carbs, fiber)
 - **Multi-language Support**: Russian and English
+- **Onboarding & User Profile**: 5-step setup wizard (household size, budget, nutrition mode, optional body metrics, 14 allergens & food preferences) and regional settings
 - **Responsive Design**: Mobile-first with light/dark themes
 
 ## Tech Stack

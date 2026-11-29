@@ -160,4 +160,105 @@
   <data name="Dashboard_NextStageDesc" xml:space="preserve"><value>Число человек, бюджет, режим питания, кладовая и планировщик меню появятся на следующих этапах.</value></data>
   <data name="Dashboard_StatusActive" xml:space="preserve"><value>Активен</value></data>
   <data name="Auth_BackToLogin" xml:space="preserve"><value>Вернуться ко входу</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="Nav_Onboarding" xml:space="preserve"><value>Настройка</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>Настройка профиля — FoodBudget</value></data>
+  <data name="Onboarding_Heading" xml:space="preserve"><value>Настроим FoodBudget под вас</value></data>
+  <data name="Onboarding_Subtitle" xml:space="preserve"><value>5 быстрых шагов, чтобы адаптировать рацион, бюджет и ограничения под вашу семью.</value></data>
+  <data name="Onboarding_Step1Label" xml:space="preserve"><value>Семья</value></data>
+  <data name="Onboarding_Step2Label" xml:space="preserve"><value>Бюджет</value></data>
+  <data name="Onboarding_Step3Label" xml:space="preserve"><value>Режим</value></data>
+  <data name="Onboarding_Step4Label" xml:space="preserve"><value>Параметры</value></data>
+  <data name="Onboarding_Step5Label" xml:space="preserve"><value>Аллергены</value></data>
+  <data name="Onboarding_Step1Title" xml:space="preserve"><value>На сколько человек планируем питание?</value></data>
+  <data name="Onboarding_Step1Hint" xml:space="preserve"><value>Порции и количество продуктов в списке покупок будут пересчитываться автоматически.</value></data>
+  <data name="Onboarding_Person1" xml:space="preserve"><value>1 человек</value></data>
+  <data name="Onboarding_Person2" xml:space="preserve"><value>2 человека</value></data>
+  <data name="Onboarding_Person3" xml:space="preserve"><value>3 человека</value></data>
+  <data name="Onboarding_Person4" xml:space="preserve"><value>4 человека</value></data>
+  <data name="Onboarding_Person5Plus" xml:space="preserve"><value>5+ человек</value></data>
+  <data name="Onboarding_ExactHousehold" xml:space="preserve"><value>Точное количество человек</value></data>
+  <data name="Onboarding_Step2Title" xml:space="preserve"><value>Какой у вас бюджет на еду?</value></data>
+  <data name="Onboarding_Step2Hint" xml:space="preserve"><value>Укажите период, валюту и сумму. Бюджет можно изменить в любой момент.</value></data>
+  <data name="Onboarding_Step3Title" xml:space="preserve"><value>Выберите режим питания</value></data>
+  <data name="Onboarding_Step3Hint" xml:space="preserve"><value>Выберите подходящий вариант — в свободном режиме нет давления по калориям.</value></data>
+  <data name="Onboarding_Step4Title" xml:space="preserve"><value>Необязательные параметры</value></data>
+  <data name="Onboarding_Step4Hint" xml:space="preserve"><value>Нужны только для приблизительного расчёта по формуле Mifflin-St Jeor. Можно пропустить.</value></data>
+  <data name="Onboarding_Step4Safety" xml:space="preserve"><value>Не является медицинской рекомендацией. Расчёт приблизительный; для несовершеннолетних дефицит калорий не предлагается.</value></data>
+  <data name="Onboarding_Step5Title" xml:space="preserve"><value>Аллергены и предпочтения</value></data>
+  <data name="Onboarding_Step5Hint" xml:space="preserve"><value>Выбранные аллергены строго исключаются из рекомендаций.</value></data>
+  <data name="Onboarding_AllergenDisclaimer" xml:space="preserve"><value>Отсутствие следов или перекрёстного загрязнения не гарантируется — всегда проверяйте упаковку.</value></data>
+  <data name="Onboarding_Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="Onboarding_Next" xml:space="preserve"><value>Далее</value></data>
+  <data name="Onboarding_Skip" xml:space="preserve"><value>Пропустить шаг</value></data>
+  <data name="Onboarding_Finish" xml:space="preserve"><value>Завершить настройку</value></data>
+  <data name="Onboarding_SavedToast" xml:space="preserve"><value>Настройка профиля завершена!</value></data>
+  <data name="Profile_DisplayName" xml:space="preserve"><value>Имя</value></data>
+  <data name="Profile_Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="Profile_Currency" xml:space="preserve"><value>Валюта</value></data>
+  <data name="Profile_TimeZone" xml:space="preserve"><value>Часовой пояс</value></data>
+  <data name="Profile_MeasurementSystem" xml:space="preserve"><value>Система мер</value></data>
+  <data name="Profile_Metric" xml:space="preserve"><value>Метрическая (г, кг, мл, см)</value></data>
+  <data name="Profile_Imperial" xml:space="preserve"><value>Имперская (oz, lb, fl oz)</value></data>
+  <data name="Profile_BudgetPeriod" xml:space="preserve"><value>Период бюджета</value></data>
+  <data name="Profile_BudgetAmount" xml:space="preserve"><value>Сумма бюджета</value></data>
+  <data name="Profile_PeriodDaily" xml:space="preserve"><value>В день</value></data>
+  <data name="Profile_PeriodWeekly" xml:space="preserve"><value>В неделю</value></data>
+  <data name="Profile_PeriodMonthly" xml:space="preserve"><value>В месяц</value></data>
+  <data name="Mode_WeightLossDesc" xml:space="preserve"><value>Умеренный дефицит, сытные доступные блюда и контроль БЖУ.</value></data>
+  <data name="Mode_MaintenanceDesc" xml:space="preserve"><value>Баланс БЖУ и стабильное питание в рамках бюджета.</value></data>
+  <data name="Mode_MuscleGainDesc" xml:space="preserve"><value>Умеренный профицит и акцент на белок в нескольких приёмах пищи.</value></data>
+  <data name="Mode_FlexibleDesc" xml:space="preserve"><value>Пицца, бургеры и готовая еда допустимы — приоритет вкусу, времени и бюджету без осуждения.</value></data>
+  <data name="Profile_Age" xml:space="preserve"><value>Возраст (лет)</value></data>
+  <data name="Profile_HeightCm" xml:space="preserve"><value>Рост (см)</value></data>
+  <data name="Profile_WeightKg" xml:space="preserve"><value>Вес (кг)</value></data>
+  <data name="Profile_ActivityLevel" xml:space="preserve"><value>Уровень активности</value></data>
+  <data name="Activity_Sedentary" xml:space="preserve"><value>Сидячий</value></data>
+  <data name="Activity_Light" xml:space="preserve"><value>Лёгкая активность</value></data>
+  <data name="Activity_Moderate" xml:space="preserve"><value>Умеренная активность</value></data>
+  <data name="Activity_Active" xml:space="preserve"><value>Высокая активность</value></data>
+  <data name="Activity_VeryActive" xml:space="preserve"><value>Очень высокая активность</value></data>
+  <data name="Profile_Sex" xml:space="preserve"><value>Пол (для формулы)</value></data>
+  <data name="Sex_Unspecified" xml:space="preserve"><value>Не указывать</value></data>
+  <data name="Sex_Male" xml:space="preserve"><value>Мужской</value></data>
+  <data name="Sex_Female" xml:space="preserve"><value>Женский</value></data>
+  <data name="Profile_Allergens" xml:space="preserve"><value>Аллергены</value></data>
+  <data name="Profile_Vegetarian" xml:space="preserve"><value>Вегетарианство</value></data>
+  <data name="Profile_Vegan" xml:space="preserve"><value>Веганство</value></data>
+  <data name="Profile_FavoriteFoods" xml:space="preserve"><value>Любимые продукты (через запятую)</value></data>
+  <data name="Profile_DislikedFoods" xml:space="preserve"><value>Нелюбимые продукты</value></data>
+  <data name="Profile_ForbiddenFoods" xml:space="preserve"><value>Запрещённые продукты (исключить полностью)</value></data>
+  <data name="Profile_FavoriteCuisines" xml:space="preserve"><value>Любимые кухни</value></data>
+  <data name="Allergen_Milk" xml:space="preserve"><value>Молоко</value></data>
+  <data name="Allergen_Eggs" xml:space="preserve"><value>Яйца</value></data>
+  <data name="Allergen_Fish" xml:space="preserve"><value>Рыба</value></data>
+  <data name="Allergen_Crustaceans" xml:space="preserve"><value>Ракообразные</value></data>
+  <data name="Allergen_Nuts" xml:space="preserve"><value>Орехи</value></data>
+  <data name="Allergen_Peanuts" xml:space="preserve"><value>Арахис</value></data>
+  <data name="Allergen_Soy" xml:space="preserve"><value>Соя</value></data>
+  <data name="Allergen_Gluten" xml:space="preserve"><value>Глютен</value></data>
+  <data name="Allergen_Sesame" xml:space="preserve"><value>Кунжут</value></data>
+  <data name="Allergen_Mustard" xml:space="preserve"><value>Горчица</value></data>
+  <data name="Allergen_Celery" xml:space="preserve"><value>Сельдерей</value></data>
+  <data name="Allergen_Lupin" xml:space="preserve"><value>Люпин</value></data>
+  <data name="Allergen_Molluscs" xml:space="preserve"><value>Моллюски</value></data>
+  <data name="Allergen_Sulphites" xml:space="preserve"><value>Сульфиты</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Профиль и настройки — FoodBudget</value></data>
+  <data name="Settings_Heading" xml:space="preserve"><value>Профиль и настройки</value></data>
+  <data name="Settings_Subtitle" xml:space="preserve"><value>Управляйте составом семьи, бюджетом, режимом питания, регионом и предпочтениями.</value></data>
+  <data name="Settings_GeneralSection" xml:space="preserve"><value>Основные и регион</value></data>
+  <data name="Settings_BudgetSection" xml:space="preserve"><value>Семья и бюджет</value></data>
+  <data name="Settings_ModeSection" xml:space="preserve"><value>Режим питания и параметры</value></data>
+  <data name="Settings_PreferencesSection" xml:space="preserve"><value>Аллергены и предпочтения</value></data>
+  <data name="Settings_SavedToast" xml:space="preserve"><value>Настройки успешно сохранены.</value></data>
+  <data name="Settings_RerunOnboarding" xml:space="preserve"><value>Открыть мастер настройки</value></data>
+  <data name="Dashboard_OnboardingBannerTitle" xml:space="preserve"><value>Завершите быструю настройку профиля</value></data>
+  <data name="Dashboard_OnboardingBannerDesc" xml:space="preserve"><value>Укажите число человек, бюджет, режим питания и аллергены для персонализации FoodBudget.</value></data>
+  <data name="Dashboard_StartOnboardingBtn" xml:space="preserve"><value>Начать настройку</value></data>
+  <data name="Dashboard_ProfileSummaryTitle" xml:space="preserve"><value>Параметры вашего плана</value></data>
+  <data name="Dashboard_EditSettingsBtn" xml:space="preserve"><value>Изменить настройки</value></data>
+  <data name="Dashboard_HouseholdLabel" xml:space="preserve"><value>Семья</value></data>
+  <data name="Dashboard_BudgetLabel" xml:space="preserve"><value>Бюджет</value></data>
+  <data name="Dashboard_ModeLabel" xml:space="preserve"><value>Режим</value></data>
+  <data name="Dashboard_AllergensLabel" xml:space="preserve"><value>Исключено аллергенов</value></data>
 </root>

@@ -1,0 +1,34 @@
+using FoodBudget.Core.Enums;
+
+namespace FoodBudget.Core.Models;
+
+/// <summary>
+/// Request payload for updating a user's profile or completing onboarding.
+/// </summary>
+public class UserProfileUpdateRequest
+{
+    public string? DisplayName { get; set; }
+    public string PreferredCulture { get; set; } = "en";
+    public string Currency { get; set; } = "PLN";
+    public string TimeZoneId { get; set; } = "Europe/Warsaw";
+    public MeasurementSystem MeasurementSystem { get; set; } = MeasurementSystem.Metric;
+
+    public int HouseholdSize { get; set; } = 1;
+    public decimal BudgetAmount { get; set; } = 200m;
+    public BudgetPeriod BudgetPeriod { get; set; } = BudgetPeriod.Weekly;
+    public NutritionMode NutritionMode { get; set; } = NutritionMode.Flexible;
+
+    public int? Age { get; set; }
+    public decimal? HeightCm { get; set; }
+    public decimal? WeightKg { get; set; }
+    public ActivityLevel ActivityLevel { get; set; } = ActivityLevel.Moderate;
+    public BiologicalSex BiologicalSex { get; set; } = BiologicalSex.Unspecified;
+
+    public List<Allergen> Allergens { get; set; } = [];
+    public bool IsVegetarian { get; set; }
+    public bool IsVegan { get; set; }
+    public string? FavoriteFoods { get; set; }
+    public string? DislikedFoods { get; set; }
+    public string? ForbiddenFoods { get; set; }
+    public string? FavoriteCuisines { get; set; }
+}

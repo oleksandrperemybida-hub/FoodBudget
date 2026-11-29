@@ -96,6 +96,14 @@ FoodBudget.sln
 
 ---
 
+### Решение: Модель профиля UserProfile и пошаговый Onboarding (2026-11-29, Этап 5)
+
+- **Сущность `UserProfile` (отдельно от `ApplicationUser`):** профиль питания, бюджета, семьи и аллергенов вынесен в отдельную таблицу `UserProfiles` (`FoodBudget.Core.Entities.UserProfile`) со связью 1:1 к `ApplicationUser` по `UserId` (уникальный индекс, `Cascade` при удалении аккаунта). При сохранении профиля `PreferredCulture` и `DisplayName` синхронизируются с `ApplicationUser`.
+- **Изоляция данных:** `IUserProfileService` принимает только `userId` из `ClaimTypes.NameIdentifier` (никогда `ProfileId` от клиента) и фильтрует все запросы строго по `UserId`.
+- **Хранение аллергенов:** список `List<Allergen>` (14 стандартных аллергенов) сериализуется в SQLite через EF Core `ValueConverter` + `ValueComparer` без лишних join-таблиц для MVP.
+
+---
+
 ## Будущие решения
 
 (Пусто - будет заполняться по мере принятия решений)

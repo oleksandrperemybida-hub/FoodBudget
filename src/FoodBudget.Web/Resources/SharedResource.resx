@@ -160,4 +160,105 @@
   <data name="Dashboard_NextStageDesc" xml:space="preserve"><value>Household size, budget, nutrition goals, pantry, and meal planning are coming in the next stages.</value></data>
   <data name="Dashboard_StatusActive" xml:space="preserve"><value>Active</value></data>
   <data name="Auth_BackToLogin" xml:space="preserve"><value>Back to login</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Nav_Onboarding" xml:space="preserve"><value>Setup</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>Profile Setup — FoodBudget</value></data>
+  <data name="Onboarding_Heading" xml:space="preserve"><value>Let's personalize FoodBudget</value></data>
+  <data name="Onboarding_Subtitle" xml:space="preserve"><value>5 quick steps to tailor meals, budget, and safety rules to your household.</value></data>
+  <data name="Onboarding_Step1Label" xml:space="preserve"><value>Household</value></data>
+  <data name="Onboarding_Step2Label" xml:space="preserve"><value>Budget</value></data>
+  <data name="Onboarding_Step3Label" xml:space="preserve"><value>Mode</value></data>
+  <data name="Onboarding_Step4Label" xml:space="preserve"><value>Metrics</value></data>
+  <data name="Onboarding_Step5Label" xml:space="preserve"><value>Allergens</value></data>
+  <data name="Onboarding_Step1Title" xml:space="preserve"><value>How many people are you planning for?</value></data>
+  <data name="Onboarding_Step1Hint" xml:space="preserve"><value>Portions and shopping quantities will scale automatically.</value></data>
+  <data name="Onboarding_Person1" xml:space="preserve"><value>1 person</value></data>
+  <data name="Onboarding_Person2" xml:space="preserve"><value>2 people</value></data>
+  <data name="Onboarding_Person3" xml:space="preserve"><value>3 people</value></data>
+  <data name="Onboarding_Person4" xml:space="preserve"><value>4 people</value></data>
+  <data name="Onboarding_Person5Plus" xml:space="preserve"><value>5+ people</value></data>
+  <data name="Onboarding_ExactHousehold" xml:space="preserve"><value>Exact number of people</value></data>
+  <data name="Onboarding_Step2Title" xml:space="preserve"><value>What is your food budget?</value></data>
+  <data name="Onboarding_Step2Hint" xml:space="preserve"><value>Choose a period, currency, and target amount. You can adjust it anytime.</value></data>
+  <data name="Onboarding_Step3Title" xml:space="preserve"><value>Choose your nutrition mode</value></data>
+  <data name="Onboarding_Step3Hint" xml:space="preserve"><value>Pick what fits you best — Flexible mode has zero calorie pressure.</value></data>
+  <data name="Onboarding_Step4Title" xml:space="preserve"><value>Optional body metrics</value></data>
+  <data name="Onboarding_Step4Hint" xml:space="preserve"><value>Used only for approximate Mifflin-St Jeor estimates. Leave blank to skip or set targets manually.</value></data>
+  <data name="Onboarding_Step4Safety" xml:space="preserve"><value>Not medical advice. Approximate estimates only; no calorie restrictions are suggested for minors.</value></data>
+  <data name="Onboarding_Step5Title" xml:space="preserve"><value>Allergens &amp; food preferences</value></data>
+  <data name="Onboarding_Step5Hint" xml:space="preserve"><value>Selected allergens are strictly excluded from recommendations.</value></data>
+  <data name="Onboarding_AllergenDisclaimer" xml:space="preserve"><value>Cross-contamination or trace amounts cannot be guaranteed — always check product packaging.</value></data>
+  <data name="Onboarding_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Onboarding_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Onboarding_Skip" xml:space="preserve"><value>Skip step</value></data>
+  <data name="Onboarding_Finish" xml:space="preserve"><value>Complete setup</value></data>
+  <data name="Onboarding_SavedToast" xml:space="preserve"><value>Profile setup completed!</value></data>
+  <data name="Profile_DisplayName" xml:space="preserve"><value>Display name</value></data>
+  <data name="Profile_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Profile_Currency" xml:space="preserve"><value>Currency</value></data>
+  <data name="Profile_TimeZone" xml:space="preserve"><value>Time zone</value></data>
+  <data name="Profile_MeasurementSystem" xml:space="preserve"><value>Measurement system</value></data>
+  <data name="Profile_Metric" xml:space="preserve"><value>Metric (g, kg, ml, cm)</value></data>
+  <data name="Profile_Imperial" xml:space="preserve"><value>Imperial (oz, lb, fl oz)</value></data>
+  <data name="Profile_BudgetPeriod" xml:space="preserve"><value>Budget period</value></data>
+  <data name="Profile_BudgetAmount" xml:space="preserve"><value>Budget amount</value></data>
+  <data name="Profile_PeriodDaily" xml:space="preserve"><value>Per day</value></data>
+  <data name="Profile_PeriodWeekly" xml:space="preserve"><value>Per week</value></data>
+  <data name="Profile_PeriodMonthly" xml:space="preserve"><value>Per month</value></data>
+  <data name="Mode_WeightLossDesc" xml:space="preserve"><value>Moderate deficit with satiating, affordable meals and macro tracking.</value></data>
+  <data name="Mode_MaintenanceDesc" xml:space="preserve"><value>Balanced macros and steady grocery spending in budget.</value></data>
+  <data name="Mode_MuscleGainDesc" xml:space="preserve"><value>Moderate surplus with protein focus across multiple meals.</value></data>
+  <data name="Mode_FlexibleDesc" xml:space="preserve"><value>Pizza, burgers, ready meals welcome — optimized for taste, time, and budget without judgement.</value></data>
+  <data name="Profile_Age" xml:space="preserve"><value>Age (years)</value></data>
+  <data name="Profile_HeightCm" xml:space="preserve"><value>Height (cm)</value></data>
+  <data name="Profile_WeightKg" xml:space="preserve"><value>Weight (kg)</value></data>
+  <data name="Profile_ActivityLevel" xml:space="preserve"><value>Activity level</value></data>
+  <data name="Activity_Sedentary" xml:space="preserve"><value>Sedentary</value></data>
+  <data name="Activity_Light" xml:space="preserve"><value>Lightly active</value></data>
+  <data name="Activity_Moderate" xml:space="preserve"><value>Moderately active</value></data>
+  <data name="Activity_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Activity_VeryActive" xml:space="preserve"><value>Very active</value></data>
+  <data name="Profile_Sex" xml:space="preserve"><value>Sex (for formula)</value></data>
+  <data name="Sex_Unspecified" xml:space="preserve"><value>Prefer not to say</value></data>
+  <data name="Sex_Male" xml:space="preserve"><value>Male</value></data>
+  <data name="Sex_Female" xml:space="preserve"><value>Female</value></data>
+  <data name="Profile_Allergens" xml:space="preserve"><value>Allergens</value></data>
+  <data name="Profile_Vegetarian" xml:space="preserve"><value>Vegetarian</value></data>
+  <data name="Profile_Vegan" xml:space="preserve"><value>Vegan</value></data>
+  <data name="Profile_FavoriteFoods" xml:space="preserve"><value>Favorite foods (comma-separated)</value></data>
+  <data name="Profile_DislikedFoods" xml:space="preserve"><value>Disliked foods</value></data>
+  <data name="Profile_ForbiddenFoods" xml:space="preserve"><value>Forbidden foods (exclude completely)</value></data>
+  <data name="Profile_FavoriteCuisines" xml:space="preserve"><value>Favorite cuisines</value></data>
+  <data name="Allergen_Milk" xml:space="preserve"><value>Milk</value></data>
+  <data name="Allergen_Eggs" xml:space="preserve"><value>Eggs</value></data>
+  <data name="Allergen_Fish" xml:space="preserve"><value>Fish</value></data>
+  <data name="Allergen_Crustaceans" xml:space="preserve"><value>Crustaceans</value></data>
+  <data name="Allergen_Nuts" xml:space="preserve"><value>Tree nuts</value></data>
+  <data name="Allergen_Peanuts" xml:space="preserve"><value>Peanuts</value></data>
+  <data name="Allergen_Soy" xml:space="preserve"><value>Soy</value></data>
+  <data name="Allergen_Gluten" xml:space="preserve"><value>Gluten</value></data>
+  <data name="Allergen_Sesame" xml:space="preserve"><value>Sesame</value></data>
+  <data name="Allergen_Mustard" xml:space="preserve"><value>Mustard</value></data>
+  <data name="Allergen_Celery" xml:space="preserve"><value>Celery</value></data>
+  <data name="Allergen_Lupin" xml:space="preserve"><value>Lupin</value></data>
+  <data name="Allergen_Molluscs" xml:space="preserve"><value>Molluscs</value></data>
+  <data name="Allergen_Sulphites" xml:space="preserve"><value>Sulphites</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Profile &amp; Settings — FoodBudget</value></data>
+  <data name="Settings_Heading" xml:space="preserve"><value>Profile &amp; Settings</value></data>
+  <data name="Settings_Subtitle" xml:space="preserve"><value>Manage your household, budget, nutrition mode, regional settings, and food preferences.</value></data>
+  <data name="Settings_GeneralSection" xml:space="preserve"><value>General &amp; Regional</value></data>
+  <data name="Settings_BudgetSection" xml:space="preserve"><value>Household &amp; Budget</value></data>
+  <data name="Settings_ModeSection" xml:space="preserve"><value>Nutrition Mode &amp; Metrics</value></data>
+  <data name="Settings_PreferencesSection" xml:space="preserve"><value>Allergens &amp; Preferences</value></data>
+  <data name="Settings_SavedToast" xml:space="preserve"><value>Settings saved successfully.</value></data>
+  <data name="Settings_RerunOnboarding" xml:space="preserve"><value>Open setup wizard</value></data>
+  <data name="Dashboard_OnboardingBannerTitle" xml:space="preserve"><value>Finish your 1-minute profile setup</value></data>
+  <data name="Dashboard_OnboardingBannerDesc" xml:space="preserve"><value>Set household size, budget, nutrition mode, and allergens to personalize FoodBudget.</value></data>
+  <data name="Dashboard_StartOnboardingBtn" xml:space="preserve"><value>Start setup</value></data>
+  <data name="Dashboard_ProfileSummaryTitle" xml:space="preserve"><value>Your Plan Settings</value></data>
+  <data name="Dashboard_EditSettingsBtn" xml:space="preserve"><value>Edit settings</value></data>
+  <data name="Dashboard_HouseholdLabel" xml:space="preserve"><value>Household</value></data>
+  <data name="Dashboard_BudgetLabel" xml:space="preserve"><value>Budget</value></data>
+  <data name="Dashboard_ModeLabel" xml:space="preserve"><value>Mode</value></data>
+  <data name="Dashboard_AllergensLabel" xml:space="preserve"><value>Allergens excluded</value></data>
 </root>
