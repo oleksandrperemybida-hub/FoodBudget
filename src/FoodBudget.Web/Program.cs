@@ -150,6 +150,7 @@ static async Task EnsureDatabaseMigratedAsync(IServiceProvider services, IConfig
     await using var scope = services.CreateAsyncScope();
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     await db.Database.MigrateAsync();
+    await SeedData.EnsureSeededAsync(db);
 }
 
 public partial class Program;

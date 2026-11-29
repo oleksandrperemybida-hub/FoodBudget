@@ -44,10 +44,10 @@
 - [x] CalorieCalculationService (формула Mifflin-St Jeor)
 - [x] MacroCalculationService
 
-### Этап 7: База продуктов и рецептов (≥30)
-- [ ] Модели Product, Recipe
-- [ ] Добавить seed-данные (30+ рецептов)
-- [ ] Implement PriceCalculationService
+### Этап 7: База продуктов и рецептов (≥30) ✅
+- [x] Модели Product, Recipe
+- [x] Добавить seed-данные (30+ рецептов)
+- [x] Implement PriceCalculationService
 
 ### Этап 8: Pantry и Expiration Tracker
 - [ ] Реализовать My Pantry с историей операций
@@ -83,5 +83,5 @@
 ---
 
 ## Текущая задача
-**Этап 7** — База продуктов и рецептов (≥30 оригинальных рецептов RU+EN).
+**Этап 8** — My Pantry и Expiration Tracker (3 типа сроков годности, ShelfLifeService, FEFO).
 Известные проблемы: нет.

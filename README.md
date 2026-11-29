@@ -11,6 +11,7 @@ A web application that helps users plan meals, manage food inventory, and optimi
 - **Shopping Lists**: Auto-generated lists with prices and quantities
 - **Nutrition Tracking**: Approximate Mifflin-St Jeor calorie & macro targets, manual overrides, Flexible mode without calorie pressure, and ingredient-based recipe calculation
 - **Multi-language Support**: Russian and English
+- **Product & Recipe Catalog**: 36+ products and 32 original bilingual RU/EN recipes with ingredient-based nutrition, serving scaling, allergen filtering, and `PriceCalculationService`
 - **Onboarding & User Profile**: 5-step setup wizard (household size, budget, nutrition mode, optional body metrics, 14 allergens & food preferences) and regional settings
 - **Responsive Design**: Mobile-first with light/dark themes
 
