@@ -59,10 +59,10 @@
 - [x] Приоритеты: аллергены, сроки, цели, бюджет, продукты дома
 - [x] Замена блюд, изменение порций
 
-### Этап 10: Shopping List и Price Engine
-- [ ] ShoppingListService
-- [ ] PriceCalculationService
-- [ ] Экспорт CSV
+### Этап 10: Shopping List и Price Engine ✅
+- [x] ShoppingListService
+- [x] PriceCalculationService
+- [x] Экспорт CSV
 
 ### Этап 11: Dashboard и статистика
 - [ ] Главный дашбород
@@ -83,5 +83,5 @@
 ---
 
 ## Текущая задача
-**Этап 10** — Shopping List и интеграция с Price Engine (объединение ингредиентов, вычет Pantry, перенос покупок в Pantry, CSV-экспорт и печать).
+**Этап 11** — Dashboard и статистика (бюджет потрачено/осталось, БЖУ, меню на сегодня, истекающие продукты).
 Известные проблемы: нет.

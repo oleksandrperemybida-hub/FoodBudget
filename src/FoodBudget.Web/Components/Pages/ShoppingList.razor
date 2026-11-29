@@ -1,0 +1,219 @@
+@page "/shopping-list"
+@attribute [Authorize]
+@rendermode InteractiveServer
+
+@using System.Globalization
+@using System.Security.Claims
+@using System.Text
+
+@inject AuthenticationStateProvider AuthStateProvider
+@inject IShoppingListService ShoppingListService
+@inject ToastService ToastService
+@inject IJSRuntime JS
+@inject IStringLocalizer<SharedResource> L
+
+<PageTitle>@L["Shopping_Title"]</PageTitle>
+<FbToastHost />
+
+<div class="fb-page-header">
+    <div>
+        <h1 class="fb-page-title">@L["Shopping_Heading"]</h1>
+        <p class="fb-page-subtitle">@L["Shopping_Subtitle"]</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <FbButton Variant="primary" Size="sm" OnClick="GenerateAsync" Disabled="@isBusy">
+            <FbIcon Name="refresh" />
+            <span>@L["Shopping_GenerateBtn"]</span>
+        </FbButton>
+        @if (items.Count > 0)
+        {
+            <FbButton Variant="secondary" Size="sm" OnClick="TransferToPantryAsync" Disabled="@isBusy">
+                <FbIcon Name="pantry" />
+                <span>@L["Shopping_TransferPantryBtn"]</span>
+            </FbButton>
+            <a class="fb-btn fb-btn--ghost fb-btn--sm" href="@GetCsvDataUri()" download="shopping-list.csv">
+                <FbIcon Name="download" />
+                <span>@L["Shopping_ExportCsv"]</span>
+            </a>
+            <FbButton Variant="ghost" Size="sm" OnClick="PrintAsync">
+                <FbIcon Name="printer" />
+                <span>@L["Shopping_Print"]</span>
+            </FbButton>
+        }
+    </div>
+</div>
+
+@if (isLoading)
+{
+    <FbCard><FbSkeleton Height="140px" /></FbCard>
+}
+else if (items.Count == 0)
+{
+    <FbEmptyState Icon="cart" Title="@L["Shopping_Empty"]" />
+}
+else
+{
+    var toBuyItems = items.Where(i => i.ToBuyGrams > 0m).ToList();
+    var knownCount = toBuyItems.Count(i => i.EstimatedCost.HasValue);
+    var totalCost = knownCount > 0 ? toBuyItems.Where(i => i.EstimatedCost.HasValue).Sum(i => i.EstimatedCost!.Value) : (decimal?)null;
+    var currency = toBuyItems.FirstOrDefault(i => !string.IsNullOrWhiteSpace(i.Currency))?.Currency ?? "PLN";
+
+    <FbCard CssClass="mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <strong>@string.Format(L["Recipes_PricesKnownFormat"], knownCount, toBuyItems.Count)</strong>
+            </div>
+            <div>
+                <span class="text-muted me-2">@L["Recipes_EstCost"]:</span>
+                <strong>
+                    @(totalCost.HasValue ? $"{L["Recipes_ApproxPrefix"]} {totalCost:0.00} {currency}" : L["Recipes_PriceUnknown"])
+                </strong>
+            </div>
+        </div>
+    </FbCard>
+
+    <div class="d-flex flex-column gap-3">
+        @foreach (var item in items)
+        {
+            <FbCard>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <input type="checkbox"
+                               class="form-check-input"
+                               style="width: 22px; height: 22px;"
+                               checked="@item.IsPurchased"
+                               @onchange="e => OnToggleCheckboxAsync(item, (bool)(e.Value ?? false))" />
+                        <div>
+                            <div class="fw-bold @(item.IsPurchased ? "text-decoration-line-through text-muted" : "")">
+                                @item.GetLocalizedName(culture)
+                            </div>
+                            <div class="small text-muted">
+                                @L[$"ProductCat_{item.Category}"] •
+                                @L["Shopping_Required"]: @item.RequiredGrams.ToString("0.##") @item.Unit •
+                                @L["Shopping_InPantry"]: @item.InPantryGrams.ToString("0.##") @item.Unit •
+                                @L["Shopping_ToBuy"]: <strong>@item.ToBuyGrams.ToString("0.##") @item.Unit</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-end">
+                        @if (item.PaidAmount.HasValue)
+                        {
+                            <FbBadge Tone="success">@($"{item.PaidAmount:0.00} {item.Currency ?? currency}")</FbBadge>
+                        }
+                        else if (item.EstimatedCost.HasValue)
+                        {
+                            <strong>@($"{(item.IsApproximateCost ? L["Recipes_ApproxPrefix"].Value + " " : "")}{item.EstimatedCost:0.00} {item.Currency}")</strong>
+                        }
+                        else
+                        {
+                            <span class="text-muted">@L["Recipes_PriceUnknown"]</span>
+                        }
+                    </div>
+                </div>
+            </FbCard>
+        }
+    </div>
+}
+
+<FbModal IsOpen="@showPaidModal" Title="@L["Products_MarkPurchased"]" OnClose="() => showPaidModal = false">
+    <p class="fw-semibold mb-2">@(pendingItem?.GetLocalizedName(culture))</p>
+    <div class="mb-3">
+        <label class="form-label">@L["Products_PaidAmountLabel"]</label>
+        <input type="number" min="0" step="0.01" class="form-control" @bind="paidInput" />
+        <div class="form-text text-muted">@L["Products_PaidAmountHint"]</div>
+    </div>
+    <div class="d-flex justify-content-end gap-2">
+        <FbButton Variant="ghost" OnClick="() => showPaidModal = false">@L["Onboarding_Back"]</FbButton>
+        <FbButton Variant="primary" OnClick="ConfirmPurchaseAsync">@L["Common_Save"]</FbButton>
+    </div>
+</FbModal>
+
+@code {
+    private string culture = "en";
+    private string? userId;
+    private bool isLoading = true;
+    private bool isBusy;
+    private IReadOnlyList<ShoppingListItem> items = [];
+
+    private bool showPaidModal;
+    private ShoppingListItem? pendingItem;
+    private decimal? paidInput;
+
+    protected override async Task OnInitializedAsync()
+    {
+        culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        userId = authState.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!string.IsNullOrEmpty(userId))
+        {
+            items = await ShoppingListService.GetItemsAsync(userId);
+        }
+        isLoading = false;
+    }
+
+    private async Task GenerateAsync()
+    {
+        if (string.IsNullOrEmpty(userId)) return;
+        isBusy = true;
+        try
+        {
+            items = await ShoppingListService.GenerateFromLatestPlanAsync(userId);
+            ToastService.Show(L["Shopping_GeneratedToast"], ToastLevel.Success);
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private async Task OnToggleCheckboxAsync(ShoppingListItem item, bool isChecked)
+    {
+        if (string.IsNullOrEmpty(userId)) return;
+        if (isChecked && item.ToBuyGrams > 0m)
+        {
+            pendingItem = item;
+            paidInput = null;
+            showPaidModal = true;
+            return;
+        }
+
+        await ShoppingListService.TogglePurchasedAsync(userId, item.Id, isChecked);
+        items = await ShoppingListService.GetItemsAsync(userId);
+    }
+
+    private async Task ConfirmPurchaseAsync()
+    {
+        if (!string.IsNullOrEmpty(userId) && pendingItem is not null)
+        {
+            await ShoppingListService.TogglePurchasedAsync(userId, pendingItem.Id, true, paidInput);
+            items = await ShoppingListService.GetItemsAsync(userId);
+        }
+        showPaidModal = false;
+    }
+
+    private async Task TransferToPantryAsync()
+    {
+        if (string.IsNullOrEmpty(userId)) return;
+        isBusy = true;
+        try
+        {
+            var count = await ShoppingListService.TransferPurchasedToPantryAsync(userId);
+            items = await ShoppingListService.GetItemsAsync(userId);
+            ToastService.Show(string.Format(L["Shopping_TransferredToast"], count), ToastLevel.Success);
+        }
+        finally
+        {
+            isBusy = false;
+        }
+    }
+
+    private string GetCsvDataUri()
+    {
+        var csv = ShoppingListService.ExportCsv(items, culture);
+        var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv)).ToArray();
+        return $"data:text/csv;charset=utf-8;base64,{Convert.ToBase64String(bytes)}";
+    }
+
+    private async Task PrintAsync() => await JS.InvokeVoidAsync("print");
+}
