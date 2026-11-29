@@ -1,0 +1,23 @@
+<div class="fb-tabs" role="tablist">
+    @foreach (var item in Items)
+    {
+        var active = string.Equals(item.Key, ActiveKey, StringComparison.Ordinal);
+        <button type="button"
+                role="tab"
+                aria-selected="@active.ToString().ToLowerInvariant()"
+                class="fb-tab @(active ? "is-active" : "")"
+                @onclick="() => Select(item.Key)">
+            @item.Label
+        </button>
+    }
+</div>
+
+@code {
+    public sealed record TabItem(string Key, string Label);
+
+    [Parameter, EditorRequired] public IReadOnlyList<TabItem> Items { get; set; } = [];
+    [Parameter] public string ActiveKey { get; set; } = string.Empty;
+    [Parameter] public EventCallback<string> ActiveKeyChanged { get; set; }
+
+    private Task Select(string key) => ActiveKeyChanged.InvokeAsync(key);
+}

@@ -96,4 +96,68 @@
   <data name="Identity_PasswordRequiresUpper" xml:space="preserve"><value>Passwords must have at least one uppercase letter ('A'-'Z').</value></data>
   <data name="Identity_PasswordRequiresNonAlphanumeric" xml:space="preserve"><value>Passwords must have at least one non-alphanumeric character.</value></data>
   <data name="Identity_PasswordMismatch" xml:space="preserve"><value>Incorrect password.</value></data>
+  <data name="Theme_Toggle" xml:space="preserve"><value>Toggle color theme</value></data>
+  <data name="Landing_NavLabel" xml:space="preserve"><value>Landing navigation</value></data>
+  <data name="Landing_NavFeatures" xml:space="preserve"><value>Features</value></data>
+  <data name="Landing_NavModes" xml:space="preserve"><value>Nutrition Modes</value></data>
+  <data name="Landing_NavFefo" xml:space="preserve"><value>FEFO &amp; Expiry</value></data>
+  <data name="Landing_NavBudget" xml:space="preserve"><value>Budget</value></data>
+  <data name="Landing_FooterNote" xml:space="preserve"><value>Informational estimates only — not medical advice. Always check product labels for allergens.</value></data>
+  <data name="Landing_Badge" xml:space="preserve"><value>Food + Finance SaaS</value></data>
+  <data name="Landing_HeroLine1" xml:space="preserve"><value>Plan meals smarter.</value></data>
+  <data name="Landing_HeroHighlight" xml:space="preserve"><value>Waste less. Save more.</value></data>
+  <data name="Landing_ExploreBtn" xml:space="preserve"><value>Explore features</value></data>
+  <data name="Landing_MockupTitle" xml:space="preserve"><value>Daily Overview</value></data>
+  <data name="Landing_MockupAlert" xml:space="preserve"><value>2 items expiring today</value></data>
+  <data name="Landing_MockupKcalLabel" xml:space="preserve"><value>Calories</value></data>
+  <data name="Landing_MockupBudgetLabel" xml:space="preserve"><value>Weekly budget</value></data>
+  <data name="Landing_MockupMealLabel" xml:space="preserve"><value>Suggested dinner</value></data>
+  <data name="Landing_MockupMealName" xml:space="preserve"><value>Lemon Herb Chicken &amp; Rice</value></data>
+  <data name="Landing_MockupSampleNote" xml:space="preserve"><value>Interactive preview with sample figures</value></data>
+  <data name="Landing_StatRecipes" xml:space="preserve"><value>Original RU/EN recipes</value></data>
+  <data name="Landing_StatAllergens" xml:space="preserve"><value>Strict EU allergens</value></data>
+  <data name="Landing_StatModes" xml:space="preserve"><value>Nutrition modes</value></data>
+  <data name="Landing_StatLanguages" xml:space="preserve"><value>Bilingual UI languages</value></data>
+  <data name="Landing_FeaturesTitle" xml:space="preserve"><value>Everything you need for calm, predictable food budgeting</value></data>
+  <data name="Landing_FeaturesSubtitle" xml:space="preserve"><value>Built around your actual fridge, real prices, and personal preferences.</value></data>
+  <data name="Landing_Feat1Title" xml:space="preserve"><value>FEFO Pantry Tracking</value></data>
+  <data name="Landing_Feat1Desc" xml:space="preserve"><value>Prioritizes products nearing expiration so groceries get cooked before they spoil.</value></data>
+  <data name="Landing_Feat2Title" xml:space="preserve"><value>Real Budget Control</value></data>
+  <data name="Landing_Feat2Desc" xml:space="preserve"><value>Tracks per-serving costs, subtracts pantry stock, and adapts when money runs tight.</value></data>
+  <data name="Landing_Feat3Title" xml:space="preserve"><value>Allergen Safety First</value></data>
+  <data name="Landing_Feat3Desc" xml:space="preserve"><value>Strictly excludes forbidden allergens from meal recommendations with clear label reminders.</value></data>
+  <data name="Landing_ModesTitle" xml:space="preserve"><value>Four modes — including zero-guilt Flexible Mode</value></data>
+  <data name="Landing_ModesSubtitle" xml:space="preserve"><value>Choose structured nutrition targets or pure budget and taste convenience.</value></data>
+  <data name="Mode_WeightLoss" xml:space="preserve"><value>Weight Loss</value></data>
+  <data name="Mode_Maintenance" xml:space="preserve"><value>Maintenance</value></data>
+  <data name="Mode_MuscleGain" xml:space="preserve"><value>Muscle Gain</value></data>
+  <data name="Mode_Flexible" xml:space="preserve"><value>Flexible / No Goal</value></data>
+  <data name="Landing_Mode1Title" xml:space="preserve"><value>Steady Deficit</value></data>
+  <data name="Landing_Mode1Desc" xml:space="preserve"><value>Satiating, affordable meals without extreme calorie cuts.</value></data>
+  <data name="Landing_Mode2Title" xml:space="preserve"><value>Balanced Routine</value></data>
+  <data name="Landing_Mode2Desc" xml:space="preserve"><value>Consistent macros and predictable grocery spending every week.</value></data>
+  <data name="Landing_Mode3Title" xml:space="preserve"><value>Protein Focus</value></data>
+  <data name="Landing_Mode3Desc" xml:space="preserve"><value>Moderate surplus and higher protein options for active training days.</value></data>
+  <data name="Landing_Mode4Title" xml:space="preserve"><value>Zero Pressure</value></data>
+  <data name="Landing_Mode4Desc" xml:space="preserve"><value>Pizza, burgers, and ready meals welcome — optimized for taste, time, and cost.</value></data>
+  <data name="Landing_FefoTitle" xml:space="preserve"><value>Three expiry types — never mixed up</value></data>
+  <data name="Landing_FefoSubtitle" xml:space="preserve"><value>FoodBudget separates safety dates from quality dates and marks estimates transparently.</value></data>
+  <data name="Landing_FefoUseBy" xml:space="preserve"><value>Strict safety limit — expired items are never recommended.</value></data>
+  <data name="Landing_FefoBestBefore" xml:space="preserve"><value>Quality guideline — clearly flagged without false safety alarms.</value></data>
+  <data name="Landing_FefoEstimated" xml:space="preserve"><value>Approximate storage guidance marked Unknown when unverified.</value></data>
+  <data name="Landing_BudgetTitle" xml:space="preserve"><value>Smart Shopping &amp; Tight-Budget Replan</value></data>
+  <data name="Landing_BudgetSubtitle" xml:space="preserve"><value>Merged ingredient shopping lists subtract what is already at home and adapt immediately when your remaining budget shrinks.</value></data>
+  <data name="Landing_BudgetRow1" xml:space="preserve"><value>Use pantry items expiring first</value></data>
+  <data name="Landing_BudgetRow2" xml:space="preserve"><value>Export shopping list to CSV &amp; Print</value></data>
+  <data name="Landing_CtaTitle" xml:space="preserve"><value>Ready to take control of your kitchen and budget?</value></data>
+  <data name="Landing_CtaSubtitle" xml:space="preserve"><value>Create your free account in seconds and set up your pantry and meal plan.</value></data>
+  <data name="Dashboard_AccountCardTitle" xml:space="preserve"><value>Account &amp; Security</value></data>
+  <data name="Dashboard_AccountCardDesc" xml:space="preserve"><value>Signed in as {0}. Manage your profile, email, password, and personal data.</value></data>
+  <data name="Dashboard_ManageAccountBtn" xml:space="preserve"><value>Manage account</value></data>
+  <data name="Dashboard_WorkspaceCardTitle" xml:space="preserve"><value>Workspace Preferences</value></data>
+  <data name="Dashboard_WorkspaceCardDesc" xml:space="preserve"><value>Switch between English and Russian or light and dark themes anytime from the top bar.</value></data>
+  <data name="Dashboard_NextStageTitle" xml:space="preserve"><value>Profile &amp; Onboarding</value></data>
+  <data name="Dashboard_NextStageDesc" xml:space="preserve"><value>Household size, budget, nutrition goals, pantry, and meal planning are coming in the next stages.</value></data>
+  <data name="Dashboard_StatusActive" xml:space="preserve"><value>Active</value></data>
+  <data name="Auth_BackToLogin" xml:space="preserve"><value>Back to login</value></data>
 </root>

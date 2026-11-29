@@ -3,7 +3,12 @@
 
 <PageTitle>@L["Auth_AccessDeniedTitle"] — @L["App_Name"]</PageTitle>
 
-<header>
-    <h1 class="text-danger">@L["Auth_AccessDeniedTitle"]</h1>
-    <p class="text-danger">@L["Auth_AccessDeniedMessage"]</p>
-</header>
+<div class="auth-shell">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1 class="text-danger">@L["Auth_AccessDeniedTitle"]</h1>
+        </div>
+        <p class="text-muted mb-4">@L["Auth_AccessDeniedMessage"]</p>
+        <FbButton Variant="secondary" Href="">@L["Common_BackHome"]</FbButton>
+    </div>
+</div>

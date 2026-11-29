@@ -1,0 +1,56 @@
+@inherits LayoutComponentBase
+@inject IStringLocalizer<SharedResource> L
+
+<div class="fb-landing">
+    <header class="fb-landing-nav">
+        <div class="fb-container fb-landing-nav__inner">
+            <a class="fb-brand" href="">
+                <span class="fb-brand__mark"><FbIcon Name="logo" /></span>
+                <span>@L["App_Name"]</span>
+            </a>
+
+            <nav class="fb-landing-links" aria-label="@L["Landing_NavLabel"]">
+                <a href="#features">@L["Landing_NavFeatures"]</a>
+                <a href="#modes">@L["Landing_NavModes"]</a>
+                <a href="#fefo">@L["Landing_NavFefo"]</a>
+                <a href="#budget">@L["Landing_NavBudget"]</a>
+            </nav>
+
+            <div class="fb-landing-actions">
+                <LanguageSwitcher />
+                <ThemeToggle />
+                <AuthorizeView>
+                    <Authorized>
+                        <FbButton Variant="primary" Size="sm" Href="dashboard">
+                            <span>@L["Home_GoDashboard"]</span>
+                            <FbIcon Name="arrow-right" />
+                        </FbButton>
+                    </Authorized>
+                    <NotAuthorized>
+                        <FbButton Variant="ghost" Size="sm" Href="Account/Login" CssClass="fb-hide-xs">
+                            @L["Nav_Login"]
+                        </FbButton>
+                        <FbButton Variant="primary" Size="sm" Href="Account/Register">
+                            @L["Home_GetStarted"]
+                        </FbButton>
+                    </NotAuthorized>
+                </AuthorizeView>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        @Body
+    </main>
+
+    <footer class="fb-footer">
+        <div class="fb-container fb-footer__inner">
+            <div class="d-flex align-items-center gap-2">
+                <span class="fb-brand__mark" style="width:26px;height:26px;"><FbIcon Name="logo" /></span>
+                <strong>@L["App_Name"]</strong>
+                <span>— @L["App_Tagline"]</span>
+            </div>
+            <div>@L["Landing_FooterNote"]</div>
+        </div>
+    </footer>
+</div>

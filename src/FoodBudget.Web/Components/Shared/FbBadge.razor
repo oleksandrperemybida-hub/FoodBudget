@@ -1,0 +1,10 @@
+<span class="fb-badge fb-badge--@Tone @(Pulse ? "fb-badge--pulse" : "") @CssClass">
+    @ChildContent
+</span>
+
+@code {
+    [Parameter] public string Tone { get; set; } = "neutral";
+    [Parameter] public bool Pulse { get; set; }
+    [Parameter] public string? CssClass { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

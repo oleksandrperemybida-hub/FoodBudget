@@ -1,16 +1,231 @@
 ﻿@page "/"
+@layout LandingLayout
+@rendermode InteractiveServer
 @inject IStringLocalizer<SharedResource> L
+@inject IJSRuntime JS
 
 <PageTitle>@L["Home_Title"]</PageTitle>
 
-<h1>@L["Home_Heading"]</h1>
-<p>@L["Home_Subtitle"]</p>
+<section class="fb-hero">
+    <div class="fb-container fb-hero-grid">
+        <div class="fb-stagger">
+            <FbBadge Tone="primary">
+                <FbIcon Name="sparkle" />
+                <span>@L["Landing_Badge"]</span>
+            </FbBadge>
+            <h1 class="fb-hero-title">
+                @L["Landing_HeroLine1"]
+                <span class="fb-hero-gradient-text">@L["Landing_HeroHighlight"]</span>
+            </h1>
+            <p class="fb-hero-subtitle">@L["Home_Subtitle"]</p>
 
-<AuthorizeView>
-    <Authorized>
-        <a class="btn btn-primary" href="dashboard">@L["Home_GoDashboard"]</a>
-    </Authorized>
-    <NotAuthorized>
-        <a class="btn btn-primary" href="Account/Register">@L["Home_GetStarted"]</a>
-    </NotAuthorized>
-</AuthorizeView>
+            <div class="fb-hero-cta">
+                <AuthorizeView>
+                    <Authorized>
+                        <FbButton Variant="primary" Size="lg" Href="dashboard">
+                            <span>@L["Home_GoDashboard"]</span>
+                            <FbIcon Name="arrow-right" />
+                        </FbButton>
+                    </Authorized>
+                    <NotAuthorized>
+                        <FbButton Variant="primary" Size="lg" Href="Account/Register">
+                            <span>@L["Home_GetStarted"]</span>
+                            <FbIcon Name="arrow-right" />
+                        </FbButton>
+                        <FbButton Variant="secondary" Size="lg" Href="Account/Login">
+                            @L["Nav_Login"]
+                        </FbButton>
+                    </NotAuthorized>
+                </AuthorizeView>
+                <FbButton Variant="ghost" Size="lg" Href="#features">
+                    @L["Landing_ExploreBtn"]
+                </FbButton>
+            </div>
+        </div>
+
+        <div class="fb-mockup" aria-label="@L["Landing_MockupTitle"]">
+            <div class="fb-mockup__top">
+                <div class="d-flex align-items-center gap-2">
+                    <FbIcon Name="dashboard" />
+                    <strong>@L["Landing_MockupTitle"]</strong>
+                </div>
+                <FbBadge Tone="warning" Pulse="true">
+                    <FbIcon Name="expiry" />
+                    <span>@L["Landing_MockupAlert"]</span>
+                </FbBadge>
+            </div>
+
+            <div class="fb-mockup__grid">
+                <div class="fb-mockup__tile d-flex align-items-center gap-3">
+                    <FbProgressRing Value="1480" Max="2100" Size="72" StrokeWidth="7" Color="var(--fb-primary)">
+                        <span style="font-size:0.75rem;font-weight:700;">70%</span>
+                    </FbProgressRing>
+                    <div>
+                        <div class="fb-mockup__label">@L["Landing_MockupKcalLabel"]</div>
+                        <div class="fb-mockup__value">1 480 / 2 100</div>
+                    </div>
+                </div>
+
+                <div class="fb-mockup__tile">
+                    <div class="fb-mockup__label">@L["Landing_MockupBudgetLabel"]</div>
+                    <div class="fb-mockup__value">124 / 200 PLN</div>
+                    <div class="fb-progress-bar mt-2">
+                        <div class="fb-progress-bar__fill" style="transform: scaleX(0.62);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fb-mockup__tile d-flex align-items-center justify-content-between gap-2">
+                <div>
+                    <div class="fb-mockup__label">@L["Landing_MockupMealLabel"]</div>
+                    <div style="font-weight:600;margin-top:2px;">@L["Landing_MockupMealName"]</div>
+                </div>
+                <FbBadge Tone="success">FEFO #1</FbBadge>
+            </div>
+
+            <div class="fb-mockup__note">@L["Landing_MockupSampleNote"]</div>
+        </div>
+    </div>
+</section>
+
+<section class="fb-metrics-band">
+    <div class="fb-container fb-metrics-grid">
+        <div class="fb-metric fb-reveal">
+            <div class="fb-metric__num" data-countup="30" data-suffix="+">30+</div>
+            <div class="fb-metric__label">@L["Landing_StatRecipes"]</div>
+        </div>
+        <div class="fb-metric fb-reveal">
+            <div class="fb-metric__num" data-countup="14" data-suffix="">14</div>
+            <div class="fb-metric__label">@L["Landing_StatAllergens"]</div>
+        </div>
+        <div class="fb-metric fb-reveal">
+            <div class="fb-metric__num" data-countup="4" data-suffix="">4</div>
+            <div class="fb-metric__label">@L["Landing_StatModes"]</div>
+        </div>
+        <div class="fb-metric fb-reveal">
+            <div class="fb-metric__num" data-countup="2" data-suffix="">2</div>
+            <div class="fb-metric__label">@L["Landing_StatLanguages"]</div>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="fb-section">
+    <div class="fb-container">
+        <div class="fb-section-head fb-reveal">
+            <FbBadge Tone="primary">@L["Landing_NavFeatures"]</FbBadge>
+            <h2>@L["Landing_FeaturesTitle"]</h2>
+            <p>@L["Landing_FeaturesSubtitle"]</p>
+        </div>
+
+        <div class="fb-grid-3">
+            <article class="fb-card fb-card--interactive fb-feature-card fb-reveal">
+                <div class="fb-feature-icon"><FbIcon Name="pantry" CssClass="fb-icon--lg" /></div>
+                <h3>@L["Landing_Feat1Title"]</h3>
+                <p>@L["Landing_Feat1Desc"]</p>
+            </article>
+            <article class="fb-card fb-card--interactive fb-feature-card fb-reveal">
+                <div class="fb-feature-icon"><FbIcon Name="wallet" CssClass="fb-icon--lg" /></div>
+                <h3>@L["Landing_Feat2Title"]</h3>
+                <p>@L["Landing_Feat2Desc"]</p>
+            </article>
+            <article class="fb-card fb-card--interactive fb-feature-card fb-reveal">
+                <div class="fb-feature-icon"><FbIcon Name="shield" CssClass="fb-icon--lg" /></div>
+                <h3>@L["Landing_Feat3Title"]</h3>
+                <p>@L["Landing_Feat3Desc"]</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="modes" class="fb-section fb-section--alt">
+    <div class="fb-container">
+        <div class="fb-section-head fb-reveal">
+            <FbBadge Tone="info">@L["Landing_NavModes"]</FbBadge>
+            <h2>@L["Landing_ModesTitle"]</h2>
+            <p>@L["Landing_ModesSubtitle"]</p>
+        </div>
+
+        <div class="fb-grid-4">
+            <article class="fb-card fb-card--interactive fb-feature-card fb-reveal">
+                <FbBadge Tone="info">@L["Mode_WeightLoss"]</FbBadge>
+                <h3 class="mt-3">@L["Landing_Mode1Title"]</h3>
+                <p>@L["Landing_Mode1Desc"]</p>
+            </article>
+            <article class="fb-card fb-card--interactive fb-feature-card fb-reveal">
+                <FbBadge Tone="success">@L["Mode_Maintenance"]</FbBadge>
+                <h3 class="mt-3">@L["Landing_Mode2Title"]</h3>
+                <p>@L["Landing_Mode2Desc"]</p>
+            </article>
+            <article class="fb-card fb-card--interactive fb-feature-card fb-reveal">
+                <FbBadge Tone="warning">@L["Mode_MuscleGain"]</FbBadge>
+                <h3 class="mt-3">@L["Landing_Mode3Title"]</h3>
+                <p>@L["Landing_Mode3Desc"]</p>
+            </article>
+            <article class="fb-card fb-card--interactive fb-feature-card fb-reveal">
+                <FbBadge Tone="primary">@L["Mode_Flexible"]</FbBadge>
+                <h3 class="mt-3">@L["Landing_Mode4Title"]</h3>
+                <p>@L["Landing_Mode4Desc"]</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="fefo" class="fb-section">
+    <div class="fb-container fb-grid-2">
+        <div class="fb-reveal">
+            <FbBadge Tone="warning">@L["Landing_NavFefo"]</FbBadge>
+            <h2 class="mt-3" style="font-weight:800;letter-spacing:-0.025em;">@L["Landing_FefoTitle"]</h2>
+            <p style="color:var(--fb-text-secondary);">@L["Landing_FefoSubtitle"]</p>
+            <div class="d-flex flex-column gap-2 mt-4">
+                <div class="d-flex align-items-center gap-2"><FbBadge Tone="danger">Use By</FbBadge><span>@L["Landing_FefoUseBy"]</span></div>
+                <div class="d-flex align-items-center gap-2"><FbBadge Tone="warning">Best Before</FbBadge><span>@L["Landing_FefoBestBefore"]</span></div>
+                <div class="d-flex align-items-center gap-2"><FbBadge Tone="neutral">Estimated</FbBadge><span>@L["Landing_FefoEstimated"]</span></div>
+            </div>
+        </div>
+
+        <div id="budget" class="fb-card fb-reveal">
+            <div class="fb-card-header">
+                <h3 class="fb-card-title">@L["Landing_BudgetTitle"]</h3>
+                <FbBadge Tone="success"><FbIcon Name="cart" /> @L["Landing_NavBudget"]</FbBadge>
+            </div>
+            <p style="color:var(--fb-text-secondary);">@L["Landing_BudgetSubtitle"]</p>
+            <div class="d-flex flex-column gap-2 mt-3">
+                <div class="d-flex justify-content-between p-2 rounded" style="background:var(--fb-surface-elevated);">
+                    <span>@L["Landing_BudgetRow1"]</span>
+                    <FbBadge Tone="primary">FEFO</FbBadge>
+                </div>
+                <div class="d-flex justify-content-between p-2 rounded" style="background:var(--fb-surface-elevated);">
+                    <span>@L["Landing_BudgetRow2"]</span>
+                    <FbBadge Tone="success">CSV</FbBadge>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="fb-section">
+    <div class="fb-container">
+        <div class="fb-cta-box fb-reveal">
+            <h2 style="font-weight:800;letter-spacing:-0.025em;">@L["Landing_CtaTitle"]</h2>
+            <p style="color:var(--fb-text-secondary);max-width:52ch;margin:0.75rem auto 1.5rem;">@L["Landing_CtaSubtitle"]</p>
+            <AuthorizeView>
+                <Authorized>
+                    <FbButton Variant="primary" Size="lg" Href="dashboard">@L["Home_GoDashboard"]</FbButton>
+                </Authorized>
+                <NotAuthorized>
+                    <FbButton Variant="primary" Size="lg" Href="Account/Register">@L["Home_GetStarted"]</FbButton>
+                </NotAuthorized>
+            </AuthorizeView>
+        </div>
+    </div>
+</section>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("foodBudget.initLanding");
+        }
+    }
+}

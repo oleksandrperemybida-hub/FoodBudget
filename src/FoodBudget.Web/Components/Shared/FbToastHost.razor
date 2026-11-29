@@ -1,0 +1,26 @@
+@using FoodBudget.Web.Services
+@implements IDisposable
+@inject ToastService ToastService
+
+@if (ToastService.Toasts.Count > 0)
+{
+    <div class="fb-toast-stack" aria-live="polite">
+        @foreach (var toast in ToastService.Toasts)
+        {
+            <div class="fb-toast">
+                <span>@toast.Text</span>
+                <button type="button" class="fb-btn fb-btn--ghost fb-btn--sm" @onclick="() => ToastService.Dismiss(toast.Id)">
+                    <FbIcon Name="close" />
+                </button>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    protected override void OnInitialized() => ToastService.OnChanged += HandleChanged;
+
+    private void HandleChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => ToastService.OnChanged -= HandleChanged;
+}

@@ -80,6 +80,22 @@ FoodBudget.sln
 
 ---
 
+### Решение: Дизайн-система и Landing Page без внешних CDN (2026-11-27, Этап 3a)
+
+- **Шрифты:** локальные WOFF2-файлы переменной гарнитуры `Inter` (Latin + Cyrillic) в `wwwroot/fonts/` — ноль внешних запросов к CDN.
+- **Токены и темы:** CSS-переменные в `wwwroot/css/tokens.css` для светлой и тёмной тем (`[data-theme="dark"]`), пре-рендер скрипт в `App.razor` предотвращает мерцание темы при загрузке; `ThemeToggle` работает через `window.foodBudget.toggleTheme()` даже на Static SSR страницах.
+- **Анимации:** исключительно `transform` и `opacity` + SVG `stroke-dashoffset`, `IntersectionObserver` и `requestAnimationFrame` count-up в `wwwroot/js/foodbudget.js`, полная поддержка `@media (prefers-reduced-motion: reduce)`.
+
+---
+
+### Решение: Адаптивный внутренний App Shell и совместимость с Bootstrap-формами (2026-11-29, Этап 4)
+
+- **Навигация:** единый адаптивный shell в `MainLayout.razor` и `NavMenu.razor`: на экранах `>= 900px` отображается фиксированный левый sidebar (`256px`), на мобильных (`< 900px`) — нижняя панель навигации (`.fb-bottom-nav`) с крупными тач-элементами (`>= 48px`) и учётом `env(safe-area-inset-bottom)`.
+- **Верхняя панель (`fb-topbar`):** закреплена (`sticky`), содержит переключатели `LanguageSwitcher`, `ThemeToggle` и ссылку на профиль авторизованного пользователя.
+- **Стилизация Auth/Manage страниц:** вместо переписывания каждой формы Identity с нуля, в `components.css` добавлены theme-aware переопределения Bootstrap-классов (`.form-control`, `.form-check-input`, `.btn-primary`, `.alert-*`, `.text-muted`) через `--fb-*` токены, а все Auth-страницы (`Login`, `Register`, `ForgotPassword`, `ResetPassword`, `ForgotPasswordConfirmation`, `AccessDenied`, `Lockout`, `NotFound`) и `ManageLayout` переведены на `.auth-card` / `.fb-card`.
+
+---
+
 ## Будущие решения
 
 (Пусто - будет заполняться по мере принятия решений)

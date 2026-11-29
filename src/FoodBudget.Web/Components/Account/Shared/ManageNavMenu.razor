@@ -4,17 +4,21 @@
 @inject SignInManager<ApplicationUser> SignInManager
 @inject IStringLocalizer<SharedResource> L
 
-<ul class="nav nav-pills flex-column">
-    <li class="nav-item">
-        <NavLink class="nav-link" href="Account/Manage" Match="NavLinkMatch.All">@L["Manage_Profile"]</NavLink>
-    </li>
-    <li class="nav-item">
-        <NavLink class="nav-link" href="Account/Manage/Email">@L["Manage_Email"]</NavLink>
-    </li>
-    <li class="nav-item">
-        <NavLink class="nav-link" href="Account/Manage/ChangePassword">@L["Manage_Password"]</NavLink>
-    </li>
-    <li class="nav-item">
-        <NavLink class="nav-link" href="Account/Manage/PersonalData">@L["Manage_PersonalData"]</NavLink>
-    </li>
-</ul>
+<nav class="fb-manage-nav" aria-label="@L["Manage_Title"]">
+    <NavLink class="fb-manage-nav__link" href="Account/Manage" Match="NavLinkMatch.All">
+        <FbIcon Name="user" />
+        <span>@L["Manage_Profile"]</span>
+    </NavLink>
+    <NavLink class="fb-manage-nav__link" href="Account/Manage/Email">
+        <FbIcon Name="check" />
+        <span>@L["Manage_Email"]</span>
+    </NavLink>
+    <NavLink class="fb-manage-nav__link" href="Account/Manage/ChangePassword">
+        <FbIcon Name="shield" />
+        <span>@L["Manage_Password"]</span>
+    </NavLink>
+    <NavLink class="fb-manage-nav__link" href="Account/Manage/PersonalData">
+        <FbIcon Name="download" />
+        <span>@L["Manage_PersonalData"]</span>
+    </NavLink>
+</nav>

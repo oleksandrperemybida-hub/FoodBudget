@@ -1,0 +1,10 @@
+@inject IStringLocalizer<SharedResource> L
+
+<button type="button"
+        class="fb-theme-toggle"
+        onclick="window.foodBudget && window.foodBudget.toggleTheme()"
+        aria-label="@L["Theme_Toggle"]"
+        title="@L["Theme_Toggle"]">
+    <span class="fb-theme-icon-moon"><FbIcon Name="moon" /></span>
+    <span class="fb-theme-icon-sun"><FbIcon Name="sun" /></span>
+</button>

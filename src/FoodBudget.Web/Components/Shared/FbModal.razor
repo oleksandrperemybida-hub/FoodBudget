@@ -1,0 +1,23 @@
+@if (IsOpen)
+{
+    <div class="fb-modal-backdrop" role="dialog" aria-modal="true" aria-label="@Title" @onclick="Close">
+        <div class="fb-modal" @onclick:stopPropagation="true">
+            <div class="fb-card-header">
+                <h3 class="fb-card-title">@Title</h3>
+                <button type="button" class="fb-btn fb-btn--ghost fb-btn--sm" aria-label="Close" @onclick="Close">
+                    <FbIcon Name="close" />
+                </button>
+            </div>
+            <div>@ChildContent</div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool IsOpen { get; set; }
+    [Parameter] public EventCallback<bool> IsOpenChanged { get; set; }
+    [Parameter] public string Title { get; set; } = string.Empty;
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private Task Close() => IsOpenChanged.InvokeAsync(false);
+}
